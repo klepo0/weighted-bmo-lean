@@ -216,7 +216,7 @@
 			\qquad
 			\E\exp\Big(\lambda\sup_{t\in[0,T]}\frac{X_t-X_0}{J_t+2K}\Big)\le M
 		\end{align}
-		for every $\varepsilon>0$ and every $\lambda\le(2e^3)^{-1}$.
+		for every $\lambda\le(2e^3)^{-1}$.
 	\end{corollary}
 	\begin{proof}
 		For $r\le T$, $\E_r|X_T-X_{r-}|=\E_r(X_T-X_r)+\Delta X_r=\beta^T_r+\Delta X_r$, since $X_{r-}$ is $\cff_r$-measurable and $X$ is nondecreasing. As every jump of $X$ after $s$ is part of the increment $X_T-X_{s-}$, we have $\sup_{r\in[s,T]}\Delta X_r\le X_T-X_{s-}$, whence $X^\sharp_{s,T}\le K+X_T-X_{s-}$. Taking $\E_s$ and using the identity again at $r=s$ gives $\E_sX^\sharp_{s,T}\le\Delta X_s+2K\le J_t+2K$ for $s\le t$, which completes the proof of \eqref{eqn.mono1}.
@@ -225,9 +225,13 @@
 		\begin{align*}
 			\E_t(Y_T-Y_t)=\frac{\beta^T_t}{1\vee K}\le\frac{K}{1\vee K}\le1 .
 		\end{align*}
-		The case $t=0$ shows that $\E Y_T\le1$, so that $Y$ is integrable. Hence $Y$ satisfies the assumptions of \cref{cor.mono}, with the $\cff_0$-measurable random variable $K/(1\vee K)\in(0,1]$ in place of $K$. In particular, the first inequality in \eqref{eqn.mono1} applied to $Y$ shows that $Y^\sharp_T\le1+Y_T$ is integrable, so that \cref{cor.maximaldagger} applies to $Y$. 
+		The case $t=0$ shows that $\E Y_T\le1$, so that $Y$ is integrable. Put $K'=K/(1\vee K)\in(0,1]$. The opening computation, applied to $Y$ with $K'$, gives
+		\[
+			Y^\sharp_{s,T}\le Y_T-Y_{s-}+K'.
+		\]
+		With $Y_{0-}=Y_0=0$, this gives at $s=0$ the integrable bound $Y^\sharp_T\le Y_T+K'\le1+Y_T$, so that \cref{cor.maximaldagger} applies to $Y$.
 		% Moreover, $\E_sY^\sharp_{s,T}=\E_sX^\sharp_{s,T}/(1\vee K)$, which also provides the RCLL version of $s\mapsto\E_sX^\sharp_{s,T}$ used in \eqref{eqn.mono1}. 
-		The second inequality in \eqref{eqn.mono1} applied to $Y$ shows that
+		Since the running largest jump of $Y$ is $J_t/(1\vee K)$, the same computation gives
 		\begin{align}\label{tmp.monoY}
 			\E_s Y^\sharp_{s,T}\le (J_t+2K)/(1\vee K).
 		\end{align}
