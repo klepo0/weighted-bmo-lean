@@ -762,7 +762,17 @@ with $J_0=0$, and
 	\end{remark}
 
 	\begin{remark}[Optional and predictable dominators]\label[remark]{rmk.GS}
-		Lenglart's domination inequality \cite{MR0471069} compares a nonnegative adapted process with a nondecreasing \emph{predictable} dominator $G$ in $L^p$ for $p\in(0,1)$, and its sharp monotone form \cite{GS21} has constant $p^{-p}$ (while for $p\ge1$ no such inequality holds in general, even for predictable $G$). Predictability is indispensable: \cite[Remark 2.7]{GS21} records that for an optional $G$, and no further assumptions, no finite constant exists. The normalisers $J_t+2K$ of \cref{cor.mono} and $K+J_k$ of \cref{thm.sharp} contain the current jump, hence they are optional and not predictable. There is no contradiction, because \eqref{est.X2}, \eqref{est.X3} and \eqref{eqn.sharp.upper} are not domination inequalities. They bound a \emph{self-normalised} ratio, in which the optional quantity appears in the denominator, instead of comparing the moments of $\sup X$ with those of $\sup G$.
+		Let $X$ and $G$ be nonnegative adapted right-continuous processes, $G$ being nondecreasing. We say that $G$ dominates $X$ if $\E[X_\tau\,|\,\cff_0]\le\E[G_\tau\,|\,\cff_0]$ for every bounded stopping time $\tau$. If moreover $G$ is \emph{predictable}, then Lenglart's inequality \cite{MR0471069} compares the moments of the two processes. With the sharp constant of \cite[Theorems 1.1 and 2.1]{GS21}, it states that for every $p\in(0,1)$,
+		\begin{align*}
+			\E\sup_{t\ge0}X_t^p\le\frac{p^{-p}}{1-p}\,\E\sup_{t\ge0}G_t^p ,
+		\end{align*}
+		and the constant improves to $p^{-p}$ if $X$ is also nondecreasing \cite[Theorem 2.2]{GS21}. Predictability cannot be dropped: without it, and without further assumptions, no finite constant exists, even for nondecreasing $X$ \cite[Remark 2.7]{GS21}.
+
+		The normalisers of this note are dominators which are not predictable. Indeed, $J+2K$ dominates $X-X_0$ in \cref{cor.mono}, and $K+J$ dominates $S$ in \cref{thm.sharp}, but both contain the current jump. There is no contradiction with the above, because our estimates do not compare the moments of a process with those of its dominator. In \eqref{eqn.mono2} and \eqref{eqn.sharp.upper}, the process is divided by the normaliser \emph{before} any expectation is taken. To separate the two, one can use H\"older's inequality, which costs a higher moment of the normaliser. For instance, \eqref{eqn.mono2} implies that
+		\begin{align*}
+			\|X_T-X_0\|_p\le 2c_mm\,\|J_T+2K\|_q,\qquad\text{where}\quad\frac1p=\frac1m+\frac1q
+		\end{align*}
+		and $m,q\in(0,\infty)$. Here $q$ is strictly larger than $p$, and we do not claim such an estimate with $q=p$.
 	\end{remark}
 
 \subsection{Proof of the sharp tail} % (fold)
