@@ -1030,6 +1030,19 @@ with $J_0=0$, and
 		\]
 	\end{proof}
 
+	\begin{remark}[The Laplace transform]\label[remark]{rmk.laplace}
+		For every $\lambda\ge0$,
+		\begin{align}\label{eqn.laplace}
+			e^{-\lambda}\le\E e^{-\lambda Z_n}\le1.
+		\end{align}
+		Both bounds are sharp over all models satisfying \eqref{eqn.budget}. The upper bound follows from $Z_n\ge0$ and is attained when all costs vanish. The lower bound follows from Jensen's inequality and $\E Z_n\le1$. To see that it cannot be improved uniformly, consider the two-point model used in the proof of \cref{prop.obja}(iii), with $a>0$ and $q=a/(1+a)$. There $Z_n=qN$, where $N$ is binomial with parameters $n$ and $1/(na)$, and hence
+		\[
+			\lim_{n\to\infty}\E e^{-\lambda Z_n}
+			=\exp\Big(-\frac{1-q}{q}\bigl(1-e^{-\lambda q}\bigr)\Big).
+		\]
+		As $q\downarrow0$, the right-hand side tends to $e^{-\lambda}$. For a fixed model with $\PP(S_n>0)>0$ and $\lambda>0$, the lower inequality in \eqref{eqn.laplace} is strict, but no positive gap is uniform over the class.
+	\end{remark}
+
 	In comparison with \cref{prop.obja}(v), the bound \eqref{eqn.elementary} shows that $\E\exp(Z_n\log(1+Z_n))$ is bounded uniformly over the class.
 
 	At moderate levels, the explicit bounds are already informative. \Cref{tab:levels} compares the lower bound \eqref{eqn.sharp.explicit} for $P^\star(u)$ with two upper bounds for $\PP(Z_n>u)$: the sharp one and the minimum over $\lambda$ of the right-hand side of \eqref{eqn.obja}. In this range, the first two differ by a factor smaller than $30$, while the third one loses more than nine orders of magnitude at $u=10$.
