@@ -12,6 +12,17 @@ Siva Athreya, Oleg Butkovsky, Khoa L{\^e}, and Leonid Mytnik.
   and skew stochastic heat equation.
 \newblock {\em Commun. Pure Appl. Math.}, 77(5):2708--2777, 2024.
 
+\bibitem[Ben62]{Ben62}
+George Bennett.
+\newblock Probability inequalities for the sum of independent random variables.
+\newblock {\em J. Amer. Statist. Assoc.}, 57:33--45, 1962.
+
+\bibitem[Ber24]{Ber24}
+S.~N. Bernstein.
+\newblock On a modification of {C}hebyshev's inequality and of the error formula
+  of {L}aplace.
+\newblock {\em Ann. Sci. Inst. Sav. Ukraine, Sect. Math.}, 1:38--49, 1924.
+
 \bibitem[BR60]{BR60}
 R.~R. Bahadur and R.~Ranga Rao.
 \newblock On deviations of the sample mean.
@@ -116,6 +127,11 @@ S.~Geiss and M.~Scheutzow.
 \newblock Sharpness of {L}englart's domination inequality and a sharp monotone version.
 \newblock {\em Electron. Commun. Probab.}, 26:Paper No. 44, 8 p., 2021.
 
+\bibitem[Hoe63]{Hoe63}
+Wassily Hoeffding.
+\newblock Probability inequalities for sums of bounded random variables.
+\newblock {\em J. Amer. Statist. Assoc.}, 58:13--30, 1963.
+
 \bibitem[HvNVW16]{MR3617205}
 Tuomas Hyt\"{o}nen, Jan van Neerven, Mark Veraar, and Lutz Weis.
 \newblock {\em Analysis in {B}anach spaces. {V}ol. {I}. {M}artingales and
@@ -177,11 +193,6 @@ Khoa L{\^e} and Chengcheng Ling.
   method}.
 \newblock {\em Ann. Probab.}, 53(5):1764--1824, 2025.
 
-\bibitem[NV99]{NV99}
-Alexander Novikov and Esko Valkeila.
-\newblock On some maximal inequalities for fractional {B}rownian motions.
-\newblock {\em Stat. Probab. Lett.}, 44(1):47--54, 1999.
-
 \bibitem[OCPR13]{MR3124931}
 Carmen Ortiz-Caraballo, Carlos P\'{e}rez, and Ezequiel Rela.
 \newblock Exponential decay estimates for singular integral operators.
@@ -199,15 +210,16 @@ Daniel Revuz and Marc Yor.
   Mathematical Sciences]}.
 \newblock Springer-Verlag, Berlin, third edition, 1999.
 
-\bibitem[ST94]{MR1280932}
-Gennady~Samorodnitsky and Murad~S. Taqqu.
-\newblock {\em Stable Non-{G}aussian Random Processes: Stochastic Models with Infinite Variance}.
-\newblock Chapman \& Hall, New York, 1994.
-
 \bibitem[Sha97]{MR1428510}
 Qi-Man Shao.
 \newblock Self-normalized large deviations.
 \newblock {\em Ann. Probab.}, 25(1):285--328, 1997.
+
+\bibitem[Shi16]{shiryayev2016probability}
+Albert~N. Shiryaev.
+\newblock {\em Probability---1}, volume~95 of {\em Graduate Texts in
+  Mathematics}.
+\newblock Springer, New York, third edition, 2016.
 
 \bibitem[Str73]{MR341601}
 Daniel~W. Stroock.
