@@ -615,7 +615,7 @@ with $J_0=0$, and
 	
 \section{Nondecreasing processes and the largest-jump normaliser} % (fold)
 \label{sec:applications}
-\cref{cor.mono} identifies $K+J_t$ as the scale on which a nondecreasing process is to be measured. Here, $K$ majorises the conditional mean increments and $J$ is the running largest jumps, defined in \eqref{def.SJ}. Under the stronger condition \eqref{eqn.budget}, more precise analsysis can be carried out on the tail of the normalised process $Z$ (cf. \eqref{def.Z}). These results are summarised in \cref{thm.sharp}. The current section proves \cref{thm.sharp} together with its consequences. The argument is independent of John--Nirenberg inequalities and uses only positivity and additivity. 
+\cref{cor.mono} identifies $K+J_t$ as the scale on which a nondecreasing process is to be measured. Here, $K$ majorises the conditional mean increments and $J$ is the running largest jump, defined in \eqref{def.SJ}. Under the stronger condition \eqref{eqn.budget}, a sharper analysis of the tail of the normalised process $Z$ is possible (cf. \eqref{def.Z}). These results are summarised in \cref{thm.sharp}. The current section proves \cref{thm.sharp} together with its consequences. The argument is independent of John--Nirenberg inequalities and uses only positivity and additivity.
 
 	
 	
@@ -1197,7 +1197,7 @@ with $J_0=0$, and
 	\begin{remark}\label[remark]{rmk.contlimits}
 		Three consequences clarify the hypotheses of \cref{prop.cont}.
 
-		\emph{(i) Continuous part.} Suppose $X$ is nondecreasing and RCLL, with $B_T\le K$, and write $X=X^c+X^d$, where $X^c=X-\sum_s\Delta X_s$. The continuous increasing adapted process $X^c$ is predictable and equals its own compensator, so $X^c_t=B^c_t\le K$. Removing it leaves $J$ unchanged, and
+		\emph{(i) Continuous part.} Suppose $X$ is nondecreasing and RCLL with $X_0=0$ and $B_T\le K$, and write $X=X^c+X^d$, where $X^c=X-\sum_s\Delta X_s$. The continuous increasing adapted process $X^c$ is predictable and equals its own compensator, so $X^c_t=B^c_t\le K$. Removing it leaves $J$ unchanged, and
 		\[
 			\frac{X_t}{K+J_t}\ \le\ \frac{X^d_t}{K+J_t}+\frac{X^c_t}{K}\ \le\ \frac{X^d_t}{K+J_t}+1,
 		\]
@@ -1220,11 +1220,11 @@ with $J_0=0$, and
 	\begin{remark}[Random initial budgets]\label[remark]{rmk.randomphi}
 		The random-budget clause in \cref{prop.cont} applies when $B_T\le\Phi$ for some $\cff_0$-measurable $\Phi$. Conditioning on $\cff_0$ makes $\Phi$ constant and leaves $X-B$ a martingale, so the proof applies conditionally. Thus only the initial measurability of the bound is needed; no particular pathwise form of $B$ or bound on individual jumps is required.
 
-		\emph{Examples.} Let $\Lambda$ be a positive, integrable, $\cff_0$-measurable random variable, let $\varphi$ be nondecreasing and absolutely continuous with $\varphi(0)=0$, and let $N$, conditionally on $\cff_0$, be a Poisson process with intensity $\Lambda\varphi'$. Its compensator is $B_t=\Lambda\varphi(t)$, so $\Phi=B_T=\Lambda\varphi(T)$ is admissible with equality and \cref{prop.cont} gives
+		\emph{Examples.} Let $\Lambda$ be a positive, integrable, $\cff_0$-measurable random variable, let $\varphi$ be nondecreasing and absolutely continuous with $\varphi(0)=0$ and $\varphi(T)>0$, and let $N$, conditionally on $\cff_0$, be a Poisson process with intensity $\Lambda\varphi'$. Its compensator is $B_t=\Lambda\varphi(t)$, so $\Phi=B_T=\Lambda\varphi(T)$ is admissible with equality and \cref{prop.cont} gives
 		\[
 			\PP\Big(\sup_{t\in[0,T]}\frac{N_t}{\Lambda\varphi(T)+J_t}>u\Big)\ \le\ \exp\big(e^\lambda-1-\lambda u\big)\qquad(\lambda>0),
 		\]
-		where the law of $\Lambda$ may be unbounded or heavy-tailed; integrability, $\E\Lambda<\infty$, suffices. The normaliser uses the model's total intensity and the ratio is scale-free in $\Lambda$. More generally, if $N_0$ individuals, with integrable $\cff_0$-measurable $N_0$, generate jumps at individual rates bounded by $\mu$, then $B_T\le N_0\mu T$; taking $\Phi=N_0\mu T$ gives the same bounds uniformly in the law of $N_0$.
+		where the law of $\Lambda$ may be unbounded or heavy-tailed; integrability, $\E\Lambda<\infty$, suffices. The resulting bound is uniform over the law of $\Lambda$, and the normaliser uses the model's total intensity. More generally, if $N_0>0$ almost surely is an integrable $\cff_0$-measurable number of individuals generating jumps at individual rates bounded by $\mu>0$, then $B_T\le N_0\mu T$. For $T>0$, taking $\Phi=N_0\mu T$ gives the same bounds uniformly in the law of $N_0$. If $N_0$ may vanish, the same result applies with $\Phi=N_0\mu T+\varepsilon$ for any $\varepsilon>0$, using that enlarged normaliser.
 
 		\emph{Limitation.} A bound revealed only along the path is not an initial budget. For a Cox process with compensator $\int_0^t\Lambda_s\,ds$ and path-revealed intensity, $B_T$ is generally only $\cff_T$-measurable, so this clause does not apply unless an admissible $\cff_0$-measurable bound is available. In that setting, use \cref{cor.maximaldagger}, with weight $\phi_t=2\E_tX^\sharp_{t,\tau}$, which does not require a pathwise bound on the total compensator.
 	\end{remark}
@@ -1267,7 +1267,7 @@ with $J_0=0$, and
 	\end{align*}
 	
 
-	Let $f=(f_{k})_{k\ge0}$ be a square integrable discrete martingale, $f_{-1}=0$. Define for each $k\le n$
+	Let $f=(f_{k})_{k\ge0}$ be a square integrable discrete martingale with $f_{-1}=f_0=0$. Define for each $k\le n$
 	\begin{gather*}
 		df_n=f_n-f_{n-1},\quad f^*_{k,n}=\sup_{k\le j\le n}|f_j-f_k|, \quad f^*_n=f^*_{0,n},
 		\\ [f]_{k,n}=\sum_{j=k}^{n}|df_j|^2, \quad [f]_n=[f]_{0,n},
@@ -1288,7 +1288,7 @@ with $J_0=0$, and
 		\begin{gather}
 			\sup_{k\le n}\|f^*_{k,n}\|_{2m}\le 4c_{2m}m\Big\|\sup_{k\le n}\E_k[f]_{k,n}\Big\|_{m}^{1/2}\le 4c_{2m}m\Big\|\sup_{k\le n}(\E_k\wei{f}_{k,n-1}+|df_k|^2)\Big\|_{m}^{1/2},
 			\label{bdg.f10}
-			\\\|[f]_{n}\|_m\le 2c_mm\Big\|\sup_{k\le n}\E_k|f^*_{k,n}|^2\Big\|_m,
+			\\\|[f]_{n}\|_m\le 2c_mm\Big\|\sup_{0\le k\le n}\E_k|f^*_{(k-1)\vee0,n}|^2\Big\|_m,
 			\label{bdg.fbk0}
 			\\\|\wei{f}_{n}\|_m\le 2c_mm\min\left\{\Big\|\sup_{k\le n}\E_k[f]_{k+1,n+1}\Big\|_m,\ \Big\|\sup_{k\le n}\E_k|f^*_{k,n+1}|^2\Big\|_m\right\}.
 			\label{bdg.fweisup0}
@@ -1303,15 +1303,25 @@ with $J_0=0$, and
 			\\\|\wei{f}_n\|_m\le 8c_mmm'\min\left\{\|[f]_{n+1}\|_m,\ \|f^*_{n+1}\|^2_{2m}\right\}.
 			\label{bdg.fweisup1}
 		\end{gather}
-		In addition, there is a universal constant $\lambda>0$ such that for every $n\ge k\ge0$ and each pair $(V_{k},\Phi_{k,n})$ in 
-		$$
-			\left\{\left(f_k,\sup_{i\le k}(\E_i[f]_{i,n})^{\frac12}\right),\left([f]_{k},\sup_{i\le k}\E_i|f^*_{i,n}|^2\right), \left(\wei{f}_{k},\sup_{i\le k}\min(\E_i[f]_{i+1,n+1},\E_i|f^*_{i,n+1}|^2)\right) \right\},
-		$$
+		In addition, set
+		\[
+			\Phi^{[f]}_{k,n}:=\sup_{0\le i\le k}\E_i|f^*_{(i-1)\vee0,n}|^2.
+		\]
+		There is a universal constant $\lambda>0$ such that for every $n\ge k\ge0$ and each pair $(V_k,\Phi_{k,n})$ in
+		\[
+			\left\{
+			\begin{aligned}
+				&\left(f_k,\sup_{i\le k}(\E_i[f]_{i,n})^{1/2}\right),\\
+				&\left([f]_k,\Phi^{[f]}_{k,n}\right),\\
+				&\left(\wei{f}_k,\sup_{i\le k}\min(\E_i[f]_{i+1,n+1},\E_i|f^*_{i,n+1}|^2)\right)
+			\end{aligned}
+			\right.
+		\]
 		we have $\sup_{\varepsilon>0}\E e^{\lambda\sup_{k\le n}\frac{|V_{k}|}{\varepsilon+\Phi_{k,n}}}\le M$.
 	\end{theorem}
 	\begin{proof}
 		Because $\E_i[f]_{i,k}\le\E_i[f]_{i,n}$ whenever $i\le k\le n$, we deduce from \eqref{id.isometry} that $(f_k)_{k\le n}$ is BMO with  weight $\left((\E_k[f]_{k,n})^{1/2}\right)_{k\le n}$.
-		Identity \eqref{id.isometry} can also be read from right to left. In particular, because $\E_i|f_k-f_{i-1}|^2\le \E_i|f^*_{i-1,n}|^2$, it implies that $([f]_k)_{k\le n}$ is BMO with weight $(\E_k|f^*_{k-1,n}|^2)_{k\le n}$.
+		Identity \eqref{id.isometry} can also be read from right to left. For $i\ge1$, $\E_i|f_k-f_{i-1}|^2\le \E_i|f^*_{i-1,n}|^2$; at $i=0$, the same bound follows from $f_0=0$ using $f^*_{0,n}$. Hence $([f]_k)_{k\le n}$ is BMO with weight $(\E_k|f^*_{(k-1)\vee0,n}|^2)_{k\le n}$.
 		Similarly, \eqref{id.condiso} implies that $(\wei{f}_k)_{k\le n}$ is BMO with either weight $(\E_k[f]_{k+1,n+1})_{k\le n}$ or weight $(\E_k|f^*_{k,n+1}|^2)_{k\le n}$.
 		Applying \cref{thm.bmophi}, we obtain \eqref{bdg.f10}-\eqref{bdg.fweisup0}. The second estimate in \eqref{bdg.f10} is due to $\E_k[f]_{k,n}=\E_k\wei{f}_{k,n-1}+|df_k|^2$.
 		We note that $[f]_{k,n}\le[f]_n$ and $f^*_{k,n}\le 2f^*_n$. Hence, applying Doob's martingale inequality, we obtain \eqref{bdg.f11}-\eqref{bdg.fweisup1} from \eqref{bdg.f10}-\eqref{bdg.fweisup0}.  The exponential integrability of $V/\Phi$ is a direct consequence of \eqref{est.jnexpwei}.
@@ -1410,11 +1420,16 @@ with $J_0=0$, and
 		Then $w(V):\{(s,t)\in[0,\tau]^2:s\le t\}\to[0,\infty)$ is a control.
 	\end{proposition}
 	\begin{proof}
-		For every $s\le u\le t$, we have
+		Since $V$ is continuous, split each stopping-time interval $[S,T]$ at $u$. On $\{T\le u\}$ or $\{S\ge u\}$, the corresponding stopped pair lies in $[s,u]$ or $[u,t]$. On the crossing event $\{S<u<T\}$, continuity and $\phi^*_{S,T}\ge\phi^*_{S,u},\phi^*_{u,T}$ give
+		\[
+			\frac{|V_T-V_{S-}|}{\phi^*_{S,T}}
+			\le \frac{|V_u-V_{S-}|}{\phi^*_{S,u}}
+			+\frac{|V_T-V_u|}{\phi^*_{u,T}}.
+		\]
+		The first term is controlled using the stopped pair $(S\wedge u,u)$; for the second, condition at $u$ and use $(u,T\vee u)$. These pairs lie in $[s,u]$ and $[u,t]$, respectively. The tower property therefore bounds the conditional expectation by $\rho^\phi_{s,u}(V)+\rho^\phi_{u,t}(V)$. Taking the supremum over $S,T$ proves subadditivity. For deterministic endpoints, the same inequality follows directly from
 		\begin{align*}
 			\| \E_s(\phi^*_{s,t})^{-1}|V_t-V_s|\|_\infty \le\|\E_s(\phi^*_{s,u})^{-1} |V_u-V_s|\|_\infty+\|\E_u (\phi^*_{u,t})^{-1}|V_t-V_u|\|_\infty
 		\end{align*}
-		so that $\rho^\phi_{s,t}(V)\le \rho^\phi_{s,u}(V)+\rho^\phi_{u,t}(V)$.
 		The rest of the proof proceeds in the same way as in \cite[Section 3]{le2022stochastic}.
 	\end{proof}
 	\begin{theorem}\label{thm.vmo}
@@ -1489,7 +1504,7 @@ with $J_0=0$, and
 % 	%special thanks to ...
 % % section acknowledgment (end)
 \section*{Funding} % (fold)
-	The author is funded by the Engineering \& Physical Sciences 4  Research Council (EPSRC), grant number EP/Y016955/1.
+	The author is funded by the Engineering \& Physical Sciences Research Council (EPSRC), grant number EP/Y016955/1.
 \bibliographystyle{alpha}
 \bibliography{weightedBMO}
 \end{document}

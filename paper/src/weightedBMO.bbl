@@ -6,12 +6,6 @@ S{\o}ren Asmussen and Claudia Kl{\"u}ppelberg.
   to insurance risk.
 \newblock {\em Stochastic Processes Appl.}, 64(1):103--125, 1996.
 
-\bibitem[ABLM24]{athreya2020well}
-Siva Athreya, Oleg Butkovsky, Khoa L{\^e}, and Leonid Mytnik.
-\newblock Well-posedness of stochastic heat equation with distributional drift
-  and skew stochastic heat equation.
-\newblock {\em Commun. Pure Appl. Math.}, 77(5):2708--2777, 2024.
-
 \bibitem[Ben62]{Ben62}
 George Bennett.
 \newblock Probability inequalities for the sum of independent random variables.
@@ -34,11 +28,6 @@ D.~L. Burkholder, B.~J. Davis, and R.~F. Gundy.
   martingales.
 \newblock In {\em Proc. Sixth Berkeley Sympos. Math. Statist. Probab., Vol.~II}, pages 223--240. Univ. California Press, Berkeley, 1972.
 
-\bibitem[BDG21]{butkovsky2021approximation}
-Oleg Butkovsky, Konstantinos Dareiotis, and M{\'a}t{\'e} Gerencs{\'e}r.
-\newblock Approximation of {SDEs}: a stochastic sewing approach.
-\newblock {\em Probab. Theory Related Fields}, 181(4):975--1034, 2021.
-
 \bibitem[BFM16]{BFM16}
 Boris Buchmann, Yuguang Fan, and Ross~A. Maller.
 \newblock Distributional representations and dominance of a {L}{\'e}vy process
@@ -60,11 +49,6 @@ D.~L. Burkholder.
 Burgess Davis.
 \newblock On the integrability of the martingale square function.
 \newblock {\em Israel Journal of Mathematics}, 8(2):187--190, 1970.
-
-\bibitem[DGL23]{dareiotis2021quantifying}
-Konstantinos Dareiotis, M{\'a}t{\'e} Gerencs{\'e}r, and Khoa L{\^e}.
-\newblock {Quantifying a convergence theorem of Gy{\"o}ngy and Krylov}.
-\newblock {\em Ann. Appl. Probab.}, 33(3):2291--2323, 2023.
 
 \bibitem[dlP93]{dlaP93}
 Victor~H. de la Pe{\'n}a.
@@ -94,11 +78,6 @@ J.~L. Doob.
 Xiequan Fan, Ion Grama, and Quansheng Liu.
 \newblock Exponential inequalities for martingales with applications.
 \newblock {\em Electron. J. Probab.}, 20:Paper No. 1, 22 p., 2015.
-
-\bibitem[FHL26]{FHL21}
-Peter Friz, Antoine Hocquet, and Khoa L{\^e}.
-\newblock Rough stochastic differential equations.
-\newblock {\em arXiv preprint arXiv:2106.10340v7}, 2026.
 
 \bibitem[Fre75]{Fre75}
 David~A. Freedman.
@@ -171,11 +150,6 @@ Franziska K{\"u}hn and Ren{\'e}~L Schilling.
 \newblock In {\em S{\'e}minaire de Probabilit{\'e}s XIV}, Lecture Notes in
   Math. 784, pages 26--48. Springer, 1980.
 
-\bibitem[L{\^{e}}20]{le2018stochastic}
-Khoa L{\^{e}}.
-\newblock A stochastic sewing lemma and applications.
-\newblock {\em Electron. J. Probab.}, 25:Paper No. 38, 55 p., 2020.
-
 \bibitem[L{\^e}22]{le2022stochastic}
 Khoa L{\^e}.
 \newblock Quantitative {John--Nirenberg} inequality for stochastic processes of
@@ -186,12 +160,6 @@ Khoa L{\^e}.
 {\'E}rik Lenglart.
 \newblock Relation de domination entre deux processus.
 \newblock {\em Ann. Inst. H. Poincar{\'e} Sect. B (N.S.)}, 13(2):171--179, 1977.
-
-\bibitem[LL25]{le2021taming}
-Khoa L{\^e} and Chengcheng Ling.
-\newblock {Taming singular stochastic differential equations: A numerical
-  method}.
-\newblock {\em Ann. Probab.}, 53(5):1764--1824, 2025.
 
 \bibitem[OCPR13]{MR3124931}
 Carmen Ortiz-Caraballo, Carlos P\'{e}rez, and Ezequiel Rela.
