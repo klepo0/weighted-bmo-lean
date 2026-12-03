@@ -139,7 +139,7 @@
 	\end{align}
 	Note that  $\sup_{m\ge1}c_m<\infty$ and $M$ is finite by the ratio test.
 
-	The note answers two questions. \emph{Question A.} For a general adapted RCLL process, which quantity should normalise its maximal function? The answer is the conditional sharp function $X^\sharp_{t,\tau}=\sup_{s\in[t,\tau]}\E_sd(X_{s-},X_\tau)$: the maximal function lies between constant multiples of $\sup_t\E_tX^\sharp_{t,\tau}$, and the upper comparison is a consequence of John--Nirenberg inequalities for weighted BMO processes (\cref{cor.maximaldagger,thm.bmophi}). \emph{Question B.} When the normaliser is observable, as it is for nondecreasing paths, how sharp can the resulting inequality be? The answer is \cref{thm.sharp}: under a pathwise bound on the compensator, the exponent of the extremal tail is determined up to a logarithmic error and grows like $u\log u$, whereas the general theory reaches only the exponential scale $e^{-\lambda u}$ with $\lambda\le(2e^3)^{-1}$.
+	The note answers two questions. \emph{Question A.} For a general adapted RCLL process, which quantity should normalise its maximal function? We construct a RCLL normaliser from the conditional sharp function $X^\sharp_{t,\tau}=\sup_{s\in[t,\tau]}\E_sd(X_{s-},X_\tau)$ and the running jump size: the maximal function lies between constant multiples of this normaliser and of $X^\sharp_\tau$, via John--Nirenberg inequalities for weighted BMO processes (\cref{cor.maximaldagger,thm.bmophi}). \emph{Question B.} When the normaliser is observable, as it is for nondecreasing paths, how sharp can the resulting inequality be? The answer is \cref{thm.sharp}: under a pathwise bound on the compensator, the exponent of the extremal tail is determined up to a logarithmic error and grows like $u\log u$, whereas the general theory reaches only the exponential scale $e^{-\lambda u}$ with $\lambda\le(2e^3)^{-1}$.
 	The general inequality identifies the normaliser; the monotone structure then permits a substantially sharper analysis than is available in the general theory. This is why the treatment for monotone processes in the second half is a sharpness theory rather than an application. We begin with Question A.
 
 	\begin{theorem}\label{cor.maximaldagger}
@@ -147,38 +147,39 @@
 		\begin{align}\label{def.dagger}
 			X^\sharp_{t,\tau}=\sup_{s\in[t,\tau]}\E_sd(X_{s-}, X_\tau)
 			\tand X^\sharp_\tau=X^\sharp_{0,\tau}.
-		\end{align} 
-		% and denote $\E_\cdot X^\sharp$ a RCLL version of $t\mapsto \E_t X^\sharp$.
-		Assume that $X^\sharp_\tau$ is integrable. Then for every $\tau>0$ and $m\in(0,\infty)$,
+		\end{align}
+		Assume that $X^\sharp_\tau$ is integrable. For the normalised estimates, define
+		\begin{align}\label{def.regularisedsharp}
+			Y_{t,\tau}&:=\sup_{q\in\mathbb Q\cap(t,\tau]}\E_qd(X_{q-},X_\tau), &
+			B_t&:=\E_tY_{t,\tau},\notag\\
+			D_t&:=d(X_{t-},X_t), & D_t^*&:=\sup_{0\le s\le t}D_s, &
+			\Psi_t&:=B_t+D_t^*.
+		\end{align}
+		We use an RCLL version of $B$, whose existence is explained after the statement. Then for every $\tau>0$ and $m\in(0,\infty)$,
 		\begin{gather}
-			% \|\sup_{S\le \tau}\E_S|X_\tau-X_{S-}|\|_m.
-			% \\
 			\label{est.upperbound}
 			\|\sup_{t\in[0,\tau]}d(X_0,X_t)\|_m \le(2c_mm)
-			\|\sup_{t\in[0,\tau]}\E_tX^\sharp_{t,\tau}\|_m,
+			\|\sup_{t\in[0,\tau]}\Psi_t\|_m,
 			\\
-			\sup_{\varepsilon>0}\left\|\sup_{t\in[0,\tau]}\frac{d(X_0,X_t)}{\varepsilon+\sup_{s\in[0,t]}\E_sX^\sharp_{s,\tau}}\right\|_m\le 2c_mm,
+			\sup_{\varepsilon>0}\left\|\sup_{t\in[0,\tau]}\frac{d(X_0,X_t)}{\varepsilon+\sup_{s\in[0,t]}\Psi_s}\right\|_m\le 2c_mm,
 			\label{est.X2}
-			\\ \sup_{\varepsilon>0}\E\exp\left(\lambda\sup_{t\in[0,\tau]}\frac{d(X_0,X_t)}{\varepsilon+\sup_{s\in[0,t]}\E_sX^\sharp_{s,\tau}}\right)\le M \quad\text{for every } \lambda\le (2e^3)^{-1}.
+			\\ \sup_{\varepsilon>0}\E\exp\left(\lambda\sup_{t\in[0,\tau]}\frac{d(X_0,X_t)}{\varepsilon+\sup_{s\in[0,t]}\Psi_s}\right)\le M \quad\text{for every } \lambda\le (2e^3)^{-1}.
 			\label{est.X3}
 		\end{gather}
-		In addition, 
+		In addition,
 		\begin{align}
-			\frac{m-1}{2m-1}\|X^\sharp_\tau\|_m\le\|\sup_{t\in[0,\tau]}d(X_0,X_t)\|_m\le \frac{2c_mm^2}{m-1} 
+			\frac{m-1}{2m-1}\|X^\sharp_\tau\|_m\le\|\sup_{t\in[0,\tau]}d(X_0,X_t)\|_m\le \frac{2c_mm^2}{m-1}
 			\|X^\sharp_\tau\|_m \quad \text{for every }m\in(1,\infty),
 			\label{est.Smaximal}
 		\end{align}
 		and
 		\begin{align}\label{est.Smax01}
-			\|\sup_{t\in[0,\tau]}d(X_0,X_t)\|_m\le \frac{2c_mm}{(1-m)^{1/m}} 
+			\|\sup_{t\in[0,\tau]}d(X_0,X_t)\|_m\le \frac{2c_mm}{(1-m)^{1/m}}
 			\|\E_0X^\sharp_\tau\|_m  \quad\text{for every }m\in(0,1).
 		\end{align}
-		% If $(X^\sharp_t)_{t\ge0}$ is continuous then \eqref{est.Smaximal} (with different constants) holds for all $m\in(0,\infty)$.  
 	\end{theorem}
-	That $\sup_{t\in[0,\tau]}\E_tX^\sharp_{t,\tau}$ is a well-defined random variable needs some explanation. Observe that the process $t\mapsto \E_t X^\sharp_{t,\tau}$ is a supermartingale. In addition, $t\mapsto \E [\E_tX^\sharp_{t,\tau}]=\E\sup_{s\in[t,\tau]}\E_s d(X_{s-},X_\tau)$ is right-continuous by the Lebesgue monotone convergence theorem. Hence, by \cite[Chapter II (2.9)]{MR1725357}, the process $t\mapsto \E_t X^\sharp_{t,\tau}$ has a RCLL version, which we always use in \cref{cor.maximaldagger} and hereafter.
-	This shows that $\sup_{t\in[0,\tau]}\E_tX^\sharp_{t,\tau}$ is measurable.
+	The right-open lower endpoint in \eqref{def.regularisedsharp} is essential. The process $B$ is a nonnegative supermartingale, since $Y_{t,\tau}$ is nonincreasing in $t$ and is bounded by the integrable random variable $X^\sharp_\tau$. Moreover, if $t_n\downarrow t$, then $Y_{t_n,\tau}\uparrow Y_{t,\tau}$, so monotone convergence gives $\E B_{t_n}\uparrow\E B_t$. Thus $t\mapsto\E B_t$ is right-continuous and, by \cite[Chapter II (2.9)]{MR1725357}, $B$ has an RCLL version. The running supremum $D^*$ is also RCLL: an RCLL path has only finitely many jumps larger than any fixed positive threshold on a compact interval. Hence $\Psi$ is RCLL and its running supremum is measurable. The open lower endpoint deliberately discards the current sharp term; $D^*$ restores the corresponding jump in the BMO weight.
 
-	
 	When $X$ is a real valued discrete martingale, \eqref{est.Smaximal} can be traced back at least to Garsia \cite[Theorem III.5.2]{MR0448538} and Stroock \cite{MR341601}. 
 	% When $X$ is a real valued square integrable continuous martingale with quadratic variation $\wei{X}$, the second inequality \eqref{est.Smaximal} deduces to the BDG upper bound
 	% \begin{align*}
@@ -197,7 +198,7 @@
 
 	The left limit in the definition of $X^\sharp$ (cf. \eqref{def.dagger}) is crucial for most results discussed in this note.
 	As an example, the estimate $$\|\sup_{t\in[0,\tau]}d(X_0,X_t)\|_m\le c(m)\|\sup_{t\in[0,\tau]}\E_td(X_{t},X_\tau)\|_m, $$
-	which is obtained by removing the left limit in \eqref{est.upperbound}, fails for $m>2$ even for a discrete martingale. A counterexample given by Os\c{e}kowski in \cite{MR3426632} is the martingale $g=(0,g_1,g_1,g_1,\ldots)$ with $\PP(g_1=-\varepsilon)=1-\PP(g_1=\varepsilon^{-1})=(1+\varepsilon^2)^{-1}$.
+	which is obtained by removing the left limit in the sharp weight without adding $D^*$ separately, fails for $m>2$ even for a discrete martingale. A counterexample given by Os\c{e}kowski in \cite{MR3426632} is the martingale $g=(0,g_1,g_1,g_1,\ldots)$ with $\PP(g_1=-\varepsilon)=1-\PP(g_1=\varepsilon^{-1})=(1+\varepsilon^2)^{-1}$.
 
 	For nondecreasing processes,  $X^\sharp$ can be estimated in closed form and yields an observable normaliser built from the conditional mean total increment and the running largest jump.
 	\begin{corollary}\label[corollary]{cor.mono}
@@ -217,21 +218,21 @@
 	\begin{proof}
 		For $r\le T$, $\E_r|X_T-X_{r-}|=\E_r(X_T-X_r)+\Delta X_r=\beta^T_r+\Delta X_r$, since $X_{r-}$ is $\cff_r$-measurable and $X$ is nondecreasing. As every jump of $X$ after $s$ is part of the increment $X_T-X_{s-}$, we have $\sup_{r\in[s,T]}\Delta X_r\le X_T-X_{s-}$, whence $X^\sharp_{s,T}\le K+X_T-X_{s-}$. Taking $\E_s$ and using the identity again at $r=s$ gives $\E_sX^\sharp_{s,T}\le\Delta X_s+2K\le J_t+2K$ for $s\le t$, which completes the proof of \eqref{eqn.mono1}.
 
-		Since $K$ need not be integrable, neither need be $X^\sharp_T$. We therefore put $Y=(X-X_0)/(1\vee K)$. The process $Y$ is nondecreasing, RCLL and adapted with $Y_0=0$, and, since $1\vee K$ is $\cff_0$-measurable, for every $t\in[0,T]$,
+		Since $K$ need not be integrable, neither need be $X^\sharp_T$. We therefore put $U=(X-X_0)/(1\vee K)$. The process $U$ is nondecreasing, RCLL and adapted with $U_0=0$, and, since $1\vee K$ is $\cff_0$-measurable, for every $t\in[0,T]$,
 		\begin{align*}
-			\E_t(Y_T-Y_t)=\frac{\beta^T_t}{1\vee K}\le\frac{K}{1\vee K}\le1 .
+			\E_t(U_T-U_t)=\frac{\beta^T_t}{1\vee K}\le\frac{K}{1\vee K}\le1 .
 		\end{align*}
-		The case $t=0$ shows that $\E Y_T\le1$, so that $Y$ is integrable. Put $K'=K/(1\vee K)\in(0,1]$. The opening computation, applied to $Y$ with $K'$, gives
+		The case $t=0$ shows that $\E U_T\le1$, so that $U$ is integrable. Put $K'=K/(1\vee K)\in(0,1]$. The opening computation, applied to $U$ with $K'$, gives $U^\sharp_T\le U_T+K'\le1+U_T$, so that \cref{cor.maximaldagger} applies to $U$.
+
+		Moreover, every term in its right-open sharp grid satisfies
 		\[
-			Y^\sharp_{s,T}\le Y_T-Y_{s-}+K'.
+			\E_q(U_T-U_{q-})=\E_q(U_T-U_q)+\Delta U_q\le 2K' .
 		\]
-		With $Y_{0-}=Y_0=0$, this gives at $s=0$ the integrable bound $Y^\sharp_T\le Y_T+K'\le1+Y_T$, so that \cref{cor.maximaldagger} applies to $Y$.
-		% Moreover, $\E_sY^\sharp_{s,T}=\E_sX^\sharp_{s,T}/(1\vee K)$, which also provides the RCLL version of $s\mapsto\E_sX^\sharp_{s,T}$ used in \eqref{eqn.mono1}. 
-		Since the running largest jump of $Y$ is $J_t/(1\vee K)$, the same computation gives
+		Hence $Y^U_{t,T}\le2K'$, and conditional expectation gives $B^U_t\le2K'$. Since the running largest jump of $U$ is $J_t/(1\vee K)$, its normaliser in \eqref{def.regularisedsharp} satisfies
 		\begin{align}\label{tmp.monoY}
-			\E_s Y^\sharp_{s,T}\le (J_t+2K)/(1\vee K).
+			\Psi^U_t\le\frac{J_t+2K}{1\vee K}.
 		\end{align}
-		Applying \eqref{est.X2} to $Y$ and enlarging the denominator by means of \eqref{tmp.monoY}, we have
+		Applying \eqref{est.X2} to $U$ and enlarging the denominator by means of \eqref{tmp.monoY}, we have
 		\begin{align*}
 			\Big\|\sup_{t\in[0,T]}\frac{X_t-X_0}{\varepsilon(1\vee K)+J_t+2K}\Big\|_m\le2c_mm .
 		\end{align*}
@@ -243,7 +244,7 @@
 \[
 	\E_r|X_T-X_r|=\beta^T_r ,
 \]
-which does not see the jump at time $r$, and the resulting sharp function is at most $K$. The corresponding form of \eqref{est.X2}, with a normaliser at most $\varepsilon+K$, is false for $m>1$, even if one enlarges the normaliser to $\varepsilon+J_{t-}+2K$. Indeed, let $X_t=\sum_{i\le N_t}\eta_i$ be a compound Poisson process, where $N$ is a Poisson process of intensity $\mu>0$ and the claims $\eta_i$ are independent of $N$, independent and identically distributed, nonnegative, with $\E\eta_1<\infty$ and $\E\eta_1^m=\infty$. One has that $\beta^T_r\le K:=\mu T\,\E\eta_1$ for every $r\in[0,T]$. At the time of the first claim, $J_{t-}=0$ and $X_t=\eta_1$, so that
+which does not see the jump at time $r$, and the resulting sharp function is at most $K$. The corresponding normalised estimate with no current-jump term, and hence with a normaliser at most $\varepsilon+K$, is false for $m>1$, even if one enlarges the normaliser to $\varepsilon+J_{t-}+2K$. Indeed, let $X_t=\sum_{i\le N_t}\eta_i$ be a compound Poisson process, where $N$ is a Poisson process of intensity $\mu>0$ and the claims $\eta_i$ are independent of $N$, independent and identically distributed, nonnegative, with $\E\eta_1<\infty$ and $\E\eta_1^m=\infty$. One has that $\beta^T_r\le K:=\mu T\,\E\eta_1$ for every $r\in[0,T]$. At the time of the first claim, $J_{t-}=0$ and $X_t=\eta_1$, so that
 \[
 	\E\sup_{t\in[0,T]}\Big(\frac{X_t}{\varepsilon+J_{t-}+2K}\Big)^m
 	\ge\PP(N_T\ge1)\,\frac{\E\eta_1^m}{(\varepsilon+2K)^m}=\infty .
@@ -287,20 +288,21 @@ and $N_T$ has finite moments of all orders, whatever the law of the claims.
 	\begin{align*}
 		\rho^\phi_{s,t}\le\sup_{s\le S\le T\le t} \|\phi_S^{-1}\E_S|V_T-V_{S-}|\|_\infty\le[V]_{\bmo_\phi}.
 	\end{align*}
-	The relation between \cref{cor.maximaldagger} and weighted BMO processes is that any RCLL adapted integrable stochastic process is BMO with a suitable weight. Indeed, let $X$ be as in \cref{cor.maximaldagger} and fix $\tau>0$.
-	For stopping times $S\le T\le \tau$, we have 
+	The relation between \cref{cor.maximaldagger} and weighted BMO processes is that any RCLL adapted integrable stochastic process is BMO with a suitable weight. Indeed, let $X$ be as in \cref{cor.maximaldagger}, fix $\tau>0$, and use the notation of \eqref{def.regularisedsharp}. For stopping times $S\le T\le\tau$, right approximation after $T$ and the definition of the right-open grid give
 	\begin{align*}
-	 	\E_Sd(X_T,X_\tau)=\E_S\1_{(T<\tau)}\!\lim_{\varepsilon\downarrow0}\E_{T+\varepsilon}\!d(X_{T+\varepsilon-},X_\tau)
-	 	\le \E_S\sup_{S\le t\le \tau}\E_td(X_{t-},X_\tau)=\E_S X^\sharp_{S,\tau}
-	 	% \le \sup_{s\in[0,\tau]}\E_s X^\sharp
+		\E_Sd(X_T,X_\tau)\le \E_SY_{S,\tau}=B_S.
 	\end{align*}
-	and hence 
+	Moreover, the same approximation after $S$ gives
 	\begin{align*}
-			\E_S|d(X_0,X_T)-d(X_0,X_{S-})|&\le \E_S d(X_T,X_\tau)\\ 
-			&\quad+\E_S d(X_{S-},X_\tau)\le 2\E_S X^\sharp_{S,\tau}.
-		% \le 2\sup_{s\in[0,\tau]}\E_s X^\sharp.
+		\E_Sd(X_{S-},X_\tau)\le D_S+\E_Sd(X_S,X_\tau)\le D_S+B_S.
 	\end{align*}
-	This shows that for every $\varepsilon>0$, $d(X_0,X_\cdot)\in\bmo_{2\E_\cdot X^\sharp_{\cdot, \tau}+\varepsilon}$ with $[X]_{\bmo_{2\E_\cdot X^\sharp_{\cdot, \tau}+\varepsilon}}\le 1$. 
+	Consequently, for $V_t=d(X_0,X_t)$,
+	\begin{align*}
+		\E_S|V_T-V_{S-}|
+		&\le \E_Sd(X_T,X_\tau)+\E_Sd(X_{S-},X_\tau)\\
+		&\le 2B_S+D_S\le 2\Psi_S.
+	\end{align*}
+	Thus, for every $\varepsilon>0$, $V$ belongs to $\bmo_{2\Psi+\varepsilon}$ with modulus at most one. The separate jump term is necessary because the open lower endpoint in $Y_{S,\tau}$ omits the term at $S$.
 
 	John--Nirenberg inequalities for weighted BMO processes are described in the following result.
 		\begin{theorem}\label{thm.bmophi}
@@ -574,40 +576,27 @@ with $J_0=0$, and
 		
 	
 	\begin{proof}[\bf Proof of \cref{cor.maximaldagger}]
-		Let $\phi$ be a RCLL version of  the process $t\mapsto 2\E_tX^\sharp_{t,\tau}$. We have seen earlier in \cref{sec:introduction} that for every $\varepsilon>0$, $V_{\cdot}:=d(X_0,X_{\cdot})$ belongs to $\bmo_{\phi+\varepsilon}$ with $[V]_{\bmo_{\phi+\varepsilon}}\le 1$. 
-		% We note that $\phi$ is non-increasing.
-		Applying \eqref{ineq.JNweighted} and sending $\varepsilon\downarrow0$, we have for every $m\in(0,\infty)$ that
-		\begin{align*}
-		 	\|\sup_{t\in[0,\tau]}|V_t|\|_m\le (2c_mm)\|\sup_{t\in[0,\tau]}\E_tX^\sharp_{t,\tau}\|_m,
-		\end{align*}
-		which shows \eqref{est.upperbound}.
-		\eqref{est.X2} is a direct consequence of \eqref{est.jnweight2} and \eqref{est.X3} follows from \eqref{est.X2}.
-		When $m>1$, combining with the Doob's maximal inequality 
-		\[
-			\|\sup_{t\le \tau}\E_tX^\sharp_{t,\tau}\|_m\le \|\sup_{t\le \tau}\E_tX^\sharp_\tau\|_m\le \frac m{m-1}\|X^\sharp_\tau\|_m,
-		\] we obtain the later inequality in \eqref{est.Smaximal}.  We observe that  by triangle inequality,
-		\begin{align*}
-			X^\sharp_\tau\le\sup_{t\in[0,\tau]}(\E_td(X_0,X_\tau)+d(X_0,X_t)).
-		\end{align*}
-		Hence, by Doob's maximal inequality,
-		\[
-			\|X^\sharp_\tau\|_m\le \Big(\frac{m}{m-1}+1\Big)\Big\|\sup_{t\in[0,\tau]}d(X_0,X_t)\Big\|_m,
-		\]
-		which is the first inequality in \eqref{est.Smaximal}.
-		% Noting that $X$ is trivial whenever $X^\sharp=0$,
-		% In the case when $X^\sharp$ is continuous, the process $\bar X^{\sharp}_t=\sup_{s\le t}X^\sharp_s$ is also continuous. The above argument applied to the stopped process $V_{T\wedge\cdot}\1_{G}$ for a bounded stopping time $T$ and $G\in\cff_0$ shows that
-		% \begin{align*}
-		% 	\E_0|X^\sharp_T|^2\le 9\E_0\sup_{t\le T}V_t^2
-		% 	\tand 
-		% 	\E_0\sup_{t\le T}V_t^2\le 64c_2^2 \E_0|\bar X^\sharp_T|^2.
-		% \end{align*}
-		% Observing that $\bar X^\sharp_t\le 2X^\sharp_t$, we apply \cref{lem.domination} to obtain \eqref{est.Smaximal} (with different constants) for every $m\in(0,2)$.
+		Put $V_t=d(X_0,X_t)$ and, for $\varepsilon>0$, $\phi_t=2\Psi_t+\varepsilon$. The construction in \cref{sec:introduction} gives $V\in\bmo_\phi$ with modulus at most one. Applying \eqref{ineq.JNweighted} and sending $\varepsilon\downarrow0$ gives \eqref{est.upperbound}; \eqref{est.X2} follows from \eqref{est.jnweight2}, and \eqref{est.X3} follows from \eqref{est.X2}.
 
-		To show \eqref{est.Smax01}, we note that $(\E_tX^{\sharp}_{t,\tau})$ is a non-negative supermartingale. Hence by \cite[Chapter II (1.15)]{MR1725357} $\PP(\sup_{t\le \tau}\E_tX^\sharp_{t,\tau}>\alpha)\le \frac1 \alpha\E_0X^\sharp_{\tau}$. Applying \cite[Lemma 2.22]{kuhn2022maximal} we have
+		For the remaining estimates, put $M_t=\E_tX^\sharp_\tau$, an RCLL nonnegative martingale. The original closed sharp supremum satisfies $\E_tX^\sharp_{t,\tau}\le M_t$, so the oscillation argument also puts $V$ in $\bmo_{2M+\varepsilon}$ with modulus at most one. Hence the upper estimate holds with $M$ in place of $\Psi$. When $m>1$, Doob's maximal inequality therefore gives
+		\[
+			\|\sup_{t\le\tau}V_t\|_m\le 2c_mm\|\sup_{t\le\tau}M_t\|_m
+			\le\frac{2c_mm^2}{m-1}\|X^\sharp_\tau\|_m,
+		\]
+		which is the later inequality in \eqref{est.Smaximal}. For the first one, the triangle inequality gives
 		\begin{align*}
-			\|\sup_{t\le \tau}\E_tX^\sharp_{t,\tau}\|_m\le (1-m)^{-1/m}\|\E_0X^{\sharp}_\tau\|_m
+			X^\sharp_\tau\le\sup_{t\in[0,\tau]}(\E_td(X_0,X_\tau)+d(X_0,X_t)),
 		\end{align*}
-		which, together with \eqref{est.upperbound}, shows \eqref{est.Smax01}.
+		and hence, again by Doob's maximal inequality,
+		\[
+			\|X^\sharp_\tau\|_m\le\Big(\frac{m}{m-1}+1\Big)\|\sup_{t\in[0,\tau]}d(X_0,X_t)\|_m .
+		\]
+
+		To show \eqref{est.Smax01}, regard the nonnegative martingale $M$ as a supermartingale. By \cite[Chapter II (1.15)]{MR1725357} and \cite[Lemma 2.22]{kuhn2022maximal},
+		\[
+			\|\sup_{t\le\tau}M_t\|_m\le(1-m)^{-1/m}\|\E_0X^\sharp_\tau\|_m .
+		\]
+		Combining this with the upper estimate using $M$ proves \eqref{est.Smax01}.
 	\end{proof}
 
 	% Next, we discuss weighted VMO spaces. 
@@ -1226,7 +1215,7 @@ with $J_0=0$, and
 		\]
 		where the law of $\Lambda$ may be unbounded or heavy-tailed; integrability, $\E\Lambda<\infty$, suffices. The resulting bound is uniform over the law of $\Lambda$, and the normaliser uses the model's total intensity. More generally, if $N_0>0$ almost surely is an integrable $\cff_0$-measurable number of individuals generating jumps at individual rates bounded by $\mu>0$, then $B_T\le N_0\mu T$. For $T>0$, taking $\Phi=N_0\mu T$ gives the same bounds uniformly in the law of $N_0$. If $N_0$ may vanish, the same result applies with $\Phi=N_0\mu T+\varepsilon$ for any $\varepsilon>0$, using that enlarged normaliser.
 
-		\emph{Limitation.} A bound revealed only along the path is not an initial budget. For a Cox process with compensator $\int_0^t\Lambda_s\,ds$ and path-revealed intensity, $B_T$ is generally only $\cff_T$-measurable, so this clause does not apply unless an admissible $\cff_0$-measurable bound is available. In that setting, use \cref{cor.maximaldagger}, with weight $\phi_t=2\E_tX^\sharp_{t,\tau}$, which does not require a pathwise bound on the total compensator.
+		\emph{Limitation.} A bound revealed only along the path is not an initial budget. For a Cox process with compensator $\int_0^t\Lambda_s\,ds$ and path-revealed intensity, $B_T$ is generally only $\cff_T$-measurable, so this clause does not apply unless an admissible $\cff_0$-measurable bound is available. In that setting, use the normalised form \eqref{est.X2} of \cref{cor.maximaldagger}, which does not require a pathwise bound on the total compensator.
 	\end{remark}
 
 	\medskip
@@ -1464,34 +1453,6 @@ with $J_0=0$, and
 			\frac{n-1}{(e^{3}\lambda)^p}\le\sum_{k=1}^n w^\phi_{t_{k-1},t_k}(V)\le w^\phi_{0,\tau}(V),
 		\end{align*}
 		which implies that $n\le 1+(e^{3}\lambda)^p w^\phi_{0,\tau}(V)$. 
-	\end{proof}
-	\begin{corollary}\label[corollary]{cor.vmoweight}
-		Let $(V_t)_{t\in[0,\tau]}$ be a process in $\vmo_\phi^{p-\var}$ with $p\in(1,\infty)$, and write $p'=p/(p-1)$. Assume that there is $q\in(1,\infty)$ such that
-		\begin{align*}
-			\E \exp\left({\lambda|\phi_\tau|^{\frac{p'}{q-1}}}\right)<\infty \text{ for every }\lambda>0.
-		\end{align*}
-		Assume in addition that $\phi$ is a supermartingale. Then
-		\begin{align*}
-			\E\exp\left(\lambda\sup_{t\in[0,\tau]}|V_t-V_0|^{\frac{p'}{q}}\right)<\infty \text{ for every }\lambda>0.
-		\end{align*}
-	\end{corollary}
-	\begin{proof}
-		If $w^\phi_{0,\tau}(V)=0$, $V$ is constant and the claim is trivial. We thus assume that $w^\phi_{0,\tau}(V)\neq0$. Put $X=\sup_{t\in[0,\tau]}|V_t-V_0|$, $Y=\phi^*_{0,\tau}$ and $R=p'/(q-1)$. By Doob's maximal inequality for the nonnegative supermartingale $\phi$, $\|Y\|_r\le r'\|\phi_\tau\|_r$ for every $r>1$, where $r'=r/(r-1)$. Applying this to the moment series for $Z=Y^R$ gives constants $c=c(p,q)\ge1$ and $C(\lambda)$ such that
-		\[
-			\E e^{\lambda Y^R}\le C(\lambda)+\E e^{c\lambda\phi_\tau^R}<\infty\qquad\text{for every }\lambda>0,
-		\]
-		where the finitely many lower-order terms for which Doob's inequality does not apply are included in $C(\lambda)$; they are finite by interpolation between $1$ and $\E Y^2<\infty$, and the last finiteness is the hypothesis.
-		Let $\lambda,\varepsilon$ be positive. Young's inequality, with $q'=q/(q-1)$, gives
-		\begin{align*}
-			\lambda X^{\frac{p'}q}\le \frac{\varepsilon^q}q\left(\frac XY\right)^{p'}
-			+\frac{(\varepsilon^{-1}\lambda)^{q'}}{q'}Y^{\frac{p'q'}q}.
-		\end{align*}
-		Using H\"older's inequality and $p'q'/q=R$, we obtain
-		\begin{align*}
-			\E e^{\lambda X^{p'/q}}\le \left[\E e^{\varepsilon^q (X/Y)^{p'}}\right]^{1/q}
-			\left[\E e^{(\varepsilon^{-1}\lambda)^{q'}Y^R}\right]^{1/q'}.
-		\end{align*}
-		Since $X/Y\le\sup_{t\in[0,\tau]}|V_t-V_0|/\phi^*_{0,t}$, we can choose $\varepsilon$ sufficiently small and apply \eqref{est.phi2super} to the first factor; the second is finite by the estimate above.
 	\end{proof}
 	% \begin{align*}
 	% 	\left\||Z|_{\beta- \alpha- \varepsilon}\right\|_m\lesssim (|x|+\Gamma)e^{c\|V\|^{1/(\beta- \alpha)}_{\vmo^{\beta- \alpha}}} \quad \forall \varepsilon>0, m\ge2

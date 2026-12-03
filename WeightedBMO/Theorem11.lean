@@ -1,67 +1,38 @@
 import WeightedBMO.EstSmax01
 import WeightedBMO.EstSmaximal
 import WeightedBMO.EstX2X3
+import WeightedBMO.SharpMaximalProcess
 
 /-!
-# Theorem 1.1 end to end
+# Theorem 1.1 with the repaired sharp-process construction
 
-Khoa Lê, *Maximal inequalities, weighted BMO processes and the largest-jump normaliser*
-(arXiv:2211.15550), Theorem 1.1 (`cor.maximaldagger`), as a single statement:
-`cor_maximaldagger` concludes the five displayed estimates as the conjuncts of
-one conclusion, from one hypothesis bundle.
+The first three estimates use the normalizer `sharpNormalizer B D = B + D`.
+In the paper, `B = E_t Y_{t,τ}`, where `Y` is the right-open rational sharp grid,
+and `D` is the running jump supremum.  The associated BMO weight is
+`sharpWeight B D ε = 2(B+D) + ε`; here the strict positivity is carried by
+`hBpos`, as in the unregularized exposition.  The hypotheses `hdom`, `hdomL`,
+and `hdata` are precisely the stopping-time bundle for this normalizer.
 
-## The three objects
+The last two estimates use a separate terminal-sharp weight `ψ`, its terminal
+random variable `Ψ`, and martingales `M`, `N`.  Keeping these objects separate is
+essential: `B+D` need not be a supermartingale, and the initial value of the
+right-open `B` need not equal the terminal-sharp expectation used by `Smax01`.
 
-The paper's theorem involves three distinct objects, and the statement keeps
-them separate:
+The explicit RCLL, adaptedness, and domination properties are hypotheses.
+`SharpMaximalProcess.lean` constructs the right-open grid and the jump/normalizer
+objects, but mathlib does not provide the Dellacherie--Meyer RCLL modification or
+continuous-time optional sampling needed to discharge the complete construction
+from `X` alone.  No extra axioms or proof holes are introduced.
 
-* the **weight** `ψ`, which in the paper is `t ↦ E_t X^♯_{t,τ}` — the
-  nonnegative supermartingale of `est.upperbound` (`estSmax01`'s `hψ`), with the
-  two stopping-time domination properties `hdom`, `hdomL` that make
-  `d(X_s, X_·)` lie in weighted BMO with weight `2ψ`;
-* the **horizon sharp maximal function** `Ψ`, which in the paper is
-  `X^♯_τ = X^♯_{0,τ} = sup_{s∈[0,τ]} E_s d(X_{s-},X_τ)` — the object of
-  `est.Smaximal`;
-* the two **martingales** `M` and `N`, in the paper `M = 2 E_· X^♯_τ` (so
-  `M_τ = 2X^♯_τ`) and `N = E_· d(X_0,X_τ)` (so `N_τ = d(X_0,X_τ)`).
+## Constants
 
-`ψ` and `Ψ` cannot be merged: in the paper `ψ_τ = E_τ X^♯_{τ,τ} =
-E_τ d(X_{τ-},X_τ)`, which is strictly smaller than `X^♯_τ` in general, so the
-terminal value of the weight is *not* the horizon sharp maximal function.  The
-one place where they meet is time `0`: `ψ_0 = E_0 X^♯_{0,τ} = E_0 X^♯_τ =
-E_0 Ψ`, which is the right-hand side of `est.Smax01`.
-
-## The five displays
-
-* `est.upperbound`, `‖sup_{t∈[0,τ]} d(X_0,X_t)‖_m ≤ 2 c_m m ‖sup_{t∈[0,τ]} ψ_t‖_m`
-  for every `m > 0` — `estUpperbound`; `2 * goodLambdaConstant p = 2 c_p p`
-  since `goodLambdaConstant p = p c_p`;
-* `est.X2`, the normalized form `sup_{ε>0} ‖·‖_m ≤ 2 c_m m` — `estX2`,
-  reduced to the paper's bare constant here by `eLpNorm_one` (the estimate
-  itself is stated for a finite measure, where the constant carries `‖1‖_p`);
-* `est.X3`, `sup_{ε>0} E exp(λ sup_t ·) ≤ M` for `λ ≤ (2e³)⁻¹` — `estX3`,
-  likewise reduced from `M · μ(univ)`; `exponentialBound` is the paper's `M`,
-  its term of index zero being one;
-* `est.Smaximal`, both inequalities,
-  `(m-1)/(2m-1)‖Ψ‖_m ≤ ‖sup_t d(X_0,X_t)‖_m ≤ (2c_m m²)/(m-1)‖Ψ‖_m` for
-  `m > 1` — `estSmaximal_lower` and `estSmaximal_upper` composed with
-  `M_τ = 2Ψ`;
-* `est.Smax01`, `‖sup_t d(X_0,X_t)‖_m ≤ 2c_m m (1-m)^{-1/m} ‖ψ_0‖_m` for
-  `0 < m < 1` — `estSmax01`, with no Kuhn hypothesis.
-
-## Differences from the paper, none of them in the constants
-
-* `‖·‖_m = (E|·|^m)^{1/m}` is `eLpNorm · (ofReal m) μ`; the paper's
-  `‖·‖_∞` case is not covered.
-* The paper has `τ > 0`; here `0 ≤ T`, so `T = 0` is also allowed.
-* `est.X3` is stated with `∫⁻ ofReal` rather than `E`; the integrand is
-  nonnegative, so the two agree.
-* `X` is described in the paper as an RCLL adapted integrable process; here
-  right-continuity, left limits, adaptedness and the integrability needed at
-  stopping times are the explicit hypotheses `cX`, `lX`, `mv`, `hdata`.
-* `X^♯` itself is not defined: `ψ` and `Ψ` stand in for it, because an RCLL
-  version of `t ↦ E_t X^♯_{t,τ}` is not available here (Dellacherie--Meyer II
-  (2.9)).
+The first three conjuncts have the same constants as the manuscript, with
+`sharpNormalizer B D` in their normalizers.  The `Smaximal` and `Smax01`
+conjuncts retain the terminal-martingale argument and its original constants.
+`goodLambdaConstant p = p c_p`, `2 * goodLambdaConstant p = 2 c_p p`, and
+`exponentialBound` is the manuscript's `M`.  The norm is
+`eLpNorm · (ENNReal.ofReal p) μ`; unlike the manuscript's range of parameters,
+`0 ≤ T` is allowed here.
 -/
 
 open MeasureTheory Set Filter Topology
@@ -98,19 +69,42 @@ set_option maxHeartbeats 1200000 in
 /-- **Theorem 1.1** (`cor.maximaldagger`) end to end: the five displayed
 estimates, from one set of hypotheses. -/
 theorem cor_maximaldagger {E : Type*} [PseudoMetricSpace E]
-    (X Xl : Ω → ℝ → E) (ψ : Ω → ℝ → ℝ) (Ψ : Ω → ℝ) (M N : ℝ → Ω → ℝ) {T : ℝ} (hT : 0 ≤ T)
+    (X Xl : Ω → ℝ → E) (B D ψ : Ω → ℝ → ℝ) (Ψ : Ω → ℝ) (M N : ℝ → Ω → ℝ)
+    {T : ℝ} (hT : 0 ≤ T)
     (hℱ : RightContinuousFiltration ℱ)
+    (hBpos : ∀ ω t, t ∈ Icc 0 T → 0 < B ω t)
+    (hBmeas : ∀ t ∈ Icc 0 T, Measurable[ℱ t] (fun ω => B ω t))
+    (hDnonneg : ∀ ω t, t ∈ Icc 0 T → 0 ≤ D ω t)
+    (hDmeas : ∀ t ∈ Icc 0 T, Measurable[ℱ t] (fun ω => D ω t))
     (hψpos : ∀ ω t, t ∈ Icc 0 T → 0 < ψ ω t)
     (hψmeas : ∀ t ∈ Icc 0 T, Measurable[ℱ t] (fun ω => ψ ω t))
     (hdom : ∀ (S U : Ω → ℝ) (hS : IsStoppingTime ℱ S), IsStoppingTime ℱ U →
       (∀ ω, 0 ≤ S ω) → (∀ ω, S ω ≤ U ω) → (∀ ω, U ω ≤ T) →
       ∀ G : Set Ω, MeasurableSet[hS.measurableSpace] G →
-        (∫ ω in G, dist (X ω (U ω)) (X ω T) ∂μ) ≤ ∫ ω in G, ψ ω (S ω) ∂μ)
+        (∫ ω in G, dist (X ω (U ω)) (X ω T) ∂μ) ≤
+          ∫ ω in G, sharpNormalizer B D ω (S ω) ∂μ)
     (hdomL : ∀ (S : Ω → ℝ) (hS : IsStoppingTime ℱ S),
       (∀ ω, 0 ≤ S ω) → (∀ ω, S ω ≤ T) →
       ∀ G : Set Ω, MeasurableSet[hS.measurableSpace] G →
-        (∫ ω in G, dist (Xl ω (S ω)) (X ω T) ∂μ) ≤ ∫ ω in G, ψ ω (S ω) ∂μ)
+        (∫ ω in G, dist (Xl ω (S ω)) (X ω T) ∂μ) ≤
+          ∫ ω in G, sharpNormalizer B D ω (S ω) ∂μ)
     (hdata : ∀ (S U : Ω → ℝ) (hS : IsStoppingTime ℱ S), IsStoppingTime ℱ U →
+      (∀ ω, 0 ≤ S ω) → (∀ ω, S ω ≤ U ω) → (∀ ω, U ω ≤ T) →
+      Measurable[hS.measurableSpace] (fun ω => sharpNormalizer B D ω (S ω)) ∧
+      Measurable[m] (fun ω => |dist (X ω 0) (X ω (U ω)) - dist (X ω 0) (Xl ω (S ω))|) ∧
+      Integrable (fun ω => |dist (X ω 0) (X ω (U ω)) - dist (X ω 0) (Xl ω (S ω))|) μ ∧
+      Integrable (fun ω => dist (X ω (U ω)) (X ω T)) μ ∧
+      Integrable (fun ω => dist (Xl ω (S ω)) (X ω T)) μ ∧
+      Integrable (fun ω => sharpNormalizer B D ω (S ω)) μ)
+    (hdomTerminal : ∀ (S U : Ω → ℝ) (hS : IsStoppingTime ℱ S), IsStoppingTime ℱ U →
+      (∀ ω, 0 ≤ S ω) → (∀ ω, S ω ≤ U ω) → (∀ ω, U ω ≤ T) →
+      ∀ G : Set Ω, MeasurableSet[hS.measurableSpace] G →
+        (∫ ω in G, dist (X ω (U ω)) (X ω T) ∂μ) ≤ ∫ ω in G, ψ ω (S ω) ∂μ)
+    (hdomLTerminal : ∀ (S : Ω → ℝ) (hS : IsStoppingTime ℱ S),
+      (∀ ω, 0 ≤ S ω) → (∀ ω, S ω ≤ T) →
+      ∀ G : Set Ω, MeasurableSet[hS.measurableSpace] G →
+        (∫ ω in G, dist (Xl ω (S ω)) (X ω T) ∂μ) ≤ ∫ ω in G, ψ ω (S ω) ∂μ)
+    (hdataTerminal : ∀ (S U : Ω → ℝ) (hS : IsStoppingTime ℱ S), IsStoppingTime ℱ U →
       (∀ ω, 0 ≤ S ω) → (∀ ω, S ω ≤ U ω) → (∀ ω, U ω ≤ T) →
       Measurable[hS.measurableSpace] (fun ω => ψ ω (S ω)) ∧
       Measurable[m] (fun ω => |dist (X ω 0) (X ω (U ω)) - dist (X ω 0) (Xl ω (S ω))|) ∧
@@ -121,6 +115,10 @@ theorem cor_maximaldagger {E : Type*} [PseudoMetricSpace E]
     (mv : ∀ u ∈ Icc 0 T, Measurable[ℱ u] (fun ω => dist (X ω 0) (X ω u)))
     (cX : ∀ ω u, u ∈ Ico 0 T → ContinuousWithinAt (X ω) (Ici u) u)
     (lX : ∀ ω u, u ∈ Ioc 0 T → Tendsto (X ω) (𝓝[<] u) (𝓝 (Xl ω u)))
+    (cB : ∀ ω u, u ∈ Ico 0 T → ContinuousWithinAt (B ω) (Ici u) u)
+    (lB : ∀ ω u, u ∈ Ioc 0 T → ∃ l, Tendsto (B ω) (𝓝[<] u) (𝓝 l))
+    (cD : ∀ ω u, u ∈ Ico 0 T → ContinuousWithinAt (D ω) (Ici u) u)
+    (lD : ∀ ω u, u ∈ Ioc 0 T → ∃ l, Tendsto (D ω) (𝓝[<] u) (𝓝 l))
     (cw : ∀ ω u, u ∈ Ico 0 T → ContinuousWithinAt (ψ ω) (Ici u) u)
     (lw : ∀ ω u, u ∈ Ioc 0 T → ∃ l, Tendsto (ψ ω) (𝓝[<] u) (𝓝 l))
     (hψbdd : ∀ ω, BddAbove ((fun t => 2 * ψ ω t) '' Icc 0 T))
@@ -142,16 +140,19 @@ theorem cor_maximaldagger {E : Type*} [PseudoMetricSpace E]
         eLpNorm (fun ω => intervalSup (fun u => dist (X ω 0) (X ω u)) 0 T)
           (ENNReal.ofReal p) μ ≤
           ENNReal.ofReal (2 * goodLambdaConstant p) *
-            eLpNorm (fun ω => intervalSup (fun t => ψ ω t) 0 T) (ENNReal.ofReal p) μ) ∧
+            eLpNorm (fun ω => intervalSup (fun t => sharpNormalizer B D ω t) 0 T)
+              (ENNReal.ofReal p) μ) ∧
     -- `est.X2`
     (∀ (ε : ℝ), 0 < ε → ∀ p : ℝ, 0 < p →
         eLpNorm (fun ω => intervalSup (fun t => dist (X ω 0) (X ω t) /
-          (ε + intervalSup (fun s => ψ ω s) 0 t)) 0 T) (ENNReal.ofReal p) μ ≤
+          (ε + intervalSup (fun s => sharpNormalizer B D ω s) 0 t)) 0 T)
+            (ENNReal.ofReal p) μ ≤
           ENNReal.ofReal (2 * goodLambdaConstant p)) ∧
     -- `est.X3`
     (∀ (ε rate : ℝ), 0 < ε → rate ≤ (2 * Real.exp 3)⁻¹ →
         (∫⁻ ω, ENNReal.ofReal (Real.exp (rate * intervalSup (fun t =>
-          dist (X ω 0) (X ω t) / (ε + intervalSup (fun s => ψ ω s) 0 t)) 0 T)) ∂μ) ≤
+          dist (X ω 0) (X ω t) /
+            (ε + intervalSup (fun s => sharpNormalizer B D ω s) 0 t)) 0 T)) ∂μ) ≤
           ENNReal.ofReal exponentialBound) ∧
     -- `est.Smaximal`, lower bound
     (∀ p : ℝ, 1 < p → ENNReal.ofReal ((p - 1) / (2 * p - 1)) *
@@ -170,24 +171,48 @@ theorem cor_maximaldagger {E : Type*} [PseudoMetricSpace E]
           (ENNReal.ofReal p) μ ≤
           ENNReal.ofReal (2 * goodLambdaConstant p * (1 - p) ^ (-(1 / p))) *
             eLpNorm (fun ω => ψ ω 0) (ENNReal.ofReal p) μ) := by
+  have hχpos : ∀ ω t, t ∈ Icc 0 T → 0 < sharpNormalizer B D ω t := by
+    intro ω t ht
+    exact add_pos_of_pos_of_nonneg (hBpos ω t ht) (hDnonneg ω t ht)
+  have hχmeas : ∀ t ∈ Icc 0 T, Measurable[ℱ t] (fun ω => sharpNormalizer B D ω t) := by
+    intro t ht
+    exact (hBmeas t ht).add (hDmeas t ht)
+  have hcχ : ∀ ω u, u ∈ Ico 0 T →
+      ContinuousWithinAt (sharpNormalizer B D ω) (Ici u) u := by
+    intro ω u hu
+    exact (cB ω u hu).add (cD ω u hu)
+  have hlχ : ∀ ω u, u ∈ Ioc 0 T →
+      ∃ l, Tendsto (sharpNormalizer B D ω) (𝓝[<] u) (𝓝 l) := by
+    intro ω u hu
+    obtain ⟨b, hb⟩ := lB ω u hu
+    obtain ⟨d, hd⟩ := lD ω u hu
+    exact ⟨b + d, hb.add hd⟩
+  have hχbdd : ∀ ω, BddAbove ((fun t => 2 * sharpNormalizer B D ω t) '' Icc 0 T) := by
+    intro ω
+    obtain ⟨d, hd⟩ := cadlag_bounded (hcχ ω) (hlχ ω)
+    refine ⟨2 * d, ?_⟩
+    rintro _ ⟨u, hu, rfl⟩
+    exact mul_le_mul_of_nonneg_left
+      ((le_abs_self (sharpNormalizer B D ω u)).trans (hd (mem_image_of_mem _ hu))) (by norm_num)
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro p hp
-    exact estUpperbound X Xl ψ hT hℱ hψpos hψmeas hdom hdomL hdata mv cX lX cw lw hψbdd hp
+    exact estUpperbound X Xl (sharpNormalizer B D) hT hℱ hχpos hχmeas hdom hdomL hdata
+      mv cX lX hcχ hlχ hχbdd hp
   · intro ε hε p hp
-    refine (estX2 X Xl ψ hT hℱ hψpos hψmeas hdom hdomL hdata mv cX lX cw lw hε hp).trans
-      (le_of_eq ?_)
+    refine (estX2 X Xl (sharpNormalizer B D) hT hℱ hχpos hχmeas hdom hdomL hdata
+      mv cX lX hcχ hlχ hε hp).trans (le_of_eq ?_)
     rw [eLpNorm_one hp, mul_one]
   · intro ε rate hε hrate
-    refine (estX3 X Xl ψ hT hℱ hψpos hψmeas hdom hdomL hdata mv cX lX cw lw hε hrate).trans
-      (le_of_eq ?_)
+    refine (estX3 X Xl (sharpNormalizer B D) hT hℱ hχpos hχmeas hdom hdomL hdata
+      mv cX lX hcχ hlχ hε hrate).trans (le_of_eq ?_)
     rw [measure_univ, mul_one]
   · intro p hp
     exact estSmaximal_lower X Ψ N hT (fun u hu => (mv u hu).mono (ℱ.le u) le_rfl)
       (fun ω u hu => continuousWithinAt_const.dist (cX ω u hu)) hAb hN hNmeas hN0 hNc hNb hNT
       hΨ0 hΨ hp
   · intro p hp
-    have hupper := estSmaximal_upper X Xl ψ M hT hℱ hψpos hψmeas hdom hdomL hdata mv cX lX cw lw
-      hM hMmeas hM0 hMc hwt hp
+    have hupper := estSmaximal_upper X Xl ψ M hT hℱ hψpos hψmeas
+      hdomTerminal hdomLTerminal hdataTerminal mv cX lX cw lw hM hMmeas hM0 hMc hwt hp
     have hMT' : eLpNorm (M T) (ENNReal.ofReal p) μ =
         ENNReal.ofReal 2 * eLpNorm Ψ (ENNReal.ofReal p) μ := by
       rw [eLpNorm_congr_ae hMΨ, eLpNorm_two_mul]
@@ -202,6 +227,7 @@ theorem cor_maximaldagger {E : Type*} [PseudoMetricSpace E]
       show 2 * (goodLambdaConstant p * (p / (p - 1))) =
         2 * goodLambdaConstant p * (p / (p - 1)) from by ring]
   · intro p hp hp1
-    exact estSmax01 X Xl ψ hT hℱ hψpos hψmeas hdom hdomL hdata mv cX lX cw lw hψbdd hψ hp hp1
+    exact estSmax01 X Xl ψ hT hℱ hψpos hψmeas hdomTerminal hdomLTerminal hdataTerminal
+      mv cX lX cw lw hψbdd hψ hp hp1
 
 end WeightedBMO

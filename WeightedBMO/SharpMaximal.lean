@@ -2,31 +2,21 @@ import WeightedBMO.JohnNirenberg
 import WeightedBMO.DoobMaximal
 
 /-!
-# Theorem 1.1 of *Maximal inequalities, weighted BMO processes and the largest-jump normaliser*
+# Sharp-weight maximal estimates
 
-Khoa Lê, arXiv:2211.15550, deduces the maximal inequality
-`est.upperbound`/`est.Smaximal` for an RCLL adapted integrable process `X` in a
-metric space from the John--Nirenberg inequality `ineq.JNweighted` applied to the path
-`V_t = d(X_a, X_t)`. Its two ingredients are:
+`weightedBMOOfSharpMaximal` turns two stopping-time domination properties into a
+weighted BMO path of increments.  It is deliberately formulated for an abstract
+positive process `ψ`: the weighted conclusion has weight `2ψ` and modulus at most
+one.  In the repaired construction of `Theorem11.lean`, this process is
+`sharpNormalizer B D = B + D`, where `B` comes from the right-open rational sharp
+grid and `D` restores the running jump omitted at the open lower endpoint.
 
-* (b) `V` lies in weighted BMO with weight `2X^♯`, where
-  `X^♯_{s,T} = sup_{t∈[s,T]} E_s d(X_{t-}, X_T)` is the sharp maximal function.
-  The paper derives this from the two estimates
-  `E_S d(X_U, X_T) ≤ E_S X^♯_{S,T}` and `E_S d(X_{S-}, X_T) ≤ E_S X^♯_{S,T}`,
-  so we take a process `ψ` with those two domination properties as a
-  hypothesis instead of proving the measurability of the supremum over times
-  (which needs an RCLL version of `t ↦ E_t X^♯_{t,T}`, Dellacherie--Meyer II
-  (2.9), not available here).
-
-* (c) Doob's `L^p` maximal inequality, supplied by `WeightedBMO/DoobMaximal.lean`,
-  turns `‖sup_t E_t X^♯_{t,T}‖_p` into `p/(p-1) ‖X^♯_T‖_p`.
-
-This file proves both steps. `weightedBMOOfSharpMaximal` is (b).
-`sharpMaximal_eLpNorm_le` is `ineq.JNweighted` for the path of increments, with the exact
-costant `goodLambdaConstant p = p c_p` on the weight `2ψ`.
-`martingale_eLpNorm_maximal_le_of_terminal` is Doob's step in the form the
-paper uses. The continuous-time formulation of the Doob step still needs a
-maximal inequality for RCLL martingales, which mathlib does not have.
+`sharpMaximal_eLpNorm_le` is the resulting `est.upperbound` on every initial
+event, with `goodLambdaConstant p = p c_p`.  The declarations here accept the
+RCLL and domination properties as hypotheses, rather than claiming to prove the
+Dellacherie--Meyer modification or continuous-time optional sampling.  The
+terminal-martingale step used by `Smaximal` is kept separate from the new
+right-open `B` and from `D`; `B+D` need not be a supermartingale.
 -/
 
 open MeasureTheory Set Filter Topology

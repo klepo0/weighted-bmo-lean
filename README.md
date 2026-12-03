@@ -22,7 +22,7 @@ This project formalizes estimates from Khoa Lê's
 | Theorem 1.1, `est.upperbound` with the sharp maximal function as a hypothesis | `WeightedBMO.sharpMaximal_eLpNorm_le` |
 | Theorem 1.1, `est.upperbound` with the paper's constant `2c_p p` | `WeightedBMO.estUpperbound` |
 | **Theorem 1.1 end to end, all five displays at once** | `WeightedBMO.cor_maximaldagger` |
-| `X^♯_{t,τ}` as an object (rational-grid supremum), measurable and antitone | `WeightedBMO.sharpMaximal` |
+| `Y_{t,τ}` as a right-open rational-grid supremum, measurable and antitone | `WeightedBMO.sharpMaximal` |
 | Theorem 1.1 (c), Doob's step for a martingale with terminal value `Ψ` | `WeightedBMO.martingale_eLpNorm_maximal_le_of_terminal` |
 | Continuous-time Doob step over `[0,T]`, sharp constant `p/(p-1)` | `WeightedBMO.eLpNorm_supOn_le` |
 | `est.Smaximal`, right-hand side, end to end | `WeightedBMO.estSmaximal_upper` |
@@ -162,6 +162,12 @@ single random variable, not the terminal value of the weight `ψ`: in the paper
 So both inequalities of `est.Smaximal` are now stated end to end, each with the
 sharp maximal function supplied as a hypothesis.
 
+The general `weightedBMOOfSharpMaximal`/`estUpperbound` interface is deliberately
+abstract.  For the first three estimates of the repaired theorem it is instantiated
+with `sharpNormalizer B D`, not with the conditional expectation of the former
+closed sharp supremum.  The terminal-martingale `Smaximal` arguments remain a
+separate application of the same generic interface.
+
 ## The normalized and exponential forms
 
 `WeightedBMO/EstX2X3.lean` derives the two normalized forms of Theorem 1.1 from
@@ -238,110 +244,38 @@ The argument has three steps, all formalized:
   (`lintegral_rpow_le_of_weak`), which is `(1-p)^{-1/p}` after taking `p`-th
   roots (`eLpNorm_le_of_lintegral_rpow_le`).
 
-## `X^♯` as an object, and why `ψ`, `Ψ` are still hypotheses
+## The right-open sharp grid and the repaired weight
 
 `WeightedBMO/SharpMaximalProcess.lean` defines
 
 ```
-X^♯_{t,τ} = sup_{q ∈ ℚ ∩ [t,τ]} E_q d(X_{q-}, X_τ)     (sharpMaximal)
-X^♯_τ    = X^♯_{0,τ}                                    (sharpMaximalAt)
+Y_{t,τ} = sup_{q ∈ ℚ ∩ (t,τ]} E_q d(X_{q-}, X_τ)     (sharpMaximal)
+D_t     = d(X_{t-},X_t)                              (jumpSize)
+D^*_t   = sup_{s≤t} D_s                              (runningJumpMax)
+B+D and 2(B+D)+ε                                     (sharpNormalizer, sharpWeight)
 ```
 
-in `ℝ≥0∞`. Taking the supremum over `ℚ` rather than over `[t,τ]` makes it
-countable, which is what makes it an honest object here: it is measurable with
-no regularity assumption on the paths (`measurable_sharpMaximal` — a conditional
-expectation is strongly measurable and a countable supremum of measurable
-functions is measurable), it decreases in `t` (`sharpMaximal_antitone`), and
-each term of the supremum is dominated by it (`condExp_le_sharpMaximal`).  For
-right-continuous paths the rational supremum agrees with the supremum over
-`[t,τ]`, so this is the paper's `X^♯_{t,τ}` up to a null set.
+The lower endpoint is open deliberately. If `t_n ↓ t`, then
+`Y_{t_n,τ} ↑ Y_{t,τ}`; monotone convergence therefore gives right-continuity of
+`E B_t` for `B_t = E_t Y_{t,τ}`.  Together with antitonicity, this is the input to
+Dellacherie--Meyer II (2.9), which supplies the RCLL version of `B` in the paper.
+The right-open grid omits the current sharp term, so the weight restores the
+running jump `D^*` separately.  It is `2(B+D^*)+ε`, and `B+D^*` is **not** asserted
+to be a supermartingale.
 
-`cor_maximaldagger` still takes `ψ_t = E_t X^♯_{t,τ}` and `Ψ = X^♯_τ` as
-hypotheses rather than deriving them from `X`.  Doing that is exactly the
-regularisation step the paper delegates to Dellacherie--Meyer II (2.9), and it
-is not available here:
+`WeightedBMO/Theorem11.lean` applies the first three maximal estimates to
+`sharpNormalizer B D`.  The terminal-sharp `Smaximal` and `Smax01` arguments use
+a separate terminal-martingale weight `ψ` and keep their original constants.
+In particular, the initial value of the right-open `B` is not identified with the
+terminal-sharp expectation appearing in `Smax01`.
 
-* Mathlib has no right-continuous (RCLL) modification theorem for martingales or
-  supermartingales — there is nothing in `Mathlib/Probability` about càdlàg or
-  RCLL paths at all;
-* Mathlib's optional sampling is discrete-time only
-  (`Submartingale.expected_stoppedValue_mono`), so `E_S d(X_U, X_τ) ≤ ψ_S` for
-  arbitrary continuous-time stopping times `S ≤ U ≤ τ` cannot be derived from a
-  martingale property as it stands;
-* the upcrossing machinery exists for an abstract order
-  (`MeasureTheory.upcrossings`), but it is used in Mathlib only to get
-  convergence along `atTop`, not the one-sided limits at every `t` that an RCLL
-  modification needs.
-
-What would have to be built, in order, to discharge the two hypotheses:
-
-1. `X^♯` over the interval rather than the grid: `sup_{q ∈ ℚ ∩ [t,τ]}` equals
-   `sup_{s ∈ [t,τ]}` a.s. when `E_· d(X_{·-}, X_τ)` is right-continuous.
-2. `t ↦ E_t X^♯_{t,τ}` is a supermartingale whose mean is right-continuous
-   (the paper's argument: monotone convergence).
-3. Dellacherie--Meyer II (2.9): that supermartingale has an RCLL version — the
-   regularisation theorem, by upcrossings over `ℚ`.
-4. Continuous-time optional sampling at `S`, to turn the domination
-   `d(X_U, X_τ) ≤ X^♯_{S,τ}` into `E_S d(X_U, X_τ) ≤ ψ_S`.
-
-Steps 3 and 4 are the two large ones, and neither is a corollary of anything in
-Mathlib.
-
-## Theorem 1.1 end to end, audited against the paper
-
-`WeightedBMO/Theorem11.lean` states `cor.maximaldagger` as one theorem,
-`cor_maximaldagger`, whose conclusion is the conjunction of the five displayed
-estimates and whose hypotheses are a single bundle.
-
-Three distinct objects of the paper are kept apart, because they cannot be
-merged:
-
-* the **weight** `ψ`, in the paper `t ↦ E_t X^♯_{t,τ}`: the nonnegative
-  supermartingale of `est.upperbound`, with the two stopping-time domination
-  properties that put `d(X_s, X_·)` in weighted BMO with weight `2ψ`;
-* the **horizon sharp maximal function** `Ψ`, in the paper
-  `X^♯_τ = sup_{s∈[0,τ]} E_s d(X_{s-}, X_τ)`: the object of `est.Smaximal`;
-* the **martingales** `M` and `N`, in the paper `M = 2 E_· X^♯_τ` (so
-  `M_τ = 2X^♯_τ`) and `N = E_· d(X_0, X_τ)` (so `N_τ = d(X_0, X_τ)`).
-
-`ψ` and `Ψ` are not interchangeable: `ψ_τ = E_τ X^♯_{τ,τ} = E_τ d(X_{τ-}, X_τ)`,
-strictly below `X^♯_τ` in general. They meet only at time `0`, where
-`ψ_0 = E_0 X^♯_{0,τ} = E_0 X^♯_τ`, which is the right-hand side of
-`est.Smax01`.
-
-Line by line:
-
-| paper | `cor_maximaldagger` | verdict |
-|---|---|---|
-| `est.upperbound`: `‖sup_{t∈[0,τ]}d(X_0,X_t)‖_m ≤ 2c_m m ‖sup_t E_tX^♯_{t,τ}‖_m` | `2 * goodLambdaConstant p  eLpNorm (sup_t ψ_t)`, `goodLambdaConstant p = p c_p` | exact |
-| `est.X2`: `sup_{ε>0} ‖sup_t d(X_0,X_t)/(ε+sup_{s≤t}E_sX^♯_{s,τ})‖_m ≤ 2c_m m` | same integrand with `ψ` for `E_tX^♯_{t,τ}`, constant `2 * goodLambdaConstant p` | exact |
-| `est.X3`: `sup_{ε>0} E exp(λ sup_t ·) ≤ M`, `λ ≤ (2e³)⁻¹` | `∫⁻ ofReal exp(rate·sup_t ·) ≤ ofReal exponentialBound` | exact; `E` written `∫⁻ ofReal`, nonnegative integrand |
-| `est.Smaximal`: `(m-1)/(2m-1)‖X^♯_τ‖_m ≤ ‖sup_t d(X_0,X_t)‖_m ≤ (2c_m m²/(m-1))‖X^♯_τ‖_m` | the same two bounds with `Ψ` in place of `X^♯_τ` | exact |
-| `est.Smax01`: `‖sup_t d(X_0,X_t)‖_m ≤ (2c_m m/(1-m)^{1/m}) ‖E_0X^♯_τ‖_m` | `2 * goodLambdaConstant p * (1-p)^(-(1/p))  eLpNorm ψ_0` | exact |
-
-Two constants needed care in this audit and are now the paper's, not the
-formalization's:
-
-* `est.X2` is proved in `EstX2X3.lean` for a finite measure, where the
-  estimate naturally carries the factor `‖1‖_p = eLpNorm (fun _ => 1) (ofReal p) μ`.
-  The assembly removes it with `eLpNorm_one`, which shows `‖1‖_p = 1` on a
-  probability measure, so the conjunct is the paper's bare `2c_m m`.
-* `est.X3` is proved with the bound `M · μ(univ)`; the assembly removes the
-  `μ(univ)`. `exponentialBound` is the paper's `M`: its term of index zero is
-  `1` and the term of index `n ≥ 1` is `(c_n n)^n e^{-3n}/n!`, so it is
-  `1 + Σ_{m≥1}(c_m m)^m e^{-3m}/m!`.
-
-Differences that remain, none of them in a constant:
-
-* `‖·‖_m = (E|·|^m)^{1/m}` is `eLpNorm · (ofReal m) μ`; the paper's `‖·‖_∞`
-  case is not covered.
-* The paper takes `τ > 0`; here `0 ≤ T`, so `T = 0` is allowed too.
-* `X` is described in the paper as an RCLL adapted integrable process; here
-  right-continuity, left limits, adaptedness and the integrability at stopping
-  times are the explicit hypotheses `cX`, `lX`, `mv`, `hdata`.
-* `X^♯` itself is not defined, because an RCLL version of `t ↦ E_t X^♯_{t,τ}`
-  is not available here (Dellacherie--Meyer II (2.9)); `ψ` and `Ψ` stand in for
-  it, which is why the two are hypotheses rather than definitions.
+The explicit RCLL and stopping-time domination properties remain hypotheses.
+Mathlib does not provide the Dellacherie--Meyer modification or continuous-time
+optional sampling needed to derive the full bundle from `X`.  Thus the code
+records the repaired objects and proves the assembled inequalities from their
+precise hypotheses; it does not claim a formal proof of the regularization step.
+The guarded `#print axioms` checks in `Verify.lean` still cover the assembled
+`cor_maximaldagger` and the measurable/antitone right-open grid.
 
 ## Finite-grid estimates
 
