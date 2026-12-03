@@ -13,3 +13,4 @@ import WeightedBMO.SharpMaximalProcess
 import WeightedBMO.SharpTail
 import WeightedBMO.SharpTailUpper
 import WeightedBMO.SharpTailModels
+import WeightedBMO.SharpTailTwoPoint
