@@ -305,3 +305,9 @@ info: 'WeightedBMO.thm_sharp_upper' depends on axioms: [propext, Classical.choic
 -/
 #guard_msgs in
 #print axioms WeightedBMO.thm_sharp_upper
+
+/--
+info: 'WeightedBMO.PstarC_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms WeightedBMO.PstarC_le_exp

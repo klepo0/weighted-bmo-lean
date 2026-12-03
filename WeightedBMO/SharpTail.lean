@@ -289,6 +289,12 @@ theorem Fu_lambdaU {u : ℝ} (hu : 1 < u) {a : ℝ} (ha : 0 < a) :
   field_simp
   ring
 
+theorem lambdaU_pos {u a : ℝ} (hu : 1 < u) (ha : 0 < a) : 0 < lambdaU u a := by
+  have hu0 : 0 < u := by linarith
+  have h1 : 0 < u * (1 + a) - 1 := by nlinarith
+  simp only [lambdaU]
+  exact div_pos h1 ha
+
 theorem Fu_le {u : ℝ} (hu : 1 < u) {a lam : ℝ} (ha : 0 < a) (hlam : 0 < lam) :
     Fu u lam a ≤ Iu u a := by
   have hane : a ≠ 0 := ne_of_gt ha
