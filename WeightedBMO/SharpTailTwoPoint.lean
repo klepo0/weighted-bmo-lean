@@ -62,4 +62,53 @@ theorem twoPointCost_measurable {a : ℝ} {N : ℕ} (k : ℕ) :
     exact Measurable.ite (hk (measurableSet_singleton true)) measurable_const measurable_const
   · exact measurable_const
 
+
+/-! ## The coin space, its law and the filtration of the model -/
+
+abbrev tpSpace (N : ℕ) := Fin N → Bool
+
+noncomputable def tpMu (N : ℕ) (p : ℝ) : Measure (tpSpace N) :=
+  Measure.pi (fun _ : Fin N => twoPointMu p)
+
+theorem tpMu_isProbability {N : ℕ} {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) :
+    IsProbabilityMeasure (tpMu N p) := by
+  haveI : ∀ i : Fin N, IsProbabilityMeasure (twoPointMu p) := fun _ =>
+    ⟨twoPointMu_univ h0 h1⟩
+  refine ⟨?_⟩
+  rw [tpMu, Measure.pi_univ]
+  exact Finset.prod_eq_one (fun i _ => twoPointMu_univ h0 h1)
+
+def tpCoord (N : ℕ) (i : Fin N) (ω : tpSpace N) : Bool := ω i
+
+theorem tpCoord_stronglyMeasurable {N : ℕ} (i : Fin N) : StronglyMeasurable (tpCoord N i) :=
+  (measurable_pi_apply i).stronglyMeasurable
+
+noncomputable def tpNat (N : ℕ) :
+    Filtration (Fin N) (inferInstance : MeasurableSpace (tpSpace N)) :=
+  Filtration.natural (tpCoord N) (tpCoord_stronglyMeasurable (N := N))
+
+noncomputable def tpFilt (N : ℕ) (hN : 0 < N) (k : ℕ) : MeasurableSpace (tpSpace N) :=
+  if k = 0 then ⊥ else (tpNat N) ⟨min (k - 1) (N - 1), by omega⟩
+
+theorem tpFilt_le {N : ℕ} (hN : 0 < N) (k : ℕ) :
+    tpFilt N hN k ≤ (inferInstance : MeasurableSpace (tpSpace N)) := by
+  simp only [tpFilt]
+  split_ifs with h
+  · exact bot_le
+  · exact (tpNat N).le _
+
+theorem tpFilt_mono {N : ℕ} (hN : 0 < N) : Monotone (tpFilt N hN) := by
+  intro i j hij
+  by_cases hi : i = 0
+  · subst hi
+    exact bot_le
+  · have hj : j ≠ 0 := by omega
+    simp only [tpFilt, if_neg hi, if_neg hj]
+    exact (tpNat N).mono (by simp only [Fin.le_def]; omega)
+
+noncomputable def tpFiltration {N : ℕ} (hN : 0 < N) :
+    Filtration ℕ (inferInstance : MeasurableSpace (tpSpace N)) :=
+  ⟨tpFilt N hN, tpFilt_mono hN, tpFilt_le hN⟩
+
+
 end WeightedBMO
