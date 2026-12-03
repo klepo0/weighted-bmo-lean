@@ -10,3 +10,5 @@ import WeightedBMO.SupermartingaleLift
 import WeightedBMO.Kuhn
 import WeightedBMO.Theorem11
 import WeightedBMO.SharpMaximalProcess
+import WeightedBMO.SharpTail
+import WeightedBMO.SharpTailUpper

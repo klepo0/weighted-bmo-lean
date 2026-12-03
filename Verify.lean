@@ -275,3 +275,33 @@ info: 'WeightedBMO.sharpMaximal_antitone' depends on axioms: [propext, Classical
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms WeightedBMO.sharpMaximal_antitone
+
+/--
+info: 'WeightedBMO.Fu_lambdaU_au_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms WeightedBMO.Fu_lambdaU_au_ge
+
+/--
+info: 'WeightedBMO.log_Wlam_gt_Fu' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms WeightedBMO.log_Wlam_gt_Fu
+
+/--
+info: 'WeightedBMO.Fu_lambdaU_au_ge_bose' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms WeightedBMO.Fu_lambdaU_au_ge_bose
+
+/--
+info: 'WeightedBMO.Wlam_supermartingale' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms WeightedBMO.Wlam_supermartingale
+
+/--
+info: 'WeightedBMO.thm_sharp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms WeightedBMO.thm_sharp_upper
