@@ -28,6 +28,13 @@ open scoped ENNReal
 
 namespace WeightedBMO
 
+/-! The measurable space on `Bool` is pinned to `⊤` throughout this file, so that
+`Measure.map` and the two-point measure live in the same instance world and
+`Measure.map_apply` applies. -/
+section TwoPoint
+
+local instance : MeasurableSpace Bool := ⊤
+
 /-! ## The two-point measure on `Bool` -/
 
 /-- The two-point measure on `Bool`: mass `p` at `true` and `1 - p` at `false`. -/
@@ -231,5 +238,35 @@ theorem tpMu_Wlam_integrable {a p : ℝ} (ha : 0 < a) (h0 : 0 ≤ p) (h1 : p ≤
       simp
     exact hmul
   exact ⟨hae, hasFiniteIntegral_of_bounded hbound⟩
+
+/-- **The marginal map of one coin**: pushing the law of the `N` coins forward along the
+projection `ω ↦ ω i` gives the two-point measure. -/
+theorem tpMu_map_eval {N : ℕ} {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) (i : Fin N) :
+    (tpMu N p).map (fun ω : Fin N → Bool => ω i) = twoPointMu p := by
+  haveI : ∀ j : Fin N, IsProbabilityMeasure (twoPointMu p) := fun _ =>
+    twoPointMu_isProbabilityMeasure h0 h1
+  ext s hs
+  rw [Measure.map_apply (measurable_pi_apply i) hs]
+  have hset : (fun ω : Fin N → Bool => ω i) ⁻¹' s
+      = Set.pi univ (fun j : Fin N => if j = i then s else univ) := by
+    ext ω
+    constructor
+    · intro h
+      have h0 : ω i ∈ s := h
+      rw [Set.mem_pi]
+      intro j _
+      by_cases hj : j = i
+      · rw [if_pos hj, hj]; exact h0
+      · rw [if_neg hj]; exact Set.mem_univ _
+    · intro h
+      have h' := (Set.mem_pi.mp h) i (Set.mem_univ i)
+      rwa [if_pos rfl] at h' 
+  rw [hset, tpMu, Measure.pi_pi]
+  rw [Finset.prod_eq_single i
+    (fun j _ hj => by rw [if_neg hj]; exact twoPointMu_univ h0 h1)
+    (fun h => absurd (Finset.mem_univ i) h)]
+  rw [if_pos rfl]
+
+end TwoPoint
 
 end WeightedBMO
