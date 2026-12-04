@@ -23,7 +23,7 @@ evaluates a cylinder as a product of factor masses.
 -/
 
 noncomputable section
-open MeasureTheory Set Filter
+open MeasureTheory Set Filter ProbabilityTheory
 open scoped ENNReal
 
 namespace WeightedBMO
@@ -266,6 +266,22 @@ theorem tpMu_map_eval {N : ℕ} {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) (i : Fin
     (fun j _ hj => by rw [if_neg hj]; exact twoPointMu_univ h0 h1)
     (fun h => absurd (Finset.mem_univ i) h)]
   rw [if_pos rfl]
+
+/-- **The coins are independent**: the joint law of the coordinates is the product of the
+marginals, by `iIndepFun_iff_map_fun_eq_pi_map` and the marginal map. -/
+theorem tpMu_iIndepFun_coords {N : ℕ} {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) :
+    iIndepFun (fun i : Fin N => (fun ω : Fin N → Bool => ω i)) (tpMu N p) := by
+  haveI := tpMu_isProbability (N := N) h0 h1
+  have hmap : ∀ i : Fin N, (tpMu N p).map (fun ω : Fin N → Bool => ω i) = twoPointMu p :=
+    fun i => tpMu_map_eval h0 h1 i
+  have h1' : (tpMu N p).map (fun ω : Fin N → Bool => fun i : Fin N => ω i) = tpMu N p := by
+    have h : (fun ω : Fin N → Bool => fun i : Fin N => ω i) = id := by funext ω i; rfl
+    rw [h, Measure.map_id]
+  refine (iIndepFun_iff_map_fun_eq_pi_map
+    (fun i => (measurable_pi_apply i).aemeasurable)).2 ?_
+  rw [h1']
+  simp only [hmap]
+  rfl
 
 end TwoPoint
 
