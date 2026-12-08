@@ -148,12 +148,19 @@
 			X^\sharp_{t,\tau}=\sup_{s\in[t,\tau]}\E_sd(X_{s-}, X_\tau)
 			\tand X^\sharp_\tau=X^\sharp_{0,\tau}.
 		\end{align}
+		We also define the sharp functional on the rational part of any input set:
+		\begin{align}\label{def.sharpfunctional}
+			\mathcal X^\sharp(I):=\sup_{q\in I\cap\mathbb Q}\E_qd(X_{q-},X_\tau),
+			\qquad I\subset[0,\tau],
+		\end{align}
+		with $\sup\varnothing=0$. This is measurable for each fixed $I$, since $I\cap\mathbb Q$ is countable. The arguments involving $M_t$ and $\E_0X^\sharp_\tau$ retain the original closed terminal sharp function $X^\sharp_\tau$.
+
 		Assume that $X^\sharp_\tau$ is integrable. For the normalised estimates, define
 		\begin{align}\label{def.regularisedsharp}
-			Y_{t,\tau}&:=\sup_{q\in\mathbb Q\cap(t,\tau]}\E_qd(X_{q-},X_\tau), &
-			B_t&:=\E_tY_{t,\tau},\notag\\
-			D_t&:=d(X_{t-},X_t), & D_t^*&:=\sup_{0\le s\le t}D_s, &
-			\Psi_t&:=B_t+D_t^*.
+			Y_{t,\tau}&:=\mathcal X^\sharp((t,\tau]), &
+			B_t&:=\E_t\mathcal X^\sharp((t,\tau]),\notag\\
+			D_t&:=d(X_{t-},X_t), & J_t&:=\sup_{0\le s\le t}D_s, &
+			\Psi_t&:=\E_t\mathcal X^\sharp((t,\tau])+J_t.
 		\end{align}
 		We use an RCLL version of $B$, whose existence is explained after the statement. Then for every $\tau>0$ and $m\in(0,\infty)$,
 		\begin{gather}
@@ -178,7 +185,7 @@
 			\|\E_0X^\sharp_\tau\|_m  \quad\text{for every }m\in(0,1).
 		\end{align}
 	\end{theorem}
-	The right-open lower endpoint in \eqref{def.regularisedsharp} is essential. The process $B$ is a nonnegative supermartingale, since $Y_{t,\tau}$ is nonincreasing in $t$ and is bounded by the integrable random variable $X^\sharp_\tau$. Moreover, if $t_n\downarrow t$, then $Y_{t_n,\tau}\uparrow Y_{t,\tau}$, so monotone convergence gives $\E B_{t_n}\uparrow\E B_t$. Thus $t\mapsto\E B_t$ is right-continuous and, by \cite[Chapter II (2.9)]{MR1725357}, $B$ has an RCLL version. The running supremum $D^*$ is also RCLL: an RCLL path has only finitely many jumps larger than any fixed positive threshold on a compact interval. Hence $\Psi$ is RCLL and its running supremum is measurable. The open lower endpoint deliberately discards the current sharp term; $D^*$ restores the corresponding jump in the BMO weight.
+	The right-open lower endpoint in \eqref{def.regularisedsharp} is essential. The process $B$ is a nonnegative supermartingale, since $Y_{t,\tau}$ is nonincreasing in $t$ and is bounded by the integrable random variable $X^\sharp_\tau$. Moreover, if $t_n\downarrow t$, then $Y_{t_n,\tau}\uparrow Y_{t,\tau}$, so monotone convergence gives $\E B_{t_n}\uparrow\E B_t$. Thus $t\mapsto\E B_t$ is right-continuous and, by \cite[Chapter II (2.9)]{MR1725357}, $B$ has an RCLL version. The running supremum $J$ is also RCLL: an RCLL path has only finitely many jumps larger than any fixed positive threshold on a compact interval. Hence $\Psi$ is RCLL and its running supremum is measurable. The open lower endpoint deliberately discards the current sharp term; $J$ restores the corresponding jump in the BMO weight.
 
 	When $X$ is a real valued discrete martingale, \eqref{est.Smaximal} can be traced back at least to Garsia \cite[Theorem III.5.2]{MR0448538} and Stroock \cite{MR341601}. 
 	% When $X$ is a real valued square integrable continuous martingale with quadratic variation $\wei{X}$, the second inequality \eqref{est.Smaximal} deduces to the BDG upper bound
@@ -198,7 +205,7 @@
 
 	The left limit in the definition of $X^\sharp$ (cf. \eqref{def.dagger}) is crucial for most results discussed in this note.
 	As an example, the estimate $$\|\sup_{t\in[0,\tau]}d(X_0,X_t)\|_m\le c(m)\|\sup_{t\in[0,\tau]}\E_td(X_{t},X_\tau)\|_m, $$
-	which is obtained by removing the left limit in the sharp weight without adding $D^*$ separately, fails for $m>2$ even for a discrete martingale. A counterexample given by Os\c{e}kowski in \cite{MR3426632} is the martingale $g=(0,g_1,g_1,g_1,\ldots)$ with $\PP(g_1=-\varepsilon)=1-\PP(g_1=\varepsilon^{-1})=(1+\varepsilon^2)^{-1}$.
+	which is obtained by removing the left limit in the sharp weight without adding $J$ separately, fails for $m>2$ even for a discrete martingale. A counterexample given by Os\c{e}kowski in \cite{MR3426632} is the martingale $g=(0,g_1,g_1,g_1,\ldots)$ with $\PP(g_1=-\varepsilon)=1-\PP(g_1=\varepsilon^{-1})=(1+\varepsilon^2)^{-1}$.
 
 	For nondecreasing processes,  $X^\sharp$ can be estimated in closed form and yields an observable normaliser built from the conditional mean total increment and the running largest jump.
 	\begin{corollary}\label[corollary]{cor.mono}
@@ -300,7 +307,7 @@ and $N_T$ has finite moments of all orders, whatever the law of the claims.
 	\begin{align*}
 		\E_S|V_T-V_{S-}|
 		&\le \E_Sd(X_T,X_\tau)+\E_Sd(X_{S-},X_\tau)\\
-		&\le 2B_S+D_S\le 2\Psi_S.
+		&\le 2B_S+J_S\le 2\Psi_S.
 	\end{align*}
 	Thus, for every $\varepsilon>0$, $V$ belongs to $\bmo_{2\Psi+\varepsilon}$ with modulus at most one. The separate jump term is necessary because the open lower endpoint in $Y_{S,\tau}$ omits the term at $S$.
 
