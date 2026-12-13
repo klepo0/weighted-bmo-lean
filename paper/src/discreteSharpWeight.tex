@@ -1,0 +1,678 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+
+\title{Discrete and continuous sharp weights}
+
+\begin{document}
+\maketitle
+
+This note records a discrete-time counterpart of Theorem~1.1 in
+\emph{Maximal inequalities and weighted BMO processes}. The finite
+horizon makes all sharp suprema below measurable, but does not make
+the future sharp process adapted. The weight used for normalisation
+must also account for a jump away from the terminal value.
+
+\section{Statement}
+
+Let $(X_k)_{0\le k\le n}$ be an adapted process in a metric space
+$(\mathcal E,d)$, with $d(X_k,x_*)$ integrable for some fixed
+$x_*\in\mathcal E$ and every $k$. Write
+$\E_k=\E(\,\cdot\mid\F_k)$ and define, for $1\le k\le n$,
+\[
+ a_k=\E_k d(X_n,X_{k-1}),\qquad
+ b_k=\E_k d(X_n,X_k),\qquad
+ X^\sharp_k=\max_{k\le j\le n}a_j,
+\]
+\begin{gather*}
+ \phi_k=\max(a_k,b_k),\qquad
+ A_k=\max_{1\le j\le k}\phi_j,\qquad A=A_n,\\
+ Y=\max_{0\le k\le n}d(X_k,X_0).
+\end{gather*}
+In particular, $A$ need not equal $X^\sharp_1$. All these random
+variables are finite almost surely. For $m>0$ define
+\[
+ c_m^m=m\left(1+\frac1m\right)^{(m+1)^2},
+ \qquad
+ M=1+\sum_{m=1}^\infty\frac{(c_m m)^m}{m!}e^{-3m}.
+\]
+These are the constants used in Theorem~1.1 of the paper.
+
+\begin{theorem}\label{thm:discrete}
+For every $m>0$,
+\begin{align}
+ \norm{Y}_m&\le 2c_m m\,\norm{A}_m,\label{eq:unscaled}\\
+ \sup_{\varepsilon>0}
+ \left\|\max_{1\le k\le n}
+ \frac{d(X_k,X_0)}{\varepsilon+A_k}\right\|_m
+ &\le 2c_m m.\label{eq:scaled}
+\end{align}
+In fact, the unnormalised estimate also holds with the potentially
+smaller $X^\sharp_1$ in place of $A$:
+\begin{equation}\label{eq:global-sharp}
+ \norm{Y}_m\le 2c_m m\,\norm{X^\sharp_1}_m.
+\end{equation}
+Moreover, for every $\lambda\le(2e^3)^{-1}$,
+\begin{equation}\label{eq:exp}
+ \sup_{\varepsilon>0}\E\exp\left(
+ \lambda\max_{1\le k\le n}
+ \frac{d(X_k,X_0)}{\varepsilon+A_k}\right)\le M.
+\end{equation}
+The same normalised estimates hold with $A$ in place of $A_k$.
+For $m>1$ there is also the reverse bound
+\begin{equation}\label{eq:reverse}
+ \norm{A}_m\le \frac{2m}{m-1}\norm{Y}_m.
+\end{equation}
+\end{theorem}
+
+\section{Proof}
+
+The proof uses the following good-$\lambda$ lemma, included for
+completeness.
+
+\begin{lemma}\label{lem:goodlambda}
+Suppose that nonnegative random variables $U,W$ satisfy, for all
+$\alpha,\beta>0$ and $\theta\in(0,1)$,
+\[
+ \Pp(U>\alpha+\beta)
+ \le\theta\Pp(U>\alpha)+\Pp(W>\theta\beta).
+\]
+Then $\norm{U}_m\le c_m m\norm{W}_m$ for every $m>0$.
+\end{lemma}
+
+\begin{proof}
+Put $\beta=h\alpha$, multiply by $m\alpha^{m-1}$, and integrate
+over $(0,L/(1+h))$. Bounding the integrals on the right by their
+extensions to $(0,L)$ and $(0,\infty)$, respectively, and then
+letting $L\to\infty$ gives
+\[
+ \bigl((1+h)^{-m}-\theta\bigr)\E U^m
+ \le(\theta h)^{-m}\E W^m.
+\]
+This follows by monotone convergence whenever the coefficient is
+positive; the truncated inequality also covers the case of infinite
+moments. Choosing $h=1/m$ and
+$\theta=(m/(m+1))^{m+1}$ gives the stated constant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:discrete}]
+Write $V_k=d(X_k,X_0)$, so that $V_0=0$. Fix $\varepsilon>0$.
+For stopping times $1\le S\le T\le n$, put
+\[
+ D_{S,T}=\varepsilon+\max_{S\le j\le T}\phi_j.
+\]
+This denominator is $\F_T$-measurable. By the triangle inequality,
+conditioning at $T$ in the first term, and using
+$D_{S,T}\ge \varepsilon+a_S$ in the second, we obtain
+\begin{align}
+ \E_S\frac{|V_T-V_{S-1}|}{D_{S,T}}
+ &\le
+ \E_S\frac{d(X_T,X_n)}{D_{S,T}}
+ +\E_S\frac{d(X_n,X_{S-1})}{D_{S,T}}\notag\\
+ &=\E_S\frac{b_T}{D_{S,T}}
+ +\E_S\frac{d(X_n,X_{S-1})}{D_{S,T}}
+ \le 2.\label{eq:oscillation}
+\end{align}
+
+First consider
+\[
+ Z=\max_{1\le k\le n}\frac{V_k}{H_k},
+ \qquad H_k=\varepsilon+A_k,\quad H_0=\varepsilon.
+\]
+For $\alpha,\beta>0$, let $S$ and $T$ be the first indices at
+which $V_k/H_k$ exceeds $\alpha$ and $\alpha+\beta$, respectively,
+with either index set to $n$ if its level is not crossed. They are
+stopping times, $S\le T$, and the event $\{Z>\alpha\}$ belongs to
+$\F_S$. On $\{Z>\alpha+\beta\}$,
+\[
+ V_{S-1}\le\alpha H_{S-1},\qquad
+ V_T>(\alpha+\beta)H_T,\qquad D_{S,T}\le H_T.
+\]
+Consequently $|V_T-V_{S-1}|/D_{S,T}>\beta$ on that event. By
+\eqref{eq:oscillation} and conditional Markov,
+\begin{equation}\label{eq:recursion}
+ \Pp(Z>\alpha+\beta)\le \frac{2}{\beta}\Pp(Z>\alpha).
+\end{equation}
+For arbitrary $\theta\in(0,1)$, if $\theta\beta\ge2$,
+\eqref{eq:recursion} is bounded by $\theta\Pp(Z>\alpha)$; if
+$\theta\beta<2$, the additional term $\Pp(2>\theta\beta)$ is one.
+Lemma~\ref{lem:goodlambda}, with $W=2$, therefore gives
+$\norm{Z}_m\le2c_m m$, proving \eqref{eq:scaled}. Expanding the
+exponential in a series and using this estimate at integer moments
+gives \eqref{eq:exp}.
+
+For \eqref{eq:unscaled}, let $S,T$ instead be the first crossings
+of $\alpha$ and $\alpha+\beta$ by $V$, again capped at $n$. On
+$\{Y>\alpha+\beta\}$, one has
+$|V_T-V_{S-1}|>\beta$. On the additional event
+$2(\varepsilon+A)\le\theta\beta$, it follows that
+$|V_T-V_{S-1}|/D_{S,T}>2/\theta$. Conditioning at $S$ and using
+\eqref{eq:oscillation} gives
+\[
+ \Pp(Y>\alpha+\beta)
+ \le\theta\Pp(Y>\alpha)
+   +\Pp\bigl(2(\varepsilon+A)>\theta\beta\bigr).
+\]
+Lemma~\ref{lem:goodlambda} yields
+$\norm{Y}_m\le2c_m m\norm{\varepsilon+A}_m$. Letting
+$\varepsilon\downarrow0$ proves \eqref{eq:unscaled}; if
+$\E A^m=\infty$ the estimate is understood in the extended sense.
+Since $A_k\le A$, the normalised estimates also hold with $A$.
+
+To prove the sharper unnormalised bound \eqref{eq:global-sharp},
+write $C=X^\sharp_1$ and fix $\delta>0$. For stopping times
+$1\le S\le T\le n$, the event $\{C\le\delta\}$ implies both
+$a_S\le\delta$ and, on $\{T<n\}$, $a_{T+1}\le\delta$. Since
+$d(X_T,X_n)=0$ on $\{T=n\}$, conditioning at $T+1$ gives
+\[
+ \E_S\bigl[|V_T-V_{S-1}|\mathbf 1_{\{C\le\delta\}}\bigr]
+ \le a_S\mathbf 1_{\{a_S\le\delta\}}
+ +\E_S\bigl[
+   \mathbf 1_{\{T<n,\ a_{T+1}\le\delta\}}a_{T+1}\bigr]
+ \le2\delta.
+\]
+Taking $S,T$ to be the first crossings of $\alpha$ and
+$\alpha+\beta$ by $V$, and $\delta=\theta\beta/2$, yields
+\[
+ \Pp(Y>\alpha+\beta)
+ \le\theta\Pp(Y>\alpha)+\Pp(2C>\theta\beta).
+\]
+Lemma~\ref{lem:goodlambda} proves \eqref{eq:global-sharp}.
+
+Finally, both $d(X_n,X_{j-1})$ and $d(X_n,X_j)$ are at most
+$2Y$, so $\phi_j\le2\E_jY$ and $A\le2\max_{j\le n}\E_jY$.
+Doob's inequality proves
+\eqref{eq:reverse} for $m>1$ when $Y\in L^m$; otherwise the
+right-hand side is infinite.
+\end{proof}
+
+\section{What the future sharp process does and does not provide}
+
+\begin{remark}[Measurability versus adaptedness]
+Each $X^\sharp_k$ is measurable, but it need not be
+$\F_k$-measurable. For example, take $X_0=X_1=X_3=0$ and $X_2=Y$,
+where $Y$ is a nonconstant nonnegative integrable variable revealed
+at time $2$ and $\F_1$ is trivial. Then $X^\sharp_1=Y$.
+Consequently, $X^\sharp$ is not generally an admissible adapted
+weight in the paper's definition of weighted BMO.
+\end{remark}
+
+\begin{remark}[The adapted instantaneous weight is not generally BMO]
+Let $(X_0,X_1,X_2)=(0,Y,0)$, where $Y$ is an unbounded
+nonnegative integrable variable revealed at time $1$. Then $a_1=0$
+and, for $V_k=|X_k-X_0|$ and any $\varepsilon>0$,
+\[
+ \E_1\frac{|V_1-V_0|}{\varepsilon+a_1}
+ =\frac{Y}{\varepsilon}.
+\]
+Thus even $\varepsilon+a$ need not be a weighted BMO weight under
+the normalised stopping-time definition. In
+\eqref{eq:oscillation}, the proof instead uses the maximum of
+$\phi=\max(a,b)$ between the two stopping times.
+\end{remark}
+
+\begin{remark}[Projection gives a BMO weight]
+Alternatively, put $B_k=\E_kX^\sharp_k$ for $1\le k\le n$. For
+stopping times $1\le S\le T\le n$, the same triangle inequality and
+the tower property give
+\[
+ \E_S|V_T-V_{S-1}|
+ \le a_S+\E_Sb_T
+ =a_S+\E_S\bigl(\mathbf 1_{\{T<n\}}a_{T+1}\bigr)
+ \le 2B_S.
+\]
+Here $b_n=0$. Thus $B$ is adapted and gives a BMO weight on these indices after
+adding any $\varepsilon>0$. This is analogous to the projection in
+the continuous-time theorem. The normalised estimate in
+Theorem~\ref{thm:discrete}, however, uses the running maximum of
+$\max(a_j,b_j)$ and needs no projection.
+\end{remark}
+
+\begin{remark}[Why $a$ alone does not normalise]
+For the deterministic process $(X_0,X_1,X_2)=(0,1,0)$,
+$a_1=0$ but $|X_1-X_0|=1$. Thus even the running maximum of $a_j$
+up to the current time misses the first jump. Here $b_1=1$.
+
+Nor can the global future sharp variable $X^\sharp_1$ replace $A$
+in the normalised estimates uniformly. Take $X_0=0$, $X_1=1$ and
+$X_2$ equal to $1$ with probability $p$ and to $0$ otherwise, with
+$\F_1$ trivial. On $\{X_2=1\}$, which has probability $p$,
+\[
+ X^\sharp_1=p,\qquad \max_k|X_k-X_0|=1.
+\]
+The $m$th moment of their ratio is therefore at least $p^{1-m}$,
+which is unbounded as $p\downarrow0$ for every $m>1$.
+
+The current future supremum $X^\sharp_k$ also cannot normalise the
+past uniformly in $n$: for the deterministic process $X_k=k$,
+\[
+ X^\sharp_k=n-k+1,\qquad
+ \frac{|X_n-X_0|}{X^\sharp_n}=n.
+\]
+\end{remark}
+
+\section{Comparison with the analytic Fefferman--Stein inequality}
+
+For a locally integrable function $f$ on $\mathbb R^d$, write
+\[
+ \mathcal Mf(x)=\sup_{Q\ni x}\frac1{|Q|}\int_Q|f(y)|\,dy,
+ \qquad
+ f^\#(x)=\sup_{Q\ni x}\frac1{|Q|}\int_Q|f(y)-f_Q|\,dy,
+\]
+where the suprema are over cubes, and $f_Q=|Q|^{-1}\int_Qf$.
+The analytic Fefferman--Stein inequality compares the global
+$L^p$ norms of $\mathcal Mf$ and $f^\#$ for $1<p<\infty$.
+To make the connection with \eqref{eq:global-sharp} precise, we
+first work with a finite dyadic filtration on one cube.
+
+\subsection{Dyadic dictionary}
+
+Fix a cube $Q_0$, normalise Lebesgue measure on $Q_0$ to a
+probability measure, and let $\F_j$ be the sigma-algebra generated
+by its dyadic subcubes of generation $j$. Suppose $f$ is real-valued
+and $\F_n$-measurable, and put $f_j=\E_j f$. For $x\in Q_0$ let
+$Q_j(x)$ be its generation-$j$ dyadic cube. Ignoring cube boundaries,
+\[
+ f_j(x)=f_{Q_j(x)},\qquad
+ e_j(x):=\E_j|f-f_j|(x)
+ =\frac1{|Q_j(x)|}\int_{Q_j(x)}|f-f_{Q_j(x)}|.
+\]
+Thus the finite dyadic sharp function is
+\[
+ f^\#_{\mathcal D,n}=\max_{0\le j\le n}e_j.
+\]
+For $X_j=f_j$, the preceding sections instead use
+\[
+ a_j(x)=\E_j|f-f_{j-1}|(x)
+ =\frac1{|Q_j(x)|}\int_{Q_j(x)}
+       |f(y)-f_{Q_{j-1}(x)}|\,dy,\qquad
+ b_j=e_j.
+\]
+The analytic term $e_j$ compares $f$ to the \emph{current} cube
+mean. The term $a_j$ averages over that cube but compares $f$ to
+its \emph{parent} mean. It therefore also detects the martingale
+jump from the parent to the child.
+
+\begin{lemma}\label{lem:dyadic-comparison}
+Let $C=X^\sharp_1=\max_{1\le j\le n}a_j$. For $1\le j\le n$,
+\begin{equation}\label{eq:dyadic-pointwise}
+ |f_j-f_{j-1}|\le a_j,\qquad
+ e_j\le2a_j,\qquad
+ a_j\le2^d e_{j-1}.
+\end{equation}
+Consequently, for every $p\ge1$,
+\begin{equation}\label{eq:dyadic-norm-comparison}
+ \norm{f^\#_{\mathcal D,n}}_p
+ \le3\norm{C}_p
+ \le3\cdot2^d\norm{f^\#_{\mathcal D,n}}_p.
+\end{equation}
+All norms in this subsection are with respect to normalised
+Lebesgue measure on $Q_0$.
+\end{lemma}
+
+\begin{proof}
+Jensen's inequality gives
+$|f_j-f_{j-1}|=|\E_j(f-f_{j-1})|\le a_j$; the triangle
+inequality then gives $e_j\le a_j+|f_j-f_{j-1}|\le2a_j$.
+The final inequality in \eqref{eq:dyadic-pointwise} follows because
+$Q_j(x)\subset Q_{j-1}(x)$ and their volume ratio is $2^{-d}$.
+Hence $C\le2^d f^\#_{\mathcal D,n}$ pointwise. Also,
+$e_0=\E_0a_1\le\E_0C$ and
+\[
+ f^\#_{\mathcal D,n}\le e_0+2C\le\E_0C+2C.
+\]
+Conditional Jensen and the triangle inequality in $L^p$ prove
+the other bound.
+\end{proof}
+
+The initial term $e_0$ explains why the reverse comparison above is
+an $L^p$ statement rather than a pointwise one. For example, on
+$Q_0=[0,1)$ take $f=0$ on $[0,1/2)$, $f=1$ on $[1/2,3/4)$, and
+$f=-1$ on $[3/4,1)$. On the left half, $C=0$ but $e_0=1/2$.
+
+\subsection{Maximal functions and the initial mean}
+
+Combining \eqref{eq:global-sharp} with
+\eqref{eq:dyadic-pointwise} gives, for every $p>0$,
+\begin{equation}\label{eq:dyadic-martingale-fs}
+ \left\|\max_{0\le j\le n}|f_j-f_0|\right\|_p
+ \le 2^{d+1}c_p p\,\norm{f^\#_{\mathcal D,n}}_p.
+\end{equation}
+This is the direct dyadic counterpart of the analytic estimate:
+the maximal displacement of cube averages is controlled by a
+supremum of their local mean oscillations.
+
+There are two distinctions in the left-hand side. First,
+\eqref{eq:dyadic-martingale-fs} subtracts $f_0$, because a sharp
+function does not see constants. On a finite cube an estimate
+without an initial-mean term is false for nonzero constant $f$.
+Second, the analytic maximal function averages $|f|$, whereas the
+display uses $|f_j|$. For $p>1$, Doob's inequality bridges these
+in norm. More explicitly, define
+\[
+ \mathcal M_{\mathcal D,n}f
+ =\max_{0\le j\le n}\E_j|f|.
+\]
+Since $f$ is $\F_n$-measurable, writing $p'=p/(p-1)$ gives
+\begin{equation}\label{eq:dyadic-analytic-max}
+ \norm{\mathcal M_{\mathcal D,n}f}_p
+ \le |f_0|+p'\norm{f-f_0}_p
+ \le |f_0|+2^{d+1}c_p p p'\,
+       \norm{f^\#_{\mathcal D,n}}_p.
+\end{equation}
+Thus the comparison concerns equivalent $L^p$ quantities after
+the initial mean is accounted for; it is not a pointwise
+identification of the two maximal functions.
+
+The usual Euclidean formulation uses \emph{all} cubes rather than
+one finite dyadic grid, and has no finite-cube boundary term on
+$\mathbb R^d$ for $f\in L^p(\mathbb R^d)$. Passing from a finite
+cube to that formulation requires the usual localisation and
+covering argument, and control of the initial-scale term. The
+finite-filtration calculation above is the precise comparison
+claimed here, not a proof of the full Euclidean theorem or its
+optimal constants.
+
+\subsection{What is new in the running normaliser}
+
+In the dyadic martingale case, the adapted normaliser in
+Theorem~\ref{thm:discrete} is
+\[
+ A_k=\max_{1\le j\le k}\max(a_j,e_j).
+\]
+By \eqref{eq:dyadic-pointwise}, for $k\ge1$,
+\[
+ A_k\le 2^{d+1}\max_{0\le i<k}e_i.
+\]
+Consequently the theorem also gives, for every $m>0$,
+\begin{equation}\label{eq:dyadic-normalised}
+ \sup_{\varepsilon>0}
+ \left\|\max_{1\le k\le n}
+ \frac{|f_k-f_0|}
+ {\varepsilon+2^{d+1}\max_{0\le i<k}e_i}\right\|_m
+ \le2c_m m,
+\end{equation}
+and the analogous exponential bound from \eqref{eq:exp}. This
+normalises each displacement \emph{before} taking its moment, using
+oscillations available by the preceding dyadic scale. It is not
+simply the ratio of the two global norms in the classical
+Fefferman--Stein inequality. Each $e_i$ still depends on the
+conditional distribution of the terminal $f$; adaptedness does
+not mean it can be computed without that information.
+
+For a martingale, \eqref{eq:dyadic-pointwise} also gives
+$\max(a_j,b_j)\le2a_j$, even without any regularity assumption on
+the filtration. Hence \eqref{eq:scaled} yields the simpler
+martingale-specific estimate
+\[
+ \sup_{\varepsilon>0}
+ \left\|\max_{1\le k\le n}
+ \frac{|f_k-f_0|}{\varepsilon+\max_{1\le j\le k}a_j}
+ \right\|_m\le4c_m m.
+\]
+The corresponding exponential estimate holds for
+$0\le\lambda\le(4e^3)^{-1}$. Thus the running maximum of $a_j$
+alone does work for martingales, at the cost of a factor two; the
+counterexample in the preceding section concerns a general adapted
+process.
+
+The dyadic parent--child volume ratio is essential for the
+pointwise comparison. More generally, if every child atom has
+conditional probability at least $\delta>0$ inside its parent,
+then $a_j\le\delta^{-1}e_{j-1}$. No filtration-independent
+version of this bound holds without such regularity. Indeed, let
+$f_0=0$ and let $f_1=f$ take the values $1$ and
+$-p/(1-p)$ with probabilities $p$ and $1-p$, respectively. Then
+$e_0=2p$, $e_1=0$, while $a_1=1$ on the first atom. The
+normalised ratio $|f_1|/e_0$ is $1/(2p)$ there, so its $m$th
+moment is unbounded as $p\downarrow0$ whenever $m>1$. The
+parent-based weight $a_1$ detects this rare jump; the ordinary
+parent oscillation alone does not do so uniformly across
+irregular filtrations.
+
+Finally, the analytic dictionary is exact only when
+$X_j=\E_jf$. For a general adapted process, $X_{j-1}$ need not be
+a conditional mean of $X_n$, so $a_j$ is a terminal-distance
+analogue of local oscillation rather than literally a cube mean
+oscillation. The same qualification applies in continuous time.
+
+\section{A continuous-time extension}
+
+Let $(\F_t)_{0\le t\le\tau}$ satisfy the usual conditions and let
+$X$ be an adapted cadlag process in a metric space
+$(\mathcal E,d)$. Assume that $d(X_\tau,x_*)$ is integrable for
+some $x_*\in\mathcal E$, and that
+\begin{equation}\label{eq:product-measurable}
+ d:(\mathcal E\times\mathcal E,\,
+ \mathcal B(\mathcal E)\otimes\mathcal B(\mathcal E))
+ \longrightarrow\mathbb R
+ \quad\text{is measurable}.
+\end{equation}
+We put $X_{0-}=X_0$. The condition
+\eqref{eq:product-measurable} ensures measurability of distances
+between separately measurable $\mathcal E$-valued random variables.
+It holds for every separable metric space but does not require
+separability. For example, equip $\{0,1\}^{\mathbb N}$ with the
+discrete metric. The space is uncountable and nonseparable, but its
+diagonal is a countable intersection of coordinate-equality sets in
+the product sigma-field, so its metric satisfies
+\eqref{eq:product-measurable}. Continuity of $d$ alone gives
+measurability for $\mathcal B(\mathcal E\times\mathcal E)$, which
+can be strictly larger than the product sigma-field in
+\eqref{eq:product-measurable}.
+
+The conditional expectations used below must be chosen jointly, not
+independently at each deterministic time. The following construction
+uses optional projections and does not require a countable dense subset
+of $\mathcal E$.
+
+\begin{lemma}\label{lem:optional-sharp}
+There are optional processes $a,b$, finite at every time outside
+one null set, such that for every stopping time $S\le\tau$,
+\[
+ a_S=\E_Sd(X_\tau,X_{S-}),\qquad
+ b_S=\E_Sd(X_\tau,X_S)\quad\text{a.s.}
+\]
+The conditional expectations are understood in the nonnegative
+extended sense if necessary. The process $b$ is cadlag, $a$ has
+left and right limits, and outside one null set
+\begin{equation}\label{eq:rightlimit}
+ a_{t+}=b_t\quad(t<\tau),\qquad
+ |a_t-b_t|\le d(X_{t-},X_t),\qquad b_\tau=0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First suppose that $d(X_t,x_*)\le N$ for all $t$, for a
+deterministic $N$. For $\delta>0$, approximate $X$ by the adapted
+step process $X^\delta$ which starts at $X_0$ and changes to the
+current value of $X$ whenever the distance from its previous value
+first exceeds $\delta$, stopping at $\tau$. The change times are
+stopping times, and a cadlag path has only finitely many of them
+on $[0,\tau]$. Consequently,
+\[
+ \sup_{t\le\tau}d(X^\delta_t,X_t)\le\delta,\qquad
+ \sup_{t\le\tau}d(X^\delta_{t-},X_{t-})\le\delta.
+\]
+The values taken by $X^\delta$ are bounded in distance from $x_*$.
+For each such stopped value $Z$, the random variable
+$d(X_\tau,Z)$ is integrable and its conditional expectations have
+a cadlag martingale version. Pasting these versions on the
+stopping-time intervals gives optional processes $a^\delta,b^\delta$
+whose values at every stopping time $S$ are
+\[
+ \E_Sd(X_\tau,X^\delta_{S-}),\qquad
+ \E_Sd(X_\tau,X^\delta_S),
+\]
+respectively. The process $b^\delta$ is cadlag, $a^\delta$ has
+left and right limits, and $a^\delta_{t+}=b^\delta_t$ for $t<\tau$.
+
+For two tolerances $\delta,\eta$, the conditional triangle
+inequality gives
+\[
+ |a^\delta_S-a^\eta_S|\le\delta+\eta,\qquad
+ |b^\delta_S-b^\eta_S|\le\delta+\eta
+\]
+almost surely for every stopping time $S$. The optional section
+theorem makes these bounds simultaneous in time, outside a null set.
+Taking $\delta$ through a decreasing sequence tending to zero,
+the processes converge uniformly almost surely to optional
+processes $a,b$. Their regularity and the relation
+$a_{t+}=b_t$ follow by uniform convergence. At every stopping
+time their values are the asserted conditional expectations, again
+by the conditional triangle inequality.
+
+For general $X$, let $\sigma_N$ be the first time that
+$d(X_t,x_*)>N$, with $\sigma_N=\infty$ if there is no such time
+before $\tau$, and replace $X$ by $x_*$ from $\sigma_N$ onward.
+This bounded adapted cadlag process agrees with $X$ before
+$\sigma_N$. Its versions constructed above agree with those for
+larger cutoffs on the common interval before $\sigma_N$, outside
+one evanescent set, by their stopping-time conditional expectations
+and the optional section theorem. They therefore paste into
+processes $a,b$ for $X$: every cadlag path is bounded on
+$[0,\tau]$, so $\sigma_N=\infty$ eventually, pathwise.
+
+Finally, the conditional triangle inequality at every stopping
+time and another application of the optional section theorem give
+$|a_t-b_t|\le d(X_{t-},X_t)$ simultaneously in $t$. At $t=\tau$,
+$b_\tau=0$.
+\end{proof}
+
+Using these versions, define, for $0\le t\le\tau$,
+\begin{gather*}
+ \phi_t=\max(a_t,b_t),\\
+ H_t=\sup_{0\le s\le t}\phi_s,\qquad
+ A=H_\tau,\qquad Y=\sup_{0\le t\le\tau}d(X_t,X_0).
+\end{gather*}
+
+\begin{theorem}\label{thm:continuous}
+The processes $a,b,\phi$ are adapted, $H$ is adapted and cadlag,
+and
+\[
+ H_t=\max\left(b_t,\sup_{0\le s\le t}a_s\right),
+ \qquad A=\sup_{0\le s\le\tau}a_s.
+\]
+In particular, $A$ is finite almost surely. For every $m>0$,
+\begin{align*}
+ \norm{Y}_m&\le2c_m m\,\norm{A}_m,\\
+ \sup_{\varepsilon>0}
+ \left\|\sup_{0\le t\le\tau}
+ \frac{d(X_t,X_0)}{\varepsilon+H_t}\right\|_m
+ &\le2c_m m.
+\end{align*}
+The latter estimate also holds with $A$ in place of $H_t$, and
+the corresponding exponential expectation is at most $M$ for
+$0\le\lambda\le(2e^3)^{-1}$. For $m>1$,
+\[
+ \norm{A}_m\le\frac{2m}{m-1}\norm{Y}_m.
+\]
+\end{theorem}
+
+\begin{proof}
+The running supremum of $\phi$ is adapted: away from jumps of $X$,
+$\phi=b$, while the jumps of an adapted cadlag process can be
+enumerated by stopping times.
+The cadlag process $b$ and those countably many jump values therefore
+determine each running supremum. The same argument gives the
+$\F_T$-measurability of $\sup_{S\le s\le T}\phi_s$ for bounded
+stopping times $S\le T$.
+
+Equation \eqref{eq:rightlimit} shows that, for $u<t$,
+$b_u\le\sup_{u<s\le t}a_s$. Thus
+$H_t=\max(b_t,\sup_{s\le t}a_s)$. By \eqref{eq:rightlimit}, the
+increasing process $H$ is right-continuous and thus cadlag. As
+$b_\tau=0$, the same right-limit relation gives
+$H_\tau=\sup_{s\le\tau}a_s$. The processes $a,b$ have left and
+right limits at every time and are therefore bounded on $[0,\tau]$,
+so $A<\infty$ almost surely.
+
+For bounded stopping times $S\le T$, put
+$D_{S,T}=\varepsilon+\sup_{S\le s\le T}\phi_s$. For
+$V_t=d(X_t,X_0)$, conditioning at $T$ in the first term yields
+\[
+ \E_S\frac{|V_T-V_{S-}|}{D_{S,T}}
+ \le\E_S\frac{b_T}{D_{S,T}}
+    +\E_S\frac{d(X_\tau,X_{S-})}{D_{S,T}}
+ \le2.
+\]
+Here $V_{0-}=V_0$. Since $H$ is increasing and dominates $\phi$,
+the same estimate shows that $V$ belongs to the paper's revised
+weighted BMO class with weight $\varepsilon+H$ and modulus at most
+two. Since $H$ and $V$ are cadlag, their ratio with
+denominator $\varepsilon+H$ is cadlag. The first-crossing
+good-$\lambda$ argument used in the discrete proof applies, with
+left limits at the first crossing and with inequalities at the
+crossing understood non-strictly if the infimum is not attained.
+It gives the moment estimate for the normalised maximum. The
+unnormalised estimate follows from the same argument using the
+global bound $D_{S,T}\le\varepsilon+A$, and the exponential estimate
+follows by expanding the exponential. Since $H_t\le A$, the global
+normalised estimate follows as well.
+
+If $Y\in L^m$ for $m>1$, let $N_t=\E_tY$ be cadlag. At every
+bounded stopping time $S$, both $a_S$ and $b_S$ are bounded by
+$2N_S$. By optional section, this holds simultaneously outside an
+evanescent set. Doob's inequality then gives the reverse estimate.
+If $Y\notin L^m$, its right side is infinite.
+\end{proof}
+
+\begin{remark}[Why all times and both endpoints matter]
+The regularisation by $b_t$ is necessary at the current time. For
+example, if $X$ is deterministic, is zero before time $1$, equals
+one on $[1,2)$, and is zero at $\tau=2$, then
+$\sup_{s\le1}a_s=0$ but $b_1=1$.
+
+The supremum defining $A$ is over all times, using the jointly
+chosen version above. It cannot in general be replaced by a
+supremum over deterministic rational times. For instance, let
+$\sigma$ be uniform on $[1,2]$, let $Z$ be an independent
+strictly positive, unbounded integrable variable, and set
+$X_t=Z\mathbf 1_{\{t\ge\sigma\}}$ on $[0,2]$, with its natural
+completed right-continuous filtration. Then $a_\sigma=Z$, whereas
+at deterministic times before $\sigma$ one has $a_t=\E Z$, and
+after $\sigma$ one has $a_t=0$. Thus the rational supremum can
+miss the realised jump. This is precisely where the separate
+running-jump term in the continuous-time paper plays a role.
+\end{remark}
+
+\begin{remark}[Continuous martingales and analytic oscillations]
+Suppose now that $X_t=\E_t f$ for an integrable terminal variable
+$f$, with a cadlag version. Then
+\[
+ a_t=\E_t|f-X_{t-}|,\qquad b_t=\E_t|f-X_t|.
+\]
+At every bounded stopping time $S$, conditional Jensen and the
+triangle inequality give
+\[
+ |X_S-X_{S-}|\le a_S,\qquad b_S\le2a_S.
+\]
+These inequalities hold simultaneously outside an evanescent set.
+Therefore $H_t\le2\sup_{s\le t}a_s$, and the normalised estimate
+also holds with $\sup_{s\le t}a_s$ in the denominator and constant
+$4c_m m$. This is the continuous martingale counterpart of the
+preceding discrete observation.
+
+The analytic analogy is again closest for the global sharp
+function: it takes a supremum of conditional oscillations without
+the conditional projection used in the paper's normaliser. Unlike
+a fixed dyadic grid, however, an arbitrary continuous-time
+filtration has no parent--child volume ratio. Moreover the
+supremum in Theorem~\ref{thm:continuous} includes random jump
+times, so the version and measurability issues in the preceding
+remark have no literal finite-dyadic counterpart.
+\end{remark}
+
+\end{document}

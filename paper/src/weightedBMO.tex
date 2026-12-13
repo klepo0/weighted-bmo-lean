@@ -105,7 +105,9 @@
 	\begin{abstract}
 	For any adapted integrable right-continuous with left limits (RCLL) process  $(X_t)_{t\ge0}$  taking values in a metric space $(\mathcal E,d)$, define its conditional sharp functional $X^\sharp(I)=\sup_{q\in I\cap\mathbb Q}\mathbb{E}( d(X_{q-},X_\tau)|\mathcal{F}_q)$ and the RCLL normaliser $\Psi^X_t=\mathbb{E}(X^\sharp((t,\tau])|\mathcal{F}_t)+\sup_{0\le s\le t}d(X_{s-},X_s)$.
 	% , which are probabilistic versions of the classical sharp function of Fefferman--Stein. 
-	We establish maximal inequalities between $X$ and $\Psi^X$, which are probabilistic versions of the Fefferman--Stein inequalities. When $X$ is a nondecreasing process, $\Psi^X_t$ is bounded by the accumulated conditional mean of the increments of $X$ together with the largest jump of $X$ on $[0,t]$. This leads to a maximal inequality for $X$ normalised by its running largest jump process. Under a pathwise bound on the compensator, we determine the extremal tail of this ratio up to a factor of polynomial order. The exponent of this tail is $u\log u + u\log\log u + o( u\log\log u)$ as $u\to\infty$. The maximal inequalities rely on John--Nirenberg inequalities for weighted BMO processes, which are of independent interest, while the tail estimate follows from a single family of supermartingales and a minimax identity.
+	We establish maximal inequalities between $X$ and $\Psi^X$, which are probabilistic versions of the Fefferman--Stein inequalities. When $X$ is a nondecreasing process, $\Psi^X_t$ is bounded by the conditional mean of the increment $X_t-X_0$ together with the largest jump of $X$ on $[0,t]$. 
+	% This leads to a maximal inequality for $X$ normalised by its running largest jump process. 
+	Additionally, if the compensator is at most a deterministic constant $K$, we determine the extremal tail of $X_t$ normalised by $K+\sup_{0\le s\le t}d(X_{s-},X_s)$ up to a factor of polynomial order. The exponent of this tail is $u\log u + u\log\log u + o( u\log\log u)$ as $u\to\infty$. The maximal inequalities rely on John--Nirenberg inequalities for weighted BMO processes, which are of independent interest, while the tail estimate follows from a single family of supermartingales and a minimax identity.
 	\end{abstract}
 	% \begin{abstract}
 	% 	For a general adapted integrable right-continuous with left limits (RCLL) process $(X_t)_{t\ge0}$ taking values in a metric space $(\mathcal E,d)$, we show (among other things) that for every $m\in(1,\infty)$ and every $\tau>0$, writing $\Psi_t:=\mathbb{E}(d(X_{t-},X_\tau)\,|\,\mathcal F_t)$,
@@ -259,33 +261,24 @@ and $N_T$ has finite moments of all orders, whatever the law of the claims.
 
 	We will derive \cref{cor.maximaldagger} from John--Nirenberg inequalities for stochastic processes of bounded weighted mean oscillation (weighted BMO). 
 	\begin{definition}\label[definition]{def.bmophi}
-		Let $\tau>0$ be a fixed number,  $(\phi_t)_{t\in[0,\tau]}$ be a positive RCLL adapted  process and $(V_t)_{t\in[0,\tau]}$ be a real valued RCLL adapted process. $V$  belongs to $\bmo_\phi$ if
-		\begin{align*}
-			[V]_{\bmo_\phi}:=  \sup_{0\le S\le T\le \tau}\|\phi^{-1}_S\E_S|V_T-V_{S-}|\|_\infty<\infty,
-		\end{align*}
-		% {\color{red}(or this one) }
-		% \begin{align*}
-		% 	[V]_{\bmo_\phi}:=  \sup_{0\le S\le T\le \tau}\|\1_{(\phi>0)}\phi^{-1}\E_S|V_T-V_{S-}|\|_\infty<\infty
-		% \end{align*}
-		where the supremum is taken over all stopping times $S,T$. 
-		% Let $\Phi$ be a positive integrable  random variable. We say that $V$ belongs to $\bmo_\Phi$ if it belongs to $\bmo_{\E_\cdot \Phi}$ where we recall that $\E_\cdot \Phi$ is a RCLL version of $t\mapsto \E_t \Phi$.
-		For a process $V$ in $\bmo_\phi$, its modulus of oscillation $\rho^\phi(V)$ is defined by
-		% \begin{align*}
-		% 	\rho^\phi_{s,t}(V)=\sup_{s\le S\le T\le t}\|\phi^{-1}_S\E_S|V_T-V_{S-}|\|_\infty, \quad 0\le s\le t\le \tau,
-		% \end{align*}
+		Let $\tau>0$, let $(\phi_t)_{t\in[0,\tau]}$ be a positive RCLL adapted process, and let $(V_t)_{t\in[0,\tau]}$ be a real valued RCLL adapted process, with $V_{0-}=V_0$. For $0\le s\le t\le\tau$ define its weighted modulus of oscillation by
 		\begin{align*}
 			\rho^\phi_{s,t}(V)=\sup_{s\le S\le T\le t}\|\E_S(\phi^*_{S,T})^{-1}|V_T-V_{S-}|\|_\infty, \quad 0\le s\le t\le \tau,
 		\end{align*}
-		where $\phi^*_{s,t}=\sup_{r\in[s,t]}\phi_r$ and  $S,T$ denote generic stopping times. 
-		We also define 
+		where $\phi^*_{S,T}=\sup_{r\in[S,T]}\phi_r$ and the supremum is over stopping times $S,T$. We say that $V$ belongs to $\bmo_\phi$ if
+		\begin{align*}
+			[V]_{\bmo_\phi}:=\rho^\phi_{0,\tau}(V)<\infty.
+		\end{align*}
+		We also define
 		\begin{align*}
 			\kappa^\phi_{s,t}(V)=\lim_{h\downarrow0}\sup_{s\le u\le v\le t,v-u\le h}\rho^\phi_{u,v}(V).
 		\end{align*}
 	\end{definition}
-	We note that $\rho^\phi$ is well-defined and 
+	The denominator $\phi^*_{S,T}$ is positive and $\cff_T$-measurable, so the conditional expectation is well-defined, possibly with value $+\infty$. In particular, the stronger initial-weight condition still implies $V\in\bmo_\phi$:
 	\begin{align*}
-		\rho^\phi_{s,t}\le\sup_{s\le S\le T\le t} \|\phi_S^{-1}\E_S|V_T-V_{S-}|\|_\infty\le[V]_{\bmo_\phi}.
+		\rho^\phi_{s,t}(V)\le\sup_{s\le S\le T\le t} \|\phi_S^{-1}\E_S|V_T-V_{S-}|\|_\infty.
 	\end{align*}
+	The converse need not hold. For example, on $[0,2]$, let $Y$ be an unbounded nonnegative integrable $\cff_0$-measurable random variable, $V_t=Y\1_{[1,2)}(t)$ and $\phi_t=1+Y\1_{[1,2]}(t)$. Any nonzero increment $V_T-V_{S-}$ crosses one of the jumps, so $|V_T-V_{S-}|\le\phi^*_{S,T}$ and $[V]_{\bmo_\phi}\le1$. However, $\phi_0^{-1}\E_0|V_1-V_{0-}|=Y$ is unbounded.
 	The relation between \cref{cor.maximaldagger} and weighted BMO processes is that any RCLL adapted integrable stochastic process is BMO with a suitable weight. Indeed, let $X$ be as in \cref{cor.maximaldagger}, fix $\tau>0$, write $B_t:=\E_tX^\sharp((t,\tau])$, and use the notation of \eqref{def.regularisedsharp}. For stopping times $S\le T\le\tau$, right approximation after $T$ and the definition of the right-open grid give
 	\begin{align*}
 		\E_Sd(X_T,X_\tau)\le \E_SX^\sharp((S,\tau])=B_S.
@@ -318,13 +311,29 @@ and $N_T$ has finite moments of all orders, whatever the law of the claims.
 			\sup_{r\in[0,\tau]}\left\|\E_r \exp\left(\lambda\sup_{r\le t\le \tau}\frac{|V_t-V_r|}{\phi^*_{r,t}}\right)\right\|_\infty<\infty \text{ for every } \lambda\le(e^3\kappa^\phi_{0,\tau}(V))^{-1}.
 		\end{align}
 		Additionally, \eqref{ineq.JNweighted}-\eqref{est.jnexpwei} hold with $V_{r-}$ in place of $V_r$.
+		When $\rho^\phi_{r,\tau}(V)=0$, the right-hand side of \eqref{ineq.JNweighted} is understood as zero even if $\E_r|\phi^*_{r,\tau}|^m=\infty$; when $\kappa^\phi_{0,\tau}(V)=0$, the upper bound on $\lambda$ in \eqref{est.jnexpwei} is $+\infty$.
 	\end{theorem}
 	\begin{remark}\label[remark]{rmk.maximalbmo}
-		Applying \eqref{est.jnweight2} with $V_{S-}$ in place of $V_S$ to $V^*_t:=\sup_{r\le t}|V_r-V_0|$ via $V^*_t-V^*_{S-}\le\sup_{S\le r\le t}|V_r-V_{S-}|$ yields $\E_S\sup_{S\le t\le T}\big((V^*_t-V^*_{S-})/\phi^*_{S,t}\big)^m\le(c_mm\,\rho^\phi_{S,\tau}(V))^m$ for all $m>0$ and $0\le S\le T\le\tau$, and in particular $\E_S(V^*_T-V^*_{S-})\le c_1\rho^\phi_{S,T}(V)\phi^*_{S,T}$.
+		For $V^*_t:=\sup_{u\le t}|V_u-V_0|$ and deterministic $0\le s\le t\le\tau$, the inequality $V^*_t-V^*_{s-}\le\sup_{s\le u\le t}|V_u-V_{s-}|$ and \eqref{est.jnweight2} with $V_{s-}$ in place of $V_s$ give
+		\[
+			\E_s\left(\frac{V^*_t-V^*_{s-}}{\phi^*_{s,t}}\right)^m\le(c_mm\,\rho^\phi_{s,t}(V))^m.
+		\]
+		In particular, at $m=1$ the normalisation remains inside the conditional expectation; $\phi^*_{s,t}$ need not be $\cff_s$-measurable.
 	\end{remark}
 
-	Although not stated,
-	\cref{cor.maximaldagger,thm.bmophi} have natural discrete analogues. 
+	The definitions and \cref{thm.bmophi} also have discrete analogues, with $V_{S-1}$ in place of $V_{S-}$ and the maximum of the weight over the integer interval $[S,T]$. For example, let $(X_k)_{0\le k\le n}$ be an adapted integrable metric-space-valued process, fix $\varepsilon>0$, and put
+	\begin{gather*}
+		a_k=\E_kd(X_n,X_{k-1}),\qquad b_k=\E_kd(X_n,X_k),\\
+		\phi_0=\varepsilon,\qquad
+		\phi_k=\varepsilon+\max(a_k,b_k),\quad 1\le k\le n.
+	\end{gather*}
+	For $V_k=d(X_k,X_0)$ and stopping times $1\le S\le T\le n$, writing $D=\max_{S\le j\le T}\phi_j$ and conditioning at $T$ in the first term gives
+	\[
+		\E_S\frac{|V_T-V_{S-1}|}{D}
+		\le\E_S\frac{b_T}{D}+\E_S\frac{d(X_n,X_{S-1})}{D}\le2.
+	\]
+	The same bound holds on $\{S=0<T\}$: the first term is treated as above, and the second is bounded by conditioning at time $1$ and using $D\ge\phi_1\ge a_1$; on $\{S=T=0\}$ the increment is zero. Thus the discrete weighted modulus is at most two, and its John--Nirenberg inequalities apply with the adapted running maximum of $\phi$. Both $a_k$ and $b_k$ are needed in general: the deterministic path $(X_0,X_1,X_2)=(0,1,0)$ has $a_1=0$ but $b_1=1$. The future supremum $\max_{j\ge k}a_j$ is measurable but need not be $\cff_k$-measurable.
+
 	Neither one of \eqref{ineq.JNweighted} and \eqref{est.jnweight2} implies the other. However, \eqref{est.jnweight2} has an advantage of being meaningful even when $\phi^*_{r,\tau}$ is not $L^m$-integrable. While \eqref{ineq.JNweighted} may be comparable to \cite[Theorem 1]{MR2136865}, \cite[Theorem III.5.2]{MR0448538} and \cite[Lemma A.1.2]{MR2190038}, the estimates \eqref{est.jnweight2} and \eqref{est.jnexpwei} are motivated by analogous phenomena in the theory of singular integrals \cite{MR1913610,MR3124931}. Normalised estimates such as \eqref{est.jnexpwei} play important roles in the theory of self-normalised processes \cite{MR2488094} and self-normalised large deviations \cite{MR1428510,MR2016616}.
 	The proofs of \cref{cor.maximaldagger,thm.bmophi} are presented in \cref{sec:weighted_bmo_processes}.
 
@@ -432,7 +441,7 @@ with $J_0=0$, and
 	In the probability literature,
 	John--Nirenberg inequalities are often derived for BMO martingales and their validity for other processes is rarely discussed. Some connections between weighted BMO martingales and BDG inequalities can be found in \cite{MR0448538} through a different point of view from the current article.
 
-	Turning from the weighted BMO and martingale inequalities above to the nondecreasing-process results of \cref{cor.mono} and \cref{thm.sharp}, the natural discrete counterparts are the classical exponential inequalities for sums. For independent variables, these normalise a deviation of $S_n$ by the number of terms together with either the range of a summand, as in Hoeffding's inequality \cite{Hoe63}, or a bound on the variances, as in the Bennett \cite{Ben62} and Bernstein \cite{Ber24} inequalities, with maximal versions following from Doob's inequality \cite{MR0058896}. For martingales, Freedman's inequality \cite{Fre75} bounds the maximal function by the predictable quadratic variation together with an almost sure bound on the increments. Each of these normalisers is computed from a conditional variance or from an a priori range, and \eqref{eqn.budget} supplies neither. The increments $\xi_k$ need not be martingale differences and no conditional second moment is assumed finite (\cref{ex.pareto}); the normaliser $K+J_k$ carries the largest cost actually realised, which is where the information sits when the second moment is infinite. If one assumes in addition $\xi_k\le cK$ with $c\ge1$, then $\sum_{k\le n}\E_{k-1}\xi_k^2\le cK^2$ and Freedman's inequality applies to $M_k=S_k-\sum_{j\le k}b_j$; since $\{Z_n>u\}\subset\{\max_{k\le n}M_k>(u-1)K\}$, it gives a tail which is exponentially small in $u$. This is weaker than \eqref{eqn.sharp.upper} for large $u$ but needs no jump in the normaliser. What \cref{thm.sharp} adds is accordingly the case in which no a priori bound on a single cost is available, the largest cost replacing it, and the matching lower bounds. In the subexponential literature the tail of a sum is described by its largest term \cite{AK96}, whereas the normaliser $K+J_k$ removes exactly that channel, since a single cost $a$ gives $a/(K+a)<1$. Exponential inequalities for self-normalised processes, whose normaliser is computed from the increments, are surveyed in \cite{dlPnKL07,MR2488094}; unlike a predictable weight $\phi$ in \cref{thm.bmophi}, the normaliser $K+J_k$ here is optional rather than predictable, and therefore not a weight which the analyst can choose.
+	Turning from the weighted BMO and martingale inequalities above to the nondecreasing-process results of \cref{cor.mono} and \cref{thm.sharp}, the natural discrete counterparts are the classical exponential inequalities for sums. For independent variables, these normalise a deviation of $S_n$ by the number of terms together with either the range of a summand, as in Hoeffding's inequality \cite{Hoe63}, or a bound on the variances, as in the Bennett \cite{Ben62} and Bernstein \cite{Ber24} inequalities, with maximal versions following from Doob's inequality \cite{MR0058896}. For martingales, Freedman's inequality \cite{Fre75} bounds the maximal function by the predictable quadratic variation together with an almost sure bound on the increments. Each of these normalisers is computed from a conditional variance or from an a priori range, and \eqref{eqn.budget} supplies neither. The increments $\xi_k$ need not be martingale differences and no conditional second moment is assumed finite (\cref{ex.pareto}); the normaliser $K+J_k$ carries the largest cost actually realised, which is where the information sits when the second moment is infinite. If one assumes in addition $\xi_k\le cK$ with $c\ge1$, then $\sum_{k\le n}\E_{k-1}\xi_k^2\le cK^2$ and Freedman's inequality applies to $M_k=S_k-\sum_{j\le k}b_j$; since $\{Z_n>u\}\subset\{\max_{k\le n}M_k>(u-1)K\}$, it gives a tail which is exponentially small in $u$. This is weaker than \eqref{eqn.sharp.upper} for large $u$ but needs no jump in the normaliser. What \cref{thm.sharp} adds is accordingly the case in which no a priori bound on a single cost is available, the largest cost replacing it, and the matching lower bounds. In the subexponential literature the tail of a sum is described by its largest term \cite{AK96}, whereas the normaliser $K+J_k$ removes exactly that channel, since a single cost $a$ gives $a/(K+a)<1$. Exponential inequalities for self-normalised processes, whose normaliser is computed from the increments, are surveyed in \cite{dlPnKL07,MR2488094}. The normaliser $K+J_k$ is optional rather than predictable; the weighted BMO framework allows adapted weights, while predictable-domination results have different hypotheses.
 	
 	\section*{AI declaration}
 	OpenMathOS was used in the development of \cref{sec:applications}. It is being used to formalise the results of this paper in Lean~4. Progress for the formalisation can be tracked at \url{https://github.com/klepo0/weighted-bmo-lean}.
@@ -482,7 +491,7 @@ with $J_0=0$, and
 	We note that the condition in \cref{lem.xy} is satisfied if $\PP(Y>\alpha+\beta,\ X\le \theta \beta)\le \theta\PP(Y>\alpha)$ which is closely related to the condition for Burkholder's good $\lambda$-inequality \cite[Lemma 7.1]{MR365692}. The formulation in \cref{lem.xy} is more convenient for our  purpose. 
 
 	\begin{proof}[\bf Proof of \cref{thm.bmophi}]
-		We fix $r\in[0,\tau)$ and assume without loss of generality that $\rho^\phi_{r,\tau}(V)=1$.
+		We fix $r\in[0,\tau)$. If $\rho^\phi_{r,\tau}(V)=0$, then, for each deterministic $t\in[r,\tau]$, the stopping times $S=r$ and $T=t$ give $V_t=V_{r-}$ almost surely. Right-continuity and a countable dense set show that this holds simultaneously for $t\in[r,\tau]$, including $t=\tau$, so the moment estimates are immediate. Otherwise, by rescaling $V$ we may assume that $\rho^\phi_{r,\tau}(V)=1$.
 		We put $V^*=\sup_{t\in[r,\tau]}|V_t- V_{r}|$ and $\phi^*=\sup_{t\in[r,\tau]} \phi_t$.
 		Let $\alpha, \beta$ be two positive numbers and define
 		\begin{align*}
@@ -504,7 +513,7 @@ with $J_0=0$, and
 			\\&\le \PP(|V_T-V_{S-}|\ge \theta^{-1}\phi^*_{S,T},V^*>\alpha,\ G)
 			\\&\qquad+\PP( \phi^*> \theta \beta,V^*>\alpha,\ G).
 		\end{align*}
-		By conditioning, noting that $\{V^*>\alpha\}$ is $\cff_S$-measurable, and using definition of $\bmo_\phi$, we have
+		By conditioning, noting that $\{V^*>\alpha\}$ is $\cff_S$-measurable, and using the definition of $\rho^\phi_{r,\tau}(V)$, we have
 		\begin{align*}
 			\PP(|V_T-V_{S-}|\ge \theta^{-1}\phi^*_{S,T},V^*>\alpha,\ G)\le \theta\PP(V^*>\alpha,\ G).
 		\end{align*}
@@ -536,6 +545,7 @@ with $J_0=0$, and
 		\begin{align*}
 			\frac{|V_T-V_{r}|}{\phi^*_{r,T}}\le \frac{|V_T-V_{S-}|}{\phi^*_{S,T}}+\frac{|V_{S-}-V_{r}|}{\phi^*_{r,S-}}
 		\end{align*}
+		whenever $S>r$. In the version starting from $V_{r-}$, if $S=r$ the second term is zero and the same bound holds without it.
 		so that putting $(V/\phi)^*=\sup_{r\le t\le \tau}|V_t-V_r|/\phi^*_{r,t}$, we have
 		\begin{align*}
 			\left\{\left(\frac V \phi\right)^* > \alpha+\beta\right\}\subset\left\{\frac{|V_T-V_{S-}|}{\phi^*_{S,T}}\ge \beta,\ \left(\frac V \phi\right)^*> \alpha\right\}.
@@ -559,7 +569,7 @@ with $J_0=0$, and
 			\left\|\E_r e^{\lambda Z_\tau}\right\|_\infty\le\cmm(\eta)^n,
 		\]
 		which proves \eqref{est.jnexpwei}, including the endpoint $\lambda\kappa^\phi_{0,\tau}(V)=e^{-3}$.
-		To show \eqref{est.jnexpwei} with $V_{r-}$, we use $\bar Z_t=\sup_{u\in[r,t]}\frac{|V_u-V_{r-}|}{\phi^*_{r,u}}$ instead of $Z_t$ and follow the same arguments.
+		To show \eqref{est.jnexpwei} with $V_{r-}$, use $\bar Z_t=\sup_{u\in[r,t]}\frac{|V_u-V_{r-}|}{\phi^*_{r,u}}$ instead of $Z_t$ and follow the same arguments. The initial value is no longer zero, but $\bar Z_r=|V_r-V_{r-}|/\phi_r\le\rho^\phi_{r,r}(V)\le\kappa^\phi_{0,\tau}(V)$ almost surely, so it only contributes a uniform factor $e^{\lambda\kappa^\phi_{0,\tau}(V)}$. The moment estimates at $r=\tau$, including the version with $V_{\tau-}$, follow directly from the definition of $\rho^\phi_{\tau,\tau}(V)$.
 	\end{proof}
 	% We will need the following result, stated for readers' convenience.
 	% \begin{lemma}[{\cite[Proposition (4.7)]{MR1725357}}]\label{lem.domination}
