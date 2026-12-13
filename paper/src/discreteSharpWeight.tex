@@ -28,8 +28,16 @@ must also account for a jump away from the terminal value.
 \section{Statement}
 
 Let $(X_k)_{0\le k\le n}$ be an adapted process in a metric space
-$(\mathcal E,d)$, with $d(X_k,x_*)$ integrable for some fixed
-$x_*\in\mathcal E$ and every $k$. Write
+$(\mathcal E,d)$, where $n\ge1$, with $d(X_k,x_*)$ integrable for
+some fixed $x_*\in\mathcal E$ and every $k$. Assume throughout that
+\begin{equation}\label{eq:product-measurable}
+d:(\mathcal E\times\mathcal E,\,
+\mathcal B(\mathcal E)\otimes\mathcal B(\mathcal E))
+\longrightarrow\mathbb R
+\quad\text{is measurable}.
+\end{equation}
+In particular, each $d(X_j,X_k)$ is measurable and integrable.
+Write
 $\E_k=\E(\,\cdot\mid\F_k)$ and define, for $1\le k\le n$,
 \[
  a_k=\E_k d(X_n,X_{k-1}),\qquad
@@ -453,13 +461,8 @@ oscillation. The same qualification applies in continuous time.
 Let $(\F_t)_{0\le t\le\tau}$ satisfy the usual conditions and let
 $X$ be an adapted cadlag process in a metric space
 $(\mathcal E,d)$. Assume that $d(X_\tau,x_*)$ is integrable for
-some $x_*\in\mathcal E$, and that
-\begin{equation}\label{eq:product-measurable}
- d:(\mathcal E\times\mathcal E,\,
- \mathcal B(\mathcal E)\otimes\mathcal B(\mathcal E))
- \longrightarrow\mathbb R
- \quad\text{is measurable}.
-\end{equation}
+some $x_*\in\mathcal E$, and retain
+\eqref{eq:product-measurable}.
 We put $X_{0-}=X_0$. The condition
 \eqref{eq:product-measurable} ensures measurability of distances
 between separately measurable $\mathcal E$-valued random variables.
@@ -495,26 +498,31 @@ left and right limits, and outside one null set
 \end{lemma}
 
 \begin{proof}
-First suppose that $d(X_t,x_*)\le N$ for all $t$, for a
-deterministic $N$. For $\delta>0$, approximate $X$ by the adapted
-step process $X^\delta$ which starts at $X_0$ and changes to the
-current value of $X$ whenever the distance from its previous value
-first exceeds $\delta$, stopping at $\tau$. The change times are
-stopping times, and a cadlag path has only finitely many of them
-on $[0,\tau]$. Consequently,
+First fix an $\F_\tau$-measurable random variable $\zeta$ with
+$\E d(\zeta,x_*)<\infty$. Let $Y$ be any adapted cadlag process
+with $d(Y_t,x_*)\le N$ for all $t$, where $N$ is deterministic.
+The fixed terminal variable $\zeta$ need not be $Y_\tau$.
+
+For $\delta>0$, approximate $Y$ by the adapted step process
+$Y^\delta$ which starts at $Y_0$ and changes to the current value
+of $Y$ whenever the distance from its previous value first exceeds
+$\delta$, stopping at $\tau$. The change times are stopping times,
+and a cadlag path has only finitely many of them on $[0,\tau]$.
+Consequently,
 \[
- \sup_{t\le\tau}d(X^\delta_t,X_t)\le\delta,\qquad
- \sup_{t\le\tau}d(X^\delta_{t-},X_{t-})\le\delta.
+ \sup_{t\le\tau}d(Y^\delta_t,Y_t)\le\delta,\qquad
+ \sup_{t\le\tau}d(Y^\delta_{t-},Y_{t-})\le\delta.
 \]
-The values taken by $X^\delta$ are bounded in distance from $x_*$.
-For each such stopped value $Z$, the random variable
-$d(X_\tau,Z)$ is integrable and its conditional expectations have
+The values taken by $Y^\delta$ are bounded in distance from $x_*$.
+For each such stopped value $Z$, the random variable $d(\zeta,Z)$
+is measurable by \eqref{eq:product-measurable} and integrable, since
+$d(\zeta,Z)\le d(\zeta,x_*)+N$. Its conditional expectations have
 a cadlag martingale version. Pasting these versions on the
 stopping-time intervals gives optional processes $a^\delta,b^\delta$
 whose values at every stopping time $S$ are
 \[
- \E_Sd(X_\tau,X^\delta_{S-}),\qquad
- \E_Sd(X_\tau,X^\delta_S),
+ \E_Sd(\zeta,Y^\delta_{S-}),\qquad
+ \E_Sd(\zeta,Y^\delta_S),
 \]
 respectively. The process $b^\delta$ is cadlag, $a^\delta$ has
 left and right limits, and $a^\delta_{t+}=b^\delta_t$ for $t<\tau$.
@@ -531,25 +539,58 @@ Taking $\delta$ through a decreasing sequence tending to zero,
 the processes converge uniformly almost surely to optional
 processes $a,b$. Their regularity and the relation
 $a_{t+}=b_t$ follow by uniform convergence. At every stopping
-time their values are the asserted conditional expectations, again
-by the conditional triangle inequality.
+time their values are $\E_Sd(\zeta,Y_{S-})$ and
+$\E_Sd(\zeta,Y_S)$, again by the conditional triangle inequality.
 
-For general $X$, let $\sigma_N$ be the first time that
-$d(X_t,x_*)>N$, with $\sigma_N=\infty$ if there is no such time
-before $\tau$, and replace $X$ by $x_*$ from $\sigma_N$ onward.
-This bounded adapted cadlag process agrees with $X$ before
-$\sigma_N$. Its versions constructed above agree with those for
-larger cutoffs on the common interval before $\sigma_N$, outside
-one evanescent set, by their stopping-time conditional expectations
-and the optional section theorem. They therefore paste into
-processes $a,b$ for $X$: every cadlag path is bounded on
-$[0,\tau]$, so $\sigma_N=\infty$ eventually, pathwise.
+Now fix $\zeta=X_\tau$ throughout the localisation. Let $\sigma_N$
+be the first time that $d(X_t,x_*)>N$, with $\sigma_N=\infty$ if
+there is no such time before $\tau$, and define $Y^N_t=X_t$ for
+$t<\sigma_N$ and $Y^N_t=x_*$ for $t\ge\sigma_N$. Apply the
+bounded-path construction to $Y^N$ and the \emph{original}
+terminal variable $\zeta=X_\tau$, not to $Y^N_\tau$.
+This distinction is essential: if $\tau=2$, $x_*=0$, and
+$X_t=2\mathbf 1_{\{t\ge1\}}$, then the cutoffs at $N=1$ and
+$N=3$ have terminal values $0$ and $2$, respectively. Using those
+cutoff-dependent terminals would give different conditional
+distances already at time zero.
+
+For $M\ge N$ and a stopping time $S\le\tau$, the event
+$\{S<\sigma_N\}$ belongs to $\F_S$, and on it both $Y^N_S$ and
+$Y^M_S$ equal $X_S$, as do their left limits and $X_{S-}$.
+Multiplying the conditional expectations by its indicator gives
+\[
+ \mathbf 1_{\{S<\sigma_N\}}a^N_S
+ =\mathbf 1_{\{S<\sigma_N\}}a^M_S,\qquad
+ \mathbf 1_{\{S<\sigma_N\}}b^N_S
+ =\mathbf 1_{\{S<\sigma_N\}}b^M_S
+ \quad\text{a.s.}
+\]
+The optional section theorem gives these equalities simultaneously
+in time, outside one evanescent set. They permit the versions to be
+pasted before the cutoffs. Every cadlag path is bounded on
+$[0,\tau]$, so $\sigma_N=\infty$ eventually, pathwise. The pasted
+processes $a,b$ therefore have the claimed regularity and, by the
+same indicator argument, the claimed conditional expectations at
+every stopping time.
 
 Finally, the conditional triangle inequality at every stopping
 time and another application of the optional section theorem give
 $|a_t-b_t|\le d(X_{t-},X_t)$ simultaneously in $t$. At $t=\tau$,
 $b_\tau=0$.
 \end{proof}
+
+\begin{remark}[Why the joint version matters]
+Versions selected separately at deterministic times do not in
+general define a measurable all-times supremum. For example, on
+$[0,1]$ with completed Lebesgue measure, let $X\equiv0$ and choose
+a nonmeasurable set $B\subset(0,1)$. For each fixed $t$, set
+$\widehat a_t(\omega)=\mathbf 1_{\{t\in B\}}\mathbf 1_{\{\omega=t\}}$.
+Every $\widehat a_t$ is a version of the zero conditional
+expectation, but $\sup_t\widehat a_t=\mathbf 1_B$ is not measurable.
+The optional process $a$ in Lemma~\ref{lem:optional-sharp} is a jointly
+chosen version; its supremum below is not taken over arbitrary
+deterministic-time versions.
+\end{remark}
 
 Using these versions, define, for $0\le t\le\tau$,
 \begin{gather*}
@@ -608,19 +649,46 @@ $V_t=d(X_t,X_0)$, conditioning at $T$ in the first term yields
     +\E_S\frac{d(X_\tau,X_{S-})}{D_{S,T}}
  \le2.
 \]
-Here $V_{0-}=V_0$. Since $H$ is increasing and dominates $\phi$,
-the same estimate shows that $V$ belongs to the paper's revised
-weighted BMO class with weight $\varepsilon+H$ and modulus at most
-two. Since $H$ and $V$ are cadlag, their ratio with
-denominator $\varepsilon+H$ is cadlag. The first-crossing
-good-$\lambda$ argument used in the discrete proof applies, with
-left limits at the first crossing and with inequalities at the
-crossing understood non-strictly if the infimum is not attained.
-It gives the moment estimate for the normalised maximum. The
-unnormalised estimate follows from the same argument using the
-global bound $D_{S,T}\le\varepsilon+A$, and the exponential estimate
-follows by expanding the exponential. Since $H_t\le A$, the global
-normalised estimate follows as well.
+Here $V_{0-}=V_0$. This is an interval-normalised estimate: it
+does not assert the stronger bound
+$\E_S|V_T-V_{S-}|\le2(\varepsilon+H_S)$. For instance, for the
+deterministic pulse $X_t=\mathbf 1_{[1,2)}(t)$ with $\tau=2$,
+we have $H_0=0$ and $V_1=1$, so that bound fails at $S=0$, $T=1$
+whenever $\varepsilon<1/2$.
+
+The estimates now follow directly, independently of the convention
+used to define weighted BMO. Put
+$Q_t=V_t/(\varepsilon+H_t)$ and $Z=\sup_{t\le\tau}Q_t$.
+Since $H$ and $V$ are cadlag, so is $Q$. For $\alpha,\beta>0$,
+let $S,T$ be the first strict crossings of $\alpha$ and
+$\alpha+\beta$, respectively, by $Q$, capped at $\tau$. On
+$\{Z>\alpha+\beta\}$, right-continuity gives
+$Q_T\ge\alpha+\beta$, even if the strict crossing is not attained.
+Also $V_{S-}\le\alpha(\varepsilon+H_{S-})$ when $S>0$, while
+$V_{0-}=0$. Together with $D_{S,T}\le\varepsilon+H_T$ these imply
+\[
+ \frac{|V_T-V_{S-}|}{D_{S,T}}\ge\beta.
+\]
+The event $\{Z>\alpha\}=\{S<\tau\}\cup
+(\{S=\tau\}\cap\{Q_\tau>\alpha\})$ is $\F_S$-measurable, so
+conditional Markov gives
+\[
+ \Pp(Z>\alpha+\beta)\le\frac{2}{\beta}\Pp(Z>\alpha).
+\]
+As in the discrete proof, Lemma~\ref{lem:goodlambda} then gives
+$\norm{Z}_m\le2c_m m$.
+
+For the unnormalised maximum $Y$, use first crossings of $V$
+instead. The same interval estimate and
+$D_{S,T}\le\varepsilon+A$ yield, for $\theta\in(0,1)$,
+\[
+ \Pp(Y>\alpha+\beta)
+ \le\theta\Pp(Y>\alpha)
+  +\Pp\bigl(2(\varepsilon+A)>\theta\beta\bigr).
+\]
+Lemma~\ref{lem:goodlambda} and $\varepsilon\downarrow0$ give the
+unnormalised estimate. Expanding the exponential proves its bound,
+and $H_t\le A$ gives the global normalised estimate.
 
 If $Y\in L^m$ for $m>1$, let $N_t=\E_tY$ be cadlag. At every
 bounded stopping time $S$, both $a_S$ and $b_S$ are bounded by
