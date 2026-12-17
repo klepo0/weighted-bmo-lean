@@ -103,20 +103,15 @@
 }
 \email{k.le@leeds.ac.uk}
 	\begin{abstract}
-	For an adapted integrable RCLL process taking values in a metric space, we construct optional terminal oscillation processes $a_t$ and $b_t$ and the running sharp weight $H_t=\sup_{0\le s\le t}\max\{a_s,b_s\}$. These weights control the maximal displacement by $2c_mm$ in $L^m$, with normalized exponential bounds and a reverse maximal estimate for $m>1$. We also obtain finite-time versions and explain the relation to dyadic mean oscillation. A projected right-open normaliser $\Psi^X$ provides an alternative formulation. When $X$ is nondecreasing, the observable normaliser $K+J_t$ leads to an extremal tail determined up to polynomial order, with exponent $u\log u+u\log\log u+o(u\log\log u)$ as $u\to\infty$, obtained from a single family of supermartingales and a minimax identity.
+	For a general adapted integrable right-continuous with left limits (RCLL) process $(X_t)_{t\in[0,\tau]}$ taking values in a metric space $(\cee,d)$ with measurable distance, we show (among other things) that for every $m\in(1,\infty)$,
+	\[
+	 \frac{m-1}{2m}\Big\|\sup_{t\in[0,\tau]}a_t\Big\|_m
+	 \le\Big\|\sup_{t\in[0,\tau]}d(X_0,X_t)\Big\|_m
+	 \le 2c_mm\Big\|\sup_{t\in[0,\tau]}a_t\Big\|_m,
+	\]
+	where $a_t=\E_t d(X_{t-},X_\tau)$ is taken in an optional version and $\sup_{m\ge1}c_m<\infty$. This is a probabilistic version of the Fefferman--Stein estimate for sharp maximal functions.
+	While the former inequality follows easily from Doob's maximal inequality, the latter is a consequence of John--Nirenberg inequalities for weighted BMO processes obtained in this note. We give several applications to martingales. For nondecreasing processes with bounded compensator, we determine, up to a logarithmic error, the logarithm of the largest possible tail probability when the process is normalised by the bound on its compensator and its largest jump.
 	\end{abstract}
-	% \begin{abstract}
-	% 	For a general adapted integrable right-continuous with left limits (RCLL) process $(X_t)_{t\ge0}$ taking values in a metric space $(\mathcal E,d)$, we show (among other things) that for every $m\in(1,\infty)$ and every $\tau>0$, writing $\Psi_t:=\mathbb{E}(d(X_{t-},X_\tau)\,|\,\mathcal F_t)$,
-	% 	\begin{gather*}
-	% 		\kappa_1(m)\Big\|\sup_{t\in[0,\tau]}\Psi_t\Big\|_m
-	% 		\le \Big\|\sup_{t\in[0,\tau]}d(X_0,X_t)\Big\|_m
-	% 		\le \kappa_2(m)\Big\|\sup_{t\in[0,\tau]}\Psi_t\Big\|_m,
-	% 	\end{gather*} 
-	% 	with universal constants $\kappa_1(m),\kappa_2(m)$ independent of $\tau$ such that $\kappa_1(m)=O(1)$ and $\kappa_2(m)=O(m)$ as $m\to\infty$.
-	% 	% If $X$ is continuous, then the inequalities hold for every $m\in(0,\infty)$. 
-	% 	This is a probabilistic version of the Fefferman--Stein estimate for sharp maximal functions.
-	% 	While the former inequality is derived easily from Doob's martingale inequality, the latter inequality is a consequence of John--Nirenberg inequalities for weighted BMO processes, which are obtained in this note. We explain how John--Nirenberg inequalities yield both classical and new martingale inequalities in a unified way. We give an application in which the sharp function has infinite essential supremum and no unweighted John--Nirenberg estimate applies, namely self-normalised maximal bounds for Riemann--Liouville processes driven by stable noise. For nondecreasing processes the sharp function selects a normaliser built from the accumulated conditional means of the increments and the largest jump observed so far. For that normaliser the extremal tail $P^\star$ of the maximal statistic satisfies $-\log P^\star(u)=u\,t_H+\frac1{t_H-1}+O(\log u)$, where $t_H=\log u+\log t_H$, with leading terms $u\log u+u\log\log u+\frac{u\log\log u}{\log u}$, uniformly in the model and in continuous time. The normaliser is optional rather than predictable, so domination inequalities for predictable dominators do not apply to it.
-	% \end{abstract}
 	\subjclass[2020]{60E15; 60G07; 60G44}
 	\keywords{Maximal inequalities; BMO processes; John--Nirenberg inequality; Lenglart domination; self-normalised inequalities; heavy tails}
 	\maketitle
@@ -124,9 +119,9 @@
 \label{sec:introduction}
 	Doob's maximal martingale inequality \cite{MR0058896} and the Burkholder--Davis--Gundy inequality \cite{MR0400380} have become indispensable in probability theory. They are, however, available only for martingales and related objects.
 	In many situations auxiliary martingales allow these inequalities to be applied.
-	% A recent example is the stochastic sewing lemma of \cite{le2018stochastic}, whose applications range from regularisation by noise \cite{athreya2020well} and stochastic numerics \cite{dareiotis2021quantifying,le2021taming,butkovsky2021approximation} to rough stochastic differential equations \cite{FHL21}. 
+	% A recent example is the stochastic sewing lemma of \cite{le2018stochastic}, whose applications range from regularisation by noise \cite{athreya2020well} and stochastic numerics \cite{dareiotis2021quantifying,le2021taming,butkovsky2021approximation} to rough stochastic differential equations \cite{FHL21}.
 	In other problems this approach introduces technical issues and hypotheses that are not always natural.
-	This motivates inequalities that apply directly to the process at hand, without first constructing an auxiliary martingale. We derive maximal inequalities valid for general adapted integrable processes with RCLL (right-continuous with left limits) sample paths, in which the martingale property is replaced by control of the conditional sharp process, a probabilistic version of the Fefferman--Stein sharp function. For nondecreasing processes the sharp process is explicit, which leads to self-normalised bounds, where the process is divided by its running largest jump, and to a sharp analysis of the tail of the resulting ratio.
+	We derive in this note a maximal inequality which is valid for general adapted integrable processes having RCLL sample paths.
 	% To keep this note short and concise, we have
 
 	To state the results, we first fix some notation. Let $(\Omega,\cgg,\PP)$ be a probability space equipped with a filtration $\{\cff_t\}_{t\ge0}$ satisfying the usual conditions. 
@@ -140,8 +135,11 @@
 	\end{align}
 	Note that  $\sup_{m\ge1}c_m<\infty$ and $M$ is finite by the ratio test.
 
-	The note answers two questions. \emph{Question A.} Which quantity should normalise the maximal function of a general adapted RCLL process? We construct jointly optional terminal oscillation processes $a,b$ and the running sharp weight $H_t=\sup_{0\le s\le t}\max\{a_s,b_s\}$. This supplies maximal inequalities with the same universal constants as our weighted John--Nirenberg theory, without requiring a martingale or an adapted future sharp process. \emph{Question B.} When the normaliser is observable, as it is for nondecreasing paths, how sharp can the resulting inequality be? The answer is \cref{thm.sharp}: under a pathwise bound on the compensator, the exponent of the extremal tail is determined up to a logarithmic error and grows like $u\log u$, whereas the general theory reaches only the exponential scale $e^{-\lambda u}$ with $\lambda\le(2e^3)^{-1}$.
-	The general inequality identifies the normaliser; the monotone structure then permits a substantially sharper analysis than is available in the general theory. This is why the treatment for monotone processes in the second half is a sharpness theory rather than an application. We begin with Question A.
+	Our first result relates the maximal function of $X$ to the conditional mean oscillations
+	\[
+		a_t=\E_t d(X_{t-},X_\tau),\qquad b_t=\E_t d(X_t,X_\tau).
+	\]
+	Since we take suprema over all $t$, the choice of versions is important. We specify these in \cref{lem.optionalsharp}.
 
 	\begin{theorem}[Optional sharp maximal inequalities]\label{thm.optionalsharp}
 		Let $\tau>0$ and let $(X_t)_{0\le t\le\tau}$ be an adapted integrable RCLL process in a metric space $(\cee,d)$. Assume that
@@ -149,7 +147,7 @@
 			d:(\cee\times\cee,\,\mathcal B(\cee)\otimes\mathcal B(\cee))\longrightarrow\R
 			\quad\text{is measurable}.
 		\end{align}
-		Use the optional processes $a,b$ supplied by \cref{lem.optionalsharp} immediately below, and, independently of the convention used to define weighted BMO, put
+		Put
 		\begin{align}\label{def.sharpweight}
 			H_t:=\sup_{0\le s\le t}\max\{a_s,b_s\}.
 		\end{align}
@@ -178,7 +176,6 @@
 			&\le\frac{2m}{m-1}\left\|\sup_{0\le t\le\tau}d(X_0,X_t)\right\|_m .
 		\end{align}
 	\end{theorem}
-	The interval maximum $\sup_{s\in[S,T]}\max\{a_s,b_s\}$ is positive after adding $\varepsilon>0$ and is $\cff_T$-measurable. The corresponding conditional increment bound is two, but one need not convert it into an initial-denominator estimate. For instance, $X_t=\mathbf 1_{[1,2)}(t)$ has $H_0=0$ and a unit increment at time $1$. Our normalized estimates use the running maximum, so no additional adapted initial-BMO weight is needed. The projected alternative $\Psi^X$ and its weighted-BMO interpretation are recorded in \cref{app:projected}.
 
 	\begin{lemma}[Joint optional version]\label[lemma]{lem.optionalsharp}
 		Under the hypotheses of \cref{thm.optionalsharp}, there are optional processes $a,b$, finite outside one null set, such that for every stopping time $S\le\tau$,
@@ -221,62 +218,47 @@
 	\end{theorem}
 	The definitions and the proof also have interval-weighted-BMO forms: the maximum of $\max\{a_j,b_j\}$ over an integer interval yields conditional modulus at most two. No initial adapted weight or discretization of the continuous theorem is needed.
 
-	The projected notation $X^\sharp$, $J^X$ and $\Psi^X$ used in the next corollary is defined by \eqref{def.sharpfunctional} and \eqref{def.regularisedsharp} in \cref{app:projected}; its proof there depends only on the John--Nirenberg theory, not on the corollary.
+	For nondecreasing processes the oscillations in \cref{thm.optionalsharp} are particularly simple.
 	\begin{corollary}\label[corollary]{cor.mono}
 		Let $(X_t)_{t\in[0,T]}$ be a nondecreasing RCLL adapted integrable process and put $J^X_t=\sup_{s\in[0,t]}\Delta X_s$, $\Delta X_s=X_s-X_{s-}$. Assume that there is an $\cff_0$-measurable random variable $K$ with $0<K<\infty$ such that $\beta^T_t:=\E_t(X_T-X_t)\le K$ for all $t\in[0,T]$. Then
-		\begin{align}\label{eqn.mono1}
-			X^\sharp((t,T])\le X_T-X_t+K,\qquad
-			\Psi^X_t\le J^X_t+2K ,
-		\end{align}
-		and consequently, for every $m\in(0,\infty)$,
+		for every $m\in(0,\infty)$,
 		\begin{align}\label{eqn.mono2}
-			\Big\|\sup_{t\in[0,T]}\frac{X_t-X_0}{J^X_t+2K}\Big\|_m\le2c_mm,
+			\Big\|\sup_{t\in[0,T]}\frac{X_t-X_0}{J^X_t+K}\Big\|_m\le2c_mm,
 			\qquad
-			\E\exp\Big(\lambda\sup_{t\in[0,T]}\frac{X_t-X_0}{J^X_t+2K}\Big)\le M
+			\E\exp\Big(\lambda\sup_{t\in[0,T]}\frac{X_t-X_0}{J^X_t+K}\Big)\le M
 		\end{align}
 		for every $\lambda\le(2e^3)^{-1}$.
 	\end{corollary}
 	\begin{proof}
-		For $q\in(t,T]\cap\mathbb Q$, $\E_q|X_T-X_{q-}|=\E_q(X_T-X_q)+\Delta X_q=\beta^T_q+\Delta X_q$, since $X_{q-}$ is $\cff_q$-measurable and $X$ is nondecreasing. As every jump of $X$ in $(t,T]$ is part of the increment $X_T-X_t$, we have $\sup_{q\in(t,T]\cap\mathbb Q}\Delta X_q\le X_T-X_t$, whence $X^\sharp((t,T])\le K+X_T-X_t$. Taking $\E_t$ and adding $J^X_t$ gives $\Psi^X_t=\E_tX^\sharp((t,T])+J^X_t\le \beta^T_t+K+J^X_t\le J^X_t+2K$, which completes the proof of \eqref{eqn.mono1}.
-
-		Since $K$ need not be integrable, neither need be $X^\sharp((0,T])$. We therefore put $U=(X-X_0)/(1\vee K)$. The process $U$ is nondecreasing, RCLL and adapted with $U_0=0$, and, since $1\vee K$ is $\cff_0$-measurable, for every $t\in[0,T]$,
-		\begin{align*}
-			\E_t(U_T-U_t)=\frac{\beta^T_t}{1\vee K}\le\frac{K}{1\vee K}\le1 .
-		\end{align*}
-		The case $t=0$ shows that $\E U_T\le1$, so that $U$ is integrable. Put $K'=K/(1\vee K)\in(0,1]$. The opening computation, applied to $U$ with $K'$, gives $U^\sharp((0,T])\le U_T+K'\le1+U_T$, so that, after extending $U$ by $U_t=U_T$ for $t>T$ and taking $\tau=T$, \cref{cor.maximaldagger} applies to $U$.
-
-		The opening computation, applied to $U$ with $K'$, gives the pointwise bound $U^\sharp((t,T])\le K'+U_T-U_t$. Conditional expectation therefore yields $\E_tU^\sharp((t,T])\le K'+\beta^T_t/(1\vee K)\le2K'$. Since the running largest jump of $U$ is $J^X_t/(1\vee K)$, its normaliser in \eqref{def.regularisedsharp} satisfies
-		\begin{align}\label{tmp.monoY}
-			\Psi^U_t\le\frac{J^X_t+2K}{1\vee K}.
+		An RCLL version of $\beta^T$ is given by $\E_tX_T-X_t$. Hence $\beta^T_t\le K$ simultaneously for all $t$, by right continuity. For every stopping time $S\le T$,
+		\[
+			b_S=\E_S(X_T-X_S)=\beta^T_S,\qquad
+			a_S=\beta^T_S+\Delta X_S .
+		\]
+		By the optional section theorem these identities hold up to indistinguishability. Thus
+		\begin{align}\label{eqn.mono1}
+			H_t=\sup_{0\le s\le t}(\beta^T_s+\Delta X_s)\le K+J^X_t .
 		\end{align}
-		Applying \eqref{est.X2} to $U$ and enlarging the denominator by means of \eqref{tmp.monoY}, we have
-		\begin{align*}
-			\Big\|\sup_{t\in[0,T]}\frac{X_t-X_0}{\varepsilon(1\vee K)+J^X_t+2K}\Big\|_m\le2c_mm .
-		\end{align*}
-		Letting $\varepsilon\downarrow0$, monotone convergence gives the first estimate in \eqref{eqn.mono2}. The second one follows from \eqref{est.X3} in the same way.
+		Apply \eqref{est.optionalnormalized} and \eqref{est.optionalexp} with $\tau=T$, replacing $H_t$ in the denominators by $K+J^X_t$. Letting $\varepsilon\downarrow0$ and using monotone convergence gives \eqref{eqn.mono2}.
 	\end{proof}
 
 	\begin{remark}\label[remark]{rmk.mononormalizer}
-		The interest of \eqref{eqn.mono2} is the normaliser: it involves the current jump, and \eqref{eqn.mono2} requires no integrability of $J^X_T$. This is another point at which the left limit in the definition of $X^\sharp$ is used. If $X_{r-}$ is replaced by $X_r$, then the identity in the proof becomes
+		The jump at the present time cannot in general be omitted from the normaliser in \eqref{eqn.mono2}. Indeed, let $X_t=\sum_{i\le N_t}\eta_i$ be a compound Poisson process, where $N$ is a Poisson process of intensity $\mu>0$ and the claims $\eta_i$ are independent of $N$, independent and identically distributed, nonnegative, with $\E\eta_1<\infty$ and $\E\eta_1^m=\infty$. One has that $\beta^T_r\le K:=\mu T\,\E\eta_1$ for every $r\in[0,T]$. At the time of the first claim, $J^X_{t-}=0$ and $X_t=\eta_1$, so that
 \[
-	\E_r|X_T-X_r|=\beta^T_r ,
-\]
-which does not see the jump at time $r$, and the resulting sharp function is at most $K$. The corresponding normalised estimate with no current-jump term, and hence with a normaliser at most $\varepsilon+K$, is false for $m>1$, even if one enlarges the normaliser to $\varepsilon+J^X_{t-}+2K$. Indeed, let $X_t=\sum_{i\le N_t}\eta_i$ be a compound Poisson process, where $N$ is a Poisson process of intensity $\mu>0$ and the claims $\eta_i$ are independent of $N$, independent and identically distributed, nonnegative, with $\E\eta_1<\infty$ and $\E\eta_1^m=\infty$. One has that $\beta^T_r\le K:=\mu T\,\E\eta_1$ for every $r\in[0,T]$. At the time of the first claim, $J^X_{t-}=0$ and $X_t=\eta_1$, so that
-\[
-	\E\sup_{t\in[0,T]}\Big(\frac{X_t}{\varepsilon+J^X_{t-}+2K}\Big)^m
-	\ge\PP(N_T\ge1)\,\frac{\E\eta_1^m}{(\varepsilon+2K)^m}=\infty .
+	\E\sup_{t\in[0,T]}\Big(\frac{X_t}{\varepsilon+J^X_{t-}+K}\Big)^m
+	\ge\PP(N_T\ge1)\,\frac{\E\eta_1^m}{(\varepsilon+K)^m}=\infty .
 \]
 Similarly, the exponential moment is infinite for every $\lambda>0$ if $\eta_1$ has no exponential moment. In contrast, $X_t\le N_tJ^X_t$, so that
 \[
-	\sup_{t\in[0,T]}\frac{X_t}{\varepsilon+J^X_t+2K}\le N_T ,
+	\sup_{t\in[0,T]}\frac{X_t}{\varepsilon+J^X_t+K}\le N_T ,
 \]
 and $N_T$ has finite moments of all orders, whatever the law of the claims.
 	\end{remark}
 	
 
-	The general theory thus identifies the normaliser $J^X_t+2K$ but does not evaluate it sharply: the constants of \eqref{eqn.mono2} are those of a modulus of oscillation and its exponential range stops at $\lambda\le(2e^3)^{-1}$. This is Question B, to which we return after the tools for Question A.
+	We shall see below that a stronger assumption on the conditional means of the increments yields exponential moments of all orders.
 
-	We will derive \cref{cor.maximaldagger} from John--Nirenberg inequalities for stochastic processes of bounded weighted mean oscillation (weighted BMO). 
+	We now introduce stochastic processes of bounded weighted mean oscillation (weighted BMO).
 	\begin{definition}\label[definition]{def.bmophi}
 		Let $\tau>0$, let $(\phi_t)_{t\in[0,\tau]}$ be a positive RCLL adapted process, and let $(V_t)_{t\in[0,\tau]}$ be a real valued RCLL adapted process, with $V_{0-}=V_0$. For $0\le s\le t\le\tau$ define its weighted modulus of oscillation by
 		\begin{align*}
@@ -296,24 +278,9 @@ and $N_T$ has finite moments of all orders, whatever the law of the claims.
 		\rho^\phi_{s,t}(V)\le\sup_{s\le S\le T\le t} \|\phi_S^{-1}\E_S|V_T-V_{S-}|\|_\infty.
 	\end{align*}
 	The converse need not hold. For example, on $[0,2]$, let $Y$ be an unbounded nonnegative integrable $\cff_0$-measurable random variable, $V_t=Y\1_{[1,2)}(t)$ and $\phi_t=1+Y\1_{[1,2]}(t)$. Any nonzero increment $V_T-V_{S-}$ crosses one of the jumps, so $|V_T-V_{S-}|\le\phi^*_{S,T}$ and $[V]_{\bmo_\phi}\le1$. However, $\phi_0^{-1}\E_0|V_1-V_{0-}|=Y$ is unbounded.
-	The relation between \cref{cor.maximaldagger} and weighted BMO processes is that any RCLL adapted integrable stochastic process is BMO with a suitable weight. Indeed, let $X$ be as in \cref{cor.maximaldagger}, fix $\tau>0$, write $B_t:=\E_tX^\sharp((t,\tau])$, and use the notation of \eqref{def.regularisedsharp}. For stopping times $S\le T\le\tau$, choose rationals $q_n>T$ with $q_n\downarrow T$ and avoiding the countably many jump times of $X$. Then $X_{q_n-}=X_{q_n}\to X_T$, so conditional Fatou, the tower property and the right-open grid give
-	\begin{align*}
-		\E_Sd(X_T,X_\tau)\le \E_SX^\sharp((S,\tau])=B_S.
-	\end{align*}
-	Moreover, the same approximation after $S$ gives
-	\begin{align*}
-		\E_Sd(X_{S-},X_\tau)\le d(X_{S-},X_S)+\E_Sd(X_S,X_\tau)\le d(X_{S-},X_S)+B_S.
-	\end{align*}
-	Consequently, for $V_t=d(X_0,X_t)$,
-	\begin{align*}
-		\E_S|V_T-V_{S-}|
-		&\le \E_Sd(X_T,X_\tau)+\E_Sd(X_{S-},X_\tau)\\
-		&\le 2B_S+J^X_S\le 2\Psi^X_S.
-	\end{align*}
-	Thus, for every $\varepsilon>0$, $V$ belongs to $\bmo_{2\Psi^X+\varepsilon}$ with modulus at most one. The separate jump term is necessary because the open lower endpoint in $X^\sharp((S,\tau])$ omits the term at $S$.
 
 	\begin{remark}\label[remark]{rmk.stoppedweights}
-		Formulas for weights of the form $B_S=\E_SZ_S$ at stopping times need a joint-version argument. Suppose that $Z_r$ is nonnegative, right-continuous and decreasing in $r$, with $Z_0$ integrable, and let $B$ be an RCLL version of $r\mapsto\E_rZ_r$. For dyadic stopping times $S_n\downarrow S$, conditional dominated convergence gives $\E_{S_n}|Z_{S_n}-Z_S|\to0$ in $L^1$, while the downward martingale theorem and $\cff_{S+}=\cff_S$ give $\E_{S_n}Z_S\to\E_SZ_S$. Hence $B_S=\E_SZ_S$ a.s. This applies to $Z_r=X^\sharp((r,\tau])$ above and to the decreasing future maximal and bracket quantities in the martingale arguments below.
+		Formulas for weights of the form $B_S=\E_SZ_S$ at stopping times need a joint-version argument. Suppose that $Z_r$ is nonnegative, right-continuous and decreasing in $r$, with $Z_0$ integrable, and let $B$ be an RCLL version of $r\mapsto\E_rZ_r$. For dyadic stopping times $S_n\downarrow S$, conditional dominated convergence gives $\E_{S_n}|Z_{S_n}-Z_S|\to0$ in $L^1$, while the downward martingale theorem and $\cff_{S+}=\cff_S$ give $\E_{S_n}Z_S\to\E_SZ_S$. Hence $B_S=\E_SZ_S$ a.s. This applies to the decreasing future maximal and bracket quantities in the martingale arguments below.
 	\end{remark}
 
 	John--Nirenberg inequalities for weighted BMO processes are described in the following result.
@@ -344,10 +311,10 @@ and $N_T$ has finite moments of all orders, whatever the law of the claims.
 
 	The finite-time statement \cref{thm.discreteweight} makes the corresponding weighted-BMO interpretation explicit: the interval maximum of $\max\{a_j,b_j\}$ yields conditional modulus at most two. A stronger initial adapted weight can be used when available, but is not required for the normalized running-maximum estimates.
 
-	Estimate \eqref{est.jnweight2} implies \eqref{ineq.JNweighted}: writing $C=c_mm\rho^\phi_{r,\tau}(V)$ and $Z=\sup_{r\le t\le\tau}|V_t-V_r|/\phi^*_{r,t}$, the pointwise bound $\sup_{r\le t\le\tau}|V_t-V_r|^m\le Z^m(\phi^*_{r,\tau})^m$ and $\E_rZ^m\le C^m$ give exactly \eqref{ineq.JNweighted}. The converse need not hold. Moreover, \eqref{est.jnweight2} has an advantage of being meaningful even when $\phi^*_{r,\tau}$ is not $L^m$-integrable. While \eqref{ineq.JNweighted} may be comparable to \cite[Theorem 1]{MR2136865}, \cite[Theorem III.5.2]{MR0448538} and \cite[Lemma A.1.2]{MR2190038}, the estimates \eqref{est.jnweight2} and \eqref{est.jnexpwei} are motivated by analogous phenomena in the theory of singular integrals \cite{MR1913610,MR3124931}. Normalised estimates such as \eqref{est.jnexpwei} play important roles in the theory of self-normalised processes \cite{MR2488094} and self-normalised large deviations \cite{MR1428510,MR2016616}.
-	The proof of \cref{thm.bmophi} is presented in \cref{sec:weighted_bmo_processes}, and the proof of \cref{cor.maximaldagger} in \cref{app:projected}.
+	The estimates \eqref{ineq.JNweighted} and \eqref{est.jnweight2} are proved separately. The advantage of \eqref{est.jnweight2} is that it remains meaningful even when $\phi^*_{r,\tau}$ is not $L^m$-integrable. While \eqref{ineq.JNweighted} may be comparable to \cite[Theorem 1]{MR2136865}, \cite[Theorem III.5.2]{MR0448538} and \cite[Lemma A.1.2]{MR2190038}, the estimates \eqref{est.jnweight2} and \eqref{est.jnexpwei} are motivated by analogous phenomena in the theory of singular integrals \cite{MR1913610,MR3124931}. Normalised estimates such as \eqref{est.jnexpwei} play important roles in the theory of self-normalised processes \cite{MR2488094} and self-normalised large deviations \cite{MR1428510,MR2016616}.
+	The proof of \cref{thm.bmophi} is presented in \cref{sec:weighted_bmo_processes}.
 
-	We now turn to Question B in which additional conditions allow for a more refined analysis. We consider the discrete setting, which contains the main difficulty; continuous time is treated in \cref{sec:continuous}. Let $(\xi_k)_{k\ge1}$ be nonnegative random variables adapted to a filtration $(\cff_k)_{k\ge0}$ and write $\E_k=\E(\cdot\,|\,\cff_k)$. Let $n\ge1$ and let $K$ be an $\cff_0$-measurable random variable with $0<K<\infty$ such that
+	We return to nondecreasing processes. We consider the discrete setting, which contains the main difficulty; continuous time is treated in \cref{sec:continuous}. Let $(\xi_k)_{k\ge1}$ be nonnegative random variables adapted to a filtration $(\cff_k)_{k\ge0}$ and write $\E_k=\E(\cdot\,|\,\cff_k)$. Let $n\ge1$ and let $K$ be an $\cff_0$-measurable random variable with $0<K<\infty$ such that
 	\begin{align}\label{eqn.budget}
 		\sum_{k=1}^n\E_{k-1}\xi_k\le K\qquad\text{a.s.}
 	\end{align}
@@ -412,9 +379,9 @@ with $J_0=0$, and
 		\end{align*}
 		and the constant improves to $p^{-p}$ if $X$ is also nondecreasing \cite[Theorem 2.2]{GS21}. Predictability cannot be dropped: without it, and without further assumptions, no finite constant exists, even for nondecreasing $X$ \cite[Remark 2.7]{GS21}.
 
-		The normalisers of this note are dominators which are not predictable. Indeed, $J+2K$ dominates $X-X_0$ in \cref{cor.mono}, and $K+J$ dominates $S$ in \cref{thm.sharp}, but both contain the current jump. There is no contradiction with the above, because our estimates do not compare the moments of a process with those of its dominator. In \eqref{eqn.mono2} and \eqref{eqn.sharp.upper}, the process is divided by the normaliser \emph{before} any expectation is taken. To separate the two, one can use H\"older's inequality, which costs a higher moment of the normaliser. For instance, \eqref{eqn.mono2} implies that
+		The normalisers of this note are dominators which are not predictable. Indeed, $J+K$ dominates $X-X_0$ in \cref{cor.mono}, and $K+J$ dominates $S$ in \cref{thm.sharp}, but both contain the current jump. There is no contradiction with the above, because our estimates do not compare the moments of a process with those of its dominator. In \eqref{eqn.mono2} and \eqref{eqn.sharp.upper}, the process is divided by the normaliser \emph{before} any expectation is taken. To separate the two, one can use H\"older's inequality, which costs a higher moment of the normaliser. For instance, \eqref{eqn.mono2} implies that
 		\begin{align*}
-			\|X_T-X_0\|_p\le 2c_mm\,\|J_T+2K\|_q,\qquad\text{where}\quad\frac1p=\frac1m+\frac1q
+			\|X_T-X_0\|_p\le 2c_mm\,\|J_T+K\|_q,\qquad\text{where}\quad\frac1p=\frac1m+\frac1q
 		\end{align*}
 		and $m,q\in(0,\infty)$. Here $q$ is strictly larger than $p$, and we do not claim such an estimate with $q=p$.
 	\end{remark}
@@ -423,7 +390,7 @@ with $J_0=0$, and
 
 	% \cref{sec:applications} contains the application to nondecreasing processes, where the normaliser $K+J_t$ of \cref{cor.mono} appears. The consequences of \cref{thm.sharp} for moments and exponential moments are in \cref{sec:moments}, and the continuous-time version is in \cref{sec:continuous}. The comparison with the domination inequalities for predictable dominators is in \cref{rmk.GS}.
 
-	To put \cref{thm.bmophi,thm.sharp} in perspective, we apply them to martingales for which many classical inequalities are readily available. From \cref{thm.bmophi}, we rediscover in a systematic and natural way the close relations between a martingale and its square functions, which is the heart of the works of Burkholder, Davis and Gundy \cite{MR0400380,MR365692,davis1970intergrability}. Although we are not able to recover all of the known results from this method alone, \cref{thm.bmophi} turns out to be very robust and gives several martingale inequalities directly. \cref{cor.maximaldagger} could also be used here, however, we have learned that applying \cref{thm.bmophi} directly to martingales gives better results. \cref{thm.sharp} applies to the quadratic variation of a discrete martingale whose conditional quadratic variation is bounded pathwise: normalised by this bound together with the largest squared increment, the quadratic variation satisfies the tail estimate \eqref{eqn.sharp.upper}, and the lower bound \eqref{eqn.sharp.lower} holds over this class of martingales (\cref{cor.square}). A companion of the dual of Doob's inequality is obtained in the same way (\cref{rmk.dualdoob}). These results are presented in \cref{sec:inequalities_for_martingales}.
+	To put \cref{thm.bmophi,thm.sharp} in perspective, we apply them to martingales for which many classical inequalities are readily available. From \cref{thm.bmophi}, we rediscover in a systematic and natural way the close relations between a martingale and its square functions, which is the heart of the works of Burkholder, Davis and Gundy \cite{MR0400380,MR365692,davis1970intergrability}. Although we are not able to recover all of the known results from this method alone, \cref{thm.bmophi} turns out to be very robust and gives several martingale inequalities directly. \cref{thm.sharp} applies to the quadratic variation of a discrete martingale whose conditional quadratic variation is bounded pathwise: normalised by this bound together with the largest squared increment, the quadratic variation satisfies the tail estimate \eqref{eqn.sharp.upper}, and the lower bound \eqref{eqn.sharp.lower} holds over this class of martingales (\cref{cor.square}). A companion of the dual of Doob's inequality is obtained in the same way (\cref{rmk.dualdoob}). These results are presented in \cref{sec:inequalities_for_martingales}.
 
 	A discussion on weighted BMO processes would be incomplete without mentioning processes with vanishing weighted mean oscillation. Results for these processes are of independent interest and are presented in \cref{sec:weighted_vmo_spaces}.
 	For further applications of BMO processes, we refer to the companion paper \cite{le2022stochastic} and the references therein.
@@ -431,7 +398,7 @@ with $J_0=0$, and
 	% \khoa{mention natural discrete versions}
 
 	\textit{Relation to previous works.}
-	The upper estimate \eqref{est.upperbound} (and the second inequality in \eqref{est.Smaximal}) is closely related to  Fefferman--Stein's estimate for the sharp maximal function in \cite{MR447953}. Indeed, let $f:\Rd\to\R$ be a locally integrable function and define the  maximal functions
+	The upper estimate \eqref{est.optionalupper} is closely related to  Fefferman--Stein's estimate for the sharp maximal function in \cite{MR447953}. Indeed, let $f:\Rd\to\R$ be a locally integrable function and define the  maximal functions
 	\begin{align*}
 		f^\sharp(x)=\sup_{Q\ni x}\frac1{|Q|}\int_{Q}|f(y)-f_Q|dy, \quad \cmm f(x)=\sup_{Q\ni x}\frac1{|Q|}\int_{Q}|f(y)|dy,
 	\end{align*}
@@ -439,14 +406,12 @@ with $J_0=0$, and
 	\begin{align*}
 		\|\cmm f\|_{L^p(\Rd)}\le A_p\|f^\sharp\|_{L^p(\Rd)}, \quad p\in(1,\infty),
 	\end{align*}
-	which is comparable to \eqref{est.upperbound} and the second estimate in \eqref{est.Smaximal}.
-	% Note that unlike \eqref{est.Smaximal}, the constant $A_p$ remains bounded as $p\to1$.
-	To see this correspondence more explicitly, in $\Rd$ one constructs a dyadic filtration $(\cff_k)$ from nested cubes $Q$ of side length $2^{-k}$ so that the cube averages $f_{Q_k(x)}=\E(f|\cff_k)(x)$ form a martingale; because the classical inequality only compares global $L^p(\Rd)$ norms, $f^\sharp(x)$ can remain a pointwise ($\cff_\infty$-measurable) function of $x$—analogous to $X^\sharp((0,\tau])$—without projecting onto individual cubes. In our probabilistic setting, when $X_t=\E_t X_\tau$ is a martingale, $X_{q-}=\E_{q-}X_\tau$ plays the role of $f_Q$, so $\E_q d(X_{q-},X_\tau)$ is the probabilistic counterpart of $\frac1{|Q|}\int_Q|f(y)-f_Q|dy$. Taking the supremum over $q\in(t,\tau]\cap\mathbb Q$ in $X^\sharp((t,\tau])$ mirrors taking the supremum over cubes $Q\ni x$, while applying $\E_t$ projects this look-ahead supremum onto $\cff_t$ to form $\E_t X^\sharp((t,\tau])$. Meanwhile, $\sup_{t\in[0,\tau]}d(X_0,X_t)$ replaces $\cmm f$ without requiring $X$ to be a martingale. 	Unlike the Lebesgue setting on $\Rd$, general filtrations admit jumps, and the right-open endpoint in $(t,\tau]$—needed to make $t\mapsto\E_t X^\sharp((t,\tau])$ an RCLL supermartingale—omits the jump at $t$, which $J^X_t$ restores in $\Psi^X_t$. Just as $\|f^\sharp\|_{L^p}\le 2\|\cmm f\|_{L^p}$ is elementary while $\|\cmm f\|_{L^p}\le A_p\|f^\sharp\|_{L^p}$ is the deeper direction, the lower bound in \eqref{est.Smaximal} for $m>1$ follows from Doob's maximal inequality, whereas the upper bound \eqref{est.upperbound} holds for all $m\in(0,\infty)$ via the weighted John--Nirenberg inequality (\cref{thm.bmophi}).
+	which is comparable to \eqref{est.optionalupper}.
 	For further connections with the theory of singular integrals, we refer to \cite{MR447953,MR341601}, appendix A.1 of \cite{MR2190038},  remark III.5.1 of \cite{MR0448538} and chapter 3 of \cite{MR3617205}.
 
 	Weighted BMO sequences and discrete martingales were considered earlier by Garsia \cite{MR0448538}, Stroock \cite{MR341601}, Stroock and Varadhan \cite{MR2190038}, and weighted BMO processes were considered by Geiss \cite{MR2136865}. 
 	Inequality \eqref{ineq.JNweighted} is known (at least implicitly) to Geiss. However, John--Nirenberg inequalities are formulated as equivalence of norms in \cite{MR2136865} and require an additional condition on the weight process $\phi$.
-	In contrast, we have tried our best to frame the results in \cref{thm.bmophi} under the simplest assumptions. This is important and beneficial because \cref{cor.maximaldagger,thm.dismart,thm.contmart} and the dual Doob inequalities \eqref{doob0}--\eqref{doob1} are consequences of \cref{thm.bmophi} but not of earlier results. The role of \cref{cor.maximaldagger} is therefore not the estimate itself, but the object it produces: in the applications of \cref{sec:applications} its sharp function identifies the quantity by which a path must be normalised.
+	We give applications of \cref{thm.bmophi} to martingales in \cref{sec:inequalities_for_martingales}.
 	The relation between the exponential constant and modulus of mean oscillation has been observed in the author's previous work \cite{le2022stochastic} in the absence of weight. The proof of \cref{thm.bmophi} is different from \cite{le2022stochastic} but still follows similar arguments which appeared in earlier works. However, our presentation simplifies previous proofs.
 	In the probability literature,
 	John--Nirenberg inequalities are often derived for BMO martingales and their validity for other processes is rarely discussed. Some connections between weighted BMO martingales and BDG inequalities can be found in \cite{MR0448538} through a different point of view from the current article.
@@ -678,7 +643,7 @@ with $J_0=0$, and
 		\]
 		Conditional Markov and \cref{lem.xy} therefore prove \eqref{est.finitesharp}.
 
-		Finally, both terminal distances in each $a_j,b_j$ are bounded by twice the maximal displacement, so $\max\{a_j,b_j\}\le2\E_j\max_{k\le n}d(X_k,X_0)$. Hence $H_n\le2\max_{j\le n}\E_j\max_{k\le n}d(X_k,X_0)$, and Doob's inequality gives \eqref{est.finitereverse}.
+		Put $D=\max_{k\le n}d(X_k,X_0)$. By the triangle inequality, $a_j,b_j\le2\E_j D$. Hence $H_n\le2\max_{j\le n}\E_j D$, and Doob's inequality gives \eqref{est.finitereverse}.
 	\end{proof}
 
 \subsection{Dyadic interpretation of the sharp weights}
@@ -771,7 +736,7 @@ with $J_0=0$, and
 
 	The connection $I_u(a)=\max_{\lambda>0}F_u(\lambda,a)$ has a transparent probabilistic meaning via change of measure and exponential tilting of the Poisson limit. In general, to bound the probability $\PP(A)$ of a rare event $A$, one introduces an alternative probability measure $\mathbb{Q}$ with likelihood ratio (Radon--Nikodym derivative) $W=d\mathbb{Q}/d\PP\ge0$. On $\{W>0\}$ the reciprocal $W^{-1}$ is the reverse likelihood ratio, so that
 	\[
-		\PP(A\cap\{W>0\}) = \E_{\mathbb{Q}}\!\left[\frac{1}{W}\mathbf{1}_A\right] \le \Big(\sup_{A\cap\{W>0\}}\frac{1}{W}\Big)\mathbb{Q}(A\cap\{W>0\}) \le \exp\!\Big(-\inf_{A\cap\{W>0\}}\log W\Big),
+		\PP(A\cap\{W>0\}) = \E_{\mathbb{Q}}\!\left[\frac{1}{W}\mathbf{1}_A\right] \le \exp\!\Big(-\inf_{A\cap\{W>0\}}\log W\Big),
 	\]
 	For the positive exponential weights used below this reduces to the familiar change-of-measure form of Markov's inequality (or Doob's maximal inequality for a nonnegative supermartingale $(W^\lambda_k)$ when the crossing time is random). Under the original measure $\PP$, the event $A$ lies far in the upper tail, so direct moment bounds such as Chebyshev's inequality yield only polynomial decay and miss the exponential rate. Tilting the measure from $\PP$ to $\mathbb{Q}$ shifts probability mass toward $A$ so that $A$ is no longer rare under $\mathbb{Q}$, isolating the exponential smallness of $\PP(A)$ entirely in the factor $1/W$ while $\mathbb{Q}(A)$ is bounded simply by $1$.
 
@@ -802,8 +767,8 @@ with $J_0=0$, and
 		\PP(N\ge r)
 		= \E_{\mathbb{Q}}\!\left[e^{-\theta N+\Lambda(\theta)}\mathbf{1}_{\{N\ge r\}}\right]
 		\le e^{-(\theta r-\Lambda(\theta))}\,\mathbb{Q}(N\ge r)
-		\le e^{-\theta r}\E[e^{\theta N}]
-		= e^{-F_u(\lambda,a)}.
+%
+		\le e^{-F_u(\lambda,a)}.
 	\]
 	% Most choices of $\lambda$, however, are wasteful: if $\lambda$ is too small, the tilted mean $\mu'=1/a+\lambda$ remains below $r$, so $A$ is still exponentially rare under $\mathbb{Q}$ and bounding $\mathbb{Q}(A)\le 1$ loses an exponential factor; if $\lambda$ is too large, $\mathbb{Q}$ overshoots $r$ and the normalisation $e^{-\lambda}$ penalises $W^\lambda_n$ at $N=r$ more than necessary.
 	 Choosing the sharpest tilt means maximising $F_u(\lambda,a)$ over $\lambda>0$. Since $\lambda\mapsto F_u(\lambda,a)$ is strictly concave, its maximum occurs where the derivative vanishes:
@@ -1313,7 +1278,7 @@ with $J_0=0$, and
 
 		For a L\'evy process, $\nu^X(dt,dx)=dt\,\mu(dx)$, where $\mu$ is the L\'evy measure, and \eqref{eqn.jumpbudget} becomes $T\int_{(0,\infty)}x\,\mu(dx)\le K$. This is a finite-mean condition. Since $\mu((\varepsilon,\infty))<\infty$ for every $\varepsilon>0$, unbounded support alone does not make $J_t$ infinite; failure can instead come from an infinite first moment. Thus the budget, not bounded support, is the relevant hypothesis.
 		
-		\emph{(iii) Horizon and comparison.} If $B_\infty\le K$, the same argument applies on $[0,\infty)$ and \cref{prop.cont} holds for $\sup_{t<\infty}$. The random-budget estimate has the same form as \eqref{est.X2} and \eqref{est.X3}, with the model-computed weight $\Phi+J_t$. It also improves on \eqref{eqn.mono2}: the tail bound $\exp(e^\lambda-1-\lambda u)$ holds for every $\lambda>0$, replacing the constant $M$ and the restriction $\lambda\le(2e^3)^{-1}$.
+		\emph{(iii) Horizon and comparison.} If $B_\infty\le K$, the same argument applies on $[0,\infty)$ and \cref{prop.cont} holds for $\sup_{t<\infty}$. The random-budget estimate has the same form as \eqref{est.optionalnormalized} and \eqref{est.optionalexp}, with the model-computed weight $\Phi+J_t$. It also improves on \eqref{eqn.mono2}: the tail bound $\exp(e^\lambda-1-\lambda u)$ holds for every $\lambda>0$, replacing the constant $M$ and the restriction $\lambda\le(2e^3)^{-1}$.
 	\end{remark}
 
 	\begin{remark}[Random initial budgets]\label[remark]{rmk.randomphi}
@@ -1325,7 +1290,7 @@ with $J_0=0$, and
 		\]
 		where the law of $\Lambda$ may be unbounded or heavy-tailed; integrability, $\E\Lambda<\infty$, suffices. The resulting bound is uniform over the law of $\Lambda$, and the normaliser uses the model's total intensity. More generally, if $N_0>0$ almost surely is an integrable $\cff_0$-measurable number of individuals generating jumps at individual rates bounded by $\mu>0$, then $B_T\le N_0\mu T$. For $T>0$, taking $\Phi=N_0\mu T$ gives the same bounds uniformly in the law of $N_0$. If $N_0$ may vanish, the same result applies with $\Phi=N_0\mu T+\varepsilon$ for any $\varepsilon>0$, using that enlarged normaliser.
 
-		\emph{Limitation.} A bound revealed only along the path is not an initial budget. For a Cox process with compensator $\int_0^t\Lambda_s\,ds$ and path-revealed intensity, $B_T$ is generally only $\cff_T$-measurable, so this clause does not apply unless an admissible $\cff_0$-measurable bound is available. In that setting, if $X^\sharp((0,T])$ is integrable, one can use the normalised form \eqref{est.X2} of \cref{cor.maximaldagger}, which does not require a pathwise bound on the total compensator. Otherwise the optional running weight in \cref{thm.optionalsharp} avoids that projected integrability hypothesis.
+		\emph{Limitation.} A bound revealed only along the path is not an initial budget. For a Cox process with compensator $\int_0^t\Lambda_s\,ds$ and path-revealed intensity, $B_T$ is generally only $\cff_T$-measurable, so this clause does not apply unless an admissible $\cff_0$-measurable bound is available. In this case one can still apply \cref{thm.optionalsharp}.
 	\end{remark}
 
 	\medskip
@@ -1461,7 +1426,7 @@ with $J_0=0$, and
 	\end{proof}
 	The range $m\in(0,1)$ and the exponential integrability of \eqref{bdg.f10}-\eqref{bdg.fweisup0} are what the weighted BMO formulation supplies beyond the classical statements. Estimates with the conditional square functions can be found in \cite{MR0448538,MR365692,MR1127721}. 
 	Inequality \eqref{bdg.rosenthal} is also known as Burkholder--Rosenthal inequality which is valid for $m\in[1,\infty)$ (\cite{MR365692}). Although we did not recover the case $m=1$ from John--Nirenberg inequality, we have obtained its weak form, namely \eqref{bdg.f10}, which is valid for all $m\in(0,\infty)$.
-	The exponential estimates in \cref{thm.dismart,thm.contmart,cor.maximaldagger} are complementary to known estimates for self-normalised processes in \cite[Chapter 12]{MR2488094}. 
+	The exponential estimates in \cref{thm.dismart,thm.contmart,thm.optionalsharp} are complementary to known estimates for self-normalised processes in \cite[Chapter 12]{MR2488094}. 
 	Two of the estimates above admit a companion, self-normalised form, which arises when the total conditional mean of the underlying increasing process is bounded pathwise. There the normaliser is computed from the budget and from the costs realised so far rather than from a conditional mean of the future path, the exponential moment bound then holds for every $\lambda>0$, and the extremal tail is determined up to a factor of polynomial order (\cref{thm.sharp}). The two instances that concern martingales are the subject of the rest of this section. Neither replaces the corresponding estimate above: both require the pathwise budget, and both control a ratio rather than an $L^m$ norm.
 
 	The class of \eqref{eqn.budget} contains more than costs. The increments of the quadratic variation of a discrete martingale are nonnegative, and their conditional means add up to its conditional quadratic variation, so \cref{thm.sharp} and \cref{prop.obja} apply to $[f]$. They replace the conditional-mean weight and the restricted exponent of \cref{thm.dismart} by an observable normaliser and an unrestricted one.
@@ -1582,10 +1547,12 @@ Concatenating partitions proves the required superadditivity $w^\phi_{s,u}+w^\ph
 % % \label{sec:acknowledgment}
 % 	%special thanks to ...
 % % section acknowledgment (end)
+% Change \iftrue to \iffalse to omit the appendix.
+\iftrue
 \appendix
 \section{A projected right-open normaliser}
 \label{app:projected}
-The optional running weight $H$ is the principal general construction. The projected alternative $\Psi^X$, also used in the monotone applications and comparisons in the main text, has its own weighted-BMO interpretation and terminal comparisons. It is not identified with $H$: $H$ retains an optional all-times maximum, while $\Psi^X$ uses conditional projection followed by a separate jump term.
+	We give another maximal inequality in which the weight is obtained by taking conditional expectations of a supremum over rational times.
 
 	\begin{theorem}\label{cor.maximaldagger}
 		Let $(\cee,d)$ be a metric space satisfying \eqref{eqn.productmeasurable}, and let $X:[0,\infty)\times \Omega\to(\cee,d)$ be a RCLL adapted integrable process. For $\tau>0$, define the sharp functional on the rational part of any input set:
@@ -1641,27 +1608,52 @@ The optional running weight $H$ is the principal general construction. The proje
 	As an example, the estimate $$\|\sup_{t\in[0,\tau]}d(X_0,X_t)\|_m\le c(m)\|\sup_{t\in[0,\tau]}\E_td(X_{t},X_\tau)\|_m, $$
 	which is obtained by removing the left limit in the sharp weight without adding $J^X$ separately, fails for every $m>1$ even for a discrete martingale. A counterexample given by Os\c{e}kowski in \cite{MR3426632} is the martingale $g=(0,g_1,g_1,g_1,\ldots)$ with $\PP(g_1=-\varepsilon)=1-\PP(g_1=\varepsilon^{-1})=(1+\varepsilon^2)^{-1}$.
 
-	For nondecreasing processes, $X^\sharp$ and $\Psi^X$ can be estimated in closed form and yield an observable normaliser built from the conditional mean total increment and the running largest jump.
 	\begin{proof}[\bf Proof of \cref{cor.maximaldagger}]
-		Put $V_t=d(X_0,X_t)$ and, for $\varepsilon>0$, $\phi_t=2\Psi^X_t+\varepsilon$. The construction in \cref{sec:introduction} gives $V\in\bmo_\phi$ with modulus at most one. Applying \eqref{ineq.JNweighted} and sending $\varepsilon\downarrow0$ gives \eqref{est.upperbound}; \eqref{est.X2} follows from \eqref{est.jnweight2}, and \eqref{est.X3} follows from \eqref{est.X2}.
+		By \cref{rmk.stoppedweights}, $B_S=\E_S X^\sharp((S,\tau])$ for every stopping time $S\le\tau$. Let $S\le T\le\tau$. On $\{T<\tau\}$ let $T_n$ be the first dyadic point of mesh $2^{-n}$ strictly after $T$, capped at $\tau$, and set $T_n=\tau$ on $\{T=\tau\}$. These are finite-valued stopping times. On $\{T_n<\tau\}$ we have $T_n>S$ and $T_n$ is rational. Thus
+		\[
+		\E_S[\1_{\{T_n<\tau\}}d(X_{T_n-},X_\tau)]
+		=\E_S[\1_{\{T_n<\tau\}}\E_{T_n}d(X_{T_n-},X_\tau)]\le B_S .
+		\]
+		On $\{T<\tau\}$, $X_{T_n-}\to X_T$ by right continuity. Conditional Fatou's lemma gives
+	\begin{align*}
+		\E_Sd(X_T,X_\tau)\le \E_SX^\sharp((S,\tau])=B_S.
+	\end{align*}
+	Moreover, the same approximation after $S$ gives
+	\begin{align*}
+		\E_Sd(X_{S-},X_\tau)\le d(X_{S-},X_S)+\E_Sd(X_S,X_\tau)\le d(X_{S-},X_S)+B_S.
+	\end{align*}
+	Consequently, for $V_t=d(X_0,X_t)$,
+	\begin{align*}
+		\E_S|V_T-V_{S-}|
+		&\le \E_Sd(X_T,X_\tau)+\E_Sd(X_{S-},X_\tau)\\
+		&\le 2B_S+J^X_S\le 2\Psi^X_S.
+	\end{align*}
+	Thus, for every $\varepsilon>0$, $V$ belongs to $\bmo_{2\Psi^X+\varepsilon}$ with modulus at most one. The separate jump term is necessary because the open lower endpoint in $X^\sharp((S,\tau])$ omits the term at $S$.
+		Put $V_t=d(X_0,X_t)$ and, for $\varepsilon>0$, $\phi_t=2\Psi^X_t+\varepsilon$.  Applying \eqref{ineq.JNweighted} and sending $\varepsilon\downarrow0$ gives \eqref{est.upperbound}; \eqref{est.X2} follows from \eqref{est.jnweight2}, and \eqref{est.X3} follows from \eqref{est.X2}.
 
 		The second inequality in \eqref{est.Smaximal} is \eqref{est.upperbound}. For the first inequality in \eqref{est.Smaximal}, put $V^*_\tau=\sup_{t\in[0,\tau]}d(X_0,X_t)$ and $Z_s=\E_sd(X_0,X_\tau)$, with $Z^*_\tau=\sup_{s\in[0,\tau]}Z_s$. By the triangle inequality, for every $q\in(t,\tau]\cap\mathbb Q$,
 		\[
 			\E_qd(X_{q-},X_\tau)\le \E_qd(X_0,X_\tau)+d(X_0,X_{q-})\le Z^*_\tau+V^*_\tau,
 		\]
 		so $X^\sharp((t,\tau])\le Z^*_\tau+V^*_\tau$ and $B_t:=\E_t X^\sharp((t,\tau])\le \E_t(Z^*_\tau+V^*_\tau)$. Applying Doob's maximal inequality first to the martingale $\E_\cdot(Z^*_\tau+V^*_\tau)$ and then to $Z$, we obtain for $m\in(1,\infty)$,
-		\[
+		\[\begin{aligned}
 			\|\sup_{t\in[0,\tau]}B_t\|_m
-			\le \frac{m}{m-1}\|Z^*_\tau+V^*_\tau\|_m
-			\le \frac{m}{m-1}\Big(\frac{m}{m-1}+1\Big)\|V^*_\tau\|_m
+			&\le \frac{m}{m-1}\|Z^*_\tau+V^*_\tau\|_m
+			\\&\le \frac{m}{m-1}\Big(\frac{m}{m-1}+1\Big)\|V^*_\tau\|_m
 			=\frac{m(2m-1)}{(m-1)^2}\|V^*_\tau\|_m.
-		\]
+		\end{aligned}\]
 		Since $J^X_\tau=\sup_{s\in[0,\tau]}d(X_{s-},X_s)\le 2V^*_\tau$ and $\Psi^X_t=B_t+J^X_t\le B_t+J^X_\tau$, it follows that
 		\[
 			\|\sup_{t\in[0,\tau]}\Psi^X_t\|_m\le\Big(\frac{m(2m-1)}{(m-1)^2}+2\Big)\|V^*_\tau\|_m,
 		\]
 		which gives the first inequality in \eqref{est.Smaximal}.
 	\end{proof}
+	Under the assumptions of \cref{cor.mono}, take $\tau=T$. Since $\E_q(X_T-X_{q-})=\beta^T_q+\Delta X_q$, we have
+	\[
+	X^\sharp((t,T])\le K+X_T-X_t,\qquad \Psi^X_t\le J^X_t+2K
+	\]
+	whenever the projected weight is defined. The second inequality follows by conditioning at $t$ and using right continuity.
+\fi
 \section*{Funding} % (fold)
 	The author is funded by the Engineering \& Physical Sciences Research Council (EPSRC), grant number EP/Y016955/1.
 \bibliographystyle{alpha}
