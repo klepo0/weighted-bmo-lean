@@ -103,14 +103,19 @@
 }
 \email{k.le@leeds.ac.uk}
 	\begin{abstract}
-	For a general adapted integrable right-continuous with left limits (RCLL) process $(X_t)_{t\in[0,\tau]}$ taking values in a metric space $(\cee,d)$ with measurable distance, we show (among other things) that for every $m\in(1,\infty)$,
-	\[
-	 \frac{m-1}{2m}\Big\|\sup_{t\in[0,\tau]}a_t\Big\|_m
-	 \le\Big\|\sup_{t\in[0,\tau]}d(X_0,X_t)\Big\|_m
-	 \le 2c_mm\Big\|\sup_{t\in[0,\tau]}a_t\Big\|_m,
-	\]
-	where $a_t=\E_t d(X_{t-},X_\tau)$ is taken in an optional version and $\sup_{m\ge1}c_m<\infty$. This is a probabilistic version of the Fefferman--Stein estimate for sharp maximal functions.
-	While the former inequality follows easily from Doob's maximal inequality, the latter is a consequence of John--Nirenberg inequalities for weighted BMO processes obtained in this note. We give several applications to martingales. For nondecreasing processes with bounded compensator, we determine, up to a logarithmic error, the logarithm of the largest possible tail probability when the process is normalised by the bound on its compensator and its largest jump.
+	For a general adapted integrable right-continuous with left limits (RCLL) process $(X_t)_{t\in[0,\tau]}$ taking values in a metric space with measurable distance $d$,
+	we show moment estimates of $\sup_{t\in[0,\tau]}d(X_0,X_t)$ in terms of the optional conditional mean oscillations processes $a_t=\E_t d(X_{t-},X_\tau)$ and $b_t=\E_t d(X_t,X_\tau)$.
+	% we show (among other things) that for every $m\in(1,\infty)$,
+	% \[
+	%  \frac{m-1}{2m}\Big\|\sup_{t\in[0,\tau]}a_t\Big\|_m
+	%  \le\Big\|\sup_{t\in[0,\tau]}d(X_0,X_t)\Big\|_m
+	%  \le 2c_mm\Big\|\sup_{t\in[0,\tau]}a_t\Big\|_m,
+	% \]
+	% where $a_t=\E_t d(X_{t-},X_\tau)$ is taken in an optional version and $\sup_{m\ge1}c_m<\infty$. 
+	These maximal inequalities are probabilistic versions of the Fefferman--Stein estimates for sharp maximal functions.
+	The proofs are obtained via the John--Nirenberg inequalities for weighted BMO processes, for which we provide self-contained proofs.
+	% While the former inequality follows easily from Doob's maximal inequality, the latter is a consequence of John--Nirenberg inequalities for weighted BMO processes obtained in this note. 
+	We give several applications to martingales. For nondecreasing processes with bounded compensator, we determine, up to a logarithmic error, the logarithm of the largest possible tail probability when the process is normalised by the bound on its compensator and its largest jump.
 	\end{abstract}
 	\subjclass[2020]{60E15; 60G07; 60G44}
 	\keywords{Maximal inequalities; BMO processes; John--Nirenberg inequality; Lenglart domination; self-normalised inequalities; heavy tails}
@@ -137,9 +142,9 @@
 
 	Our first result relates the maximal function of $X$ to the conditional mean oscillations
 	\[
-		a_t=\E_t d(X_{t-},X_\tau),\qquad b_t=\E_t d(X_t,X_\tau).
+		a_t=\E_t d(X_{t-},X_\tau),\qquad b_t=\E_t d(X_t,X_\tau),
 	\]
-	Since we take suprema over all $t$, the choice of versions is important. We specify these in \cref{lem.optionalsharp}.
+	which are optional processes, \cref{lem.optionalsharp}.
 
 	\begin{theorem}[Optional sharp maximal inequalities]\label{thm.optionalsharp}
 		Let $\tau>0$ and let $(X_t)_{0\le t\le\tau}$ be an adapted integrable RCLL process in a metric space $(\cee,d)$. Assume that
@@ -177,20 +182,9 @@
 		\end{align}
 	\end{theorem}
 
-	\begin{lemma}[Joint optional version]\label[lemma]{lem.optionalsharp}
-		Under the hypotheses of \cref{thm.optionalsharp}, there are optional processes $a,b$, finite outside one null set, such that for every stopping time $S\le\tau$,
-		\begin{align}
-			a_S=\E_Sd(X_\tau,X_{S-}),\qquad
-			b_S=\E_Sd(X_\tau,X_S)\qquad\text{a.s.}
-		\end{align}
-		The conditional expectations are understood in the nonnegative extended sense if necessary. The process $b$ is RCLL, $a$ has left and right limits, and outside one null set,
-		\begin{align}\label{eqn.rightlimit}
-			a_{t+}=b_t\quad(t<\tau),\qquad
-			|a_t-b_t|\le d(X_{t-},X_t),\qquad b_\tau=0.
-		\end{align}
-	\end{lemma}
+	
 
-	The following discrete statement is the finite-horizon counterpart.
+	The following statement is the discrete  counterpart.
 	\begin{theorem}[Finite-time sharp weights]\label{thm.discreteweight}
 		Let $n\ge1$ and let $(X_k)_{0\le k\le n}$ be an adapted integrable process in a metric space $(\cee,d)$ satisfying \eqref{eqn.productmeasurable}. Define, for $1\le k\le n$,
 		\begin{align}
@@ -216,7 +210,7 @@
 			\|H_n\|_m\le\frac{2m}{m-1}\left\|\max_{0\le k\le n}d(X_k,X_0)\right\|_m .
 		\end{align}
 	\end{theorem}
-	The definitions and the proof also have interval-weighted-BMO forms: the maximum of $\max\{a_j,b_j\}$ over an integer interval yields conditional modulus at most two. No initial adapted weight or discretization of the continuous theorem is needed.
+	
 
 	For nondecreasing processes the oscillations in \cref{thm.optionalsharp} are particularly simple.
 	\begin{corollary}\label[corollary]{cor.mono}
@@ -258,11 +252,11 @@ and $N_T$ has finite moments of all orders, whatever the law of the claims.
 
 	We shall see below that a stronger assumption on the conditional means of the increments yields exponential moments of all orders.
 
-	We now introduce stochastic processes of bounded weighted mean oscillation (weighted BMO).
+	The above results are consequences of the John--Nirenberg inequality for stochastic processes of bounded weighted mean oscillation (weighted BMO).
 	\begin{definition}\label[definition]{def.bmophi}
 		Let $\tau>0$, let $(\phi_t)_{t\in[0,\tau]}$ be a positive RCLL adapted process, and let $(V_t)_{t\in[0,\tau]}$ be a real valued RCLL adapted process, with $V_{0-}=V_0$. For $0\le s\le t\le\tau$ define its weighted modulus of oscillation by
 		\begin{align*}
-			\rho^\phi_{s,t}(V)=\sup_{s\le S\le T\le t}\|\E_S\left[\frac{|V_T-V_{S-}|}{\phi^*_{S,T}}\right]\|_\infty, \quad 0\le s\le t\le \tau,
+			\rho^\phi_{s,t}(V)=\sup_{s\le S\le T\le t}\left\|\E_S\left[\frac{|V_T-V_{S-}|}{\phi^*_{S,T}}\right]\right\|_\infty, \quad 0\le s\le t\le \tau,
 		\end{align*}
 		where $\phi^*_{S,T}=\sup_{r\in[S,T]}\phi_r$ and the supremum is over stopping times $S,T$. We say that $V$ belongs to $\bmo_\phi$ if
 		\begin{align*}
@@ -273,25 +267,13 @@ and $N_T$ has finite moments of all orders, whatever the law of the claims.
 			\kappa^\phi_{s,t}(V)=\lim_{h\downarrow0}\sup_{s\le u\le v\le t,v-u\le h}\rho^\phi_{u,v}(V).
 		\end{align*}
 	\end{definition}
-	The denominator $\phi^*_{S,T}$ is positive and $\cff_T$-measurable, so the conditional expectation is well-defined, possibly with value $+\infty$. For $r<S$ we also use the left-open convention $\phi^*_{r,S-}:=\sup_{r\le u<S}\phi_u$. In particular, the stronger initial-weight condition still implies $V\in\bmo_\phi$:
-	\begin{align*}
-		\rho^\phi_{s,t}(V)\le\sup_{s\le S\le T\le t} \|\phi_S^{-1}\E_S|V_T-V_{S-}|\|_\infty.
-	\end{align*}
-	The converse need not hold. For example, on $[0,2]$, let $Y$ be an unbounded nonnegative integrable $\cff_0$-measurable random variable, $V_t=Y\1_{[1,2)}(t)$ and $\phi_t=1+Y\1_{[1,2]}(t)$. Any nonzero increment $V_T-V_{S-}$ crosses one of the jumps, so $|V_T-V_{S-}|\le\phi^*_{S,T}$ and $[V]_{\bmo_\phi}\le1$. However, $\phi_0^{-1}\E_0|V_1-V_{0-}|=Y$ is unbounded.
+	The denominator $\phi^*_{S,T}$ is positive and $\cff_T$-measurable, so the conditional expectation is well-defined, possibly with value $+\infty$. For $r<S$ we also use the left-open convention $\phi^*_{r,S-}:=\sup_{r\le u<S}\phi_u$. 
+	% In particular, the stronger initial-weight condition still implies $V\in\bmo_\phi$:
+	% \begin{align*}
+	% 	\rho^\phi_{s,t}(V)\le\sup_{s\le S\le T\le t} \|\phi_S^{-1}\E_S|V_T-V_{S-}|\|_\infty.
+	% \end{align*}
+	% The converse need not hold. For example, on $[0,2]$, let $Y$ be an unbounded nonnegative integrable $\cff_0$-measurable random variable, $V_t=Y\1_{[1,2)}(t)$ and $\phi_t=1+Y\1_{[1,2]}(t)$. Any nonzero increment $V_T-V_{S-}$ crosses one of the jumps, so $|V_T-V_{S-}|\le\phi^*_{S,T}$ and $[V]_{\bmo_\phi}\le1$. However, $\phi_0^{-1}\E_0|V_1-V_{0-}|=Y$ is unbounded.
 
-	\begin{remark}\label[remark]{rmk.stoppedweights}
-		Let $Z$ be a right-continuous process with $\E\sup_{t\le\tau}|Z_t|<\infty$. If $B$ is an RCLL version of $t\mapsto\E_tZ_t$, then $B_S=\E_SZ_S$ for every stopping time $S\le\tau$. Indeed, let $S_n\downarrow S$ be finite-valued stopping times. We have $B_{S_n}=\E_{S_n}Z_{S_n}$ and
-		\[
-			\|\E_{S_n}(Z_{S_n}-Z_S)\|_1\le\|Z_{S_n}-Z_S\|_1\longrightarrow0.
-		\]
-		The assertion follows from right continuity and the downward martingale convergence theorem.
-
-		If $Z$ is continuous, such a version always exists. Approximate $Z$ by right-continuous step processes $Z^n$ on deterministic grids of vanishing mesh, using the left endpoint on each half-open interval and $Z_\tau$ at $\tau$. Then $D_n=\sup_{t\le\tau}|Z^n_t-Z_t|$ tends to zero in $L^1$. Pasting RCLL martingales gives an RCLL version $B^n_t$ of $\E_t Z^n_t$. By right continuity,
-		\[
-			|B^n_t-B^m_t|\le\E_t(D_n+D_m)
-		\]
-		simultaneously for all $t$. By Doob's weak maximal inequality a subsequence converges uniformly almost surely. Its limit is the desired version, since $B^n_t\to\E_t Z_t$ in $L^1$ for each $t$.
-	\end{remark}
 
 	John--Nirenberg inequalities for weighted BMO processes are described in the following result.
 		\begin{theorem}\label{thm.bmophi}
@@ -316,13 +298,14 @@ and $N_T$ has finite moments of all orders, whatever the law of the claims.
 		\[
 			\E_s\left(\frac{V^*_t-V^*_{s-}}{\phi^*_{s,t}}\right)^m\le(c_mm\,\rho^\phi_{s,t}(V))^m.
 		\]
-		In particular, at $m=1$ the normalisation remains inside the conditional expectation; $\phi^*_{s,t}$ need not be $\cff_s$-measurable.
+		% In particular, at $m=1$ the normalisation remains inside the conditional expectation; $\phi^*_{s,t}$ need not be $\cff_s$-measurable.
 	\end{remark}
 
-	The finite-time statement \cref{thm.discreteweight} makes the corresponding weighted-BMO interpretation explicit: the interval maximum of $\max\{a_j,b_j\}$ yields conditional modulus at most two. A stronger initial adapted weight can be used when available, but is not required for the normalized running-maximum estimates.
+	% The finite-time statement \cref{thm.discreteweight} makes the corresponding weighted-BMO interpretation explicit: the interval maximum of $\max\{a_j,b_j\}$ yields conditional modulus at most two. A stronger initial adapted weight can be used when available, but is not required for the normalized running-maximum estimates.
 
-	The estimates \eqref{ineq.JNweighted} and \eqref{est.jnweight2} are proved separately. The advantage of \eqref{est.jnweight2} is that it remains meaningful even when $\phi^*_{r,\tau}$ is not $L^m$-integrable. While \eqref{ineq.JNweighted} may be comparable to \cite[Theorem 1]{MR2136865}, \cite[Theorem III.5.2]{MR0448538} and \cite[Lemma A.1.2]{MR2190038}, the estimates \eqref{est.jnweight2} and \eqref{est.jnexpwei} are motivated by analogous phenomena in the theory of singular integrals \cite{MR1913610,MR3124931}. Normalised estimates such as \eqref{est.jnexpwei} play important roles in the theory of self-normalised processes \cite{MR2488094} and self-normalised large deviations \cite{MR1428510,MR2016616}.
-	The proof of \cref{thm.bmophi} is presented in \cref{sec:weighted_bmo_processes}.
+	% The estimates \eqref{ineq.JNweighted} and \eqref{est.jnweight2} are proved separately. 
+	The advantage of \eqref{est.jnweight2} is that it remains meaningful even when $\phi^*_{r,\tau}$ is not $L^m$-integrable. While \eqref{ineq.JNweighted} may be comparable to \cite[Theorem 1]{MR2136865}, \cite[Theorem III.5.2]{MR0448538} and \cite[Lemma A.1.2]{MR2190038}, the estimates \eqref{est.jnweight2} and \eqref{est.jnexpwei} are motivated by analogous phenomena in the theory of singular integrals \cite{MR1913610,MR3124931}. Normalised estimates such as \eqref{est.jnexpwei} play important roles in the theory of self-normalised processes \cite{MR2488094} and self-normalised large deviations \cite{MR1428510,MR2016616}.
+	The proofs of the above results are presented in \cref{sec:weighted_bmo_processes}.
 
 	We return to nondecreasing processes. We consider the discrete setting, which contains the main difficulty; continuous time is treated in \cref{sec:continuous}. Let $(\xi_k)_{k\ge1}$ be nonnegative random variables adapted to a filtration $(\cff_k)_{k\ge0}$ and write $\E_k=\E(\cdot\,|\,\cff_k)$. Let $n\ge1$ and let $K$ be an $\cff_0$-measurable random variable with $0<K<\infty$ such that
 	\begin{align}\label{eqn.budget}
@@ -571,7 +554,19 @@ with $J_0=0$, and
 	
 \subsection{Proof of the maximal inequalities}
 \label{sec:optionalproofs}
-	\begin{proof}[Proof of \cref{lem.optionalsharp}]
+	\begin{lemma}[Joint optional version]\label[lemma]{lem.optionalsharp}
+		Under the hypotheses of \cref{thm.optionalsharp}, there are optional processes $a,b$, finite outside one null set, such that for every stopping time $S\le\tau$,
+		\begin{align}
+			a_S=\E_Sd(X_\tau,X_{S-}),\qquad
+			b_S=\E_Sd(X_\tau,X_S)\qquad\text{a.s.}
+		\end{align}
+		The conditional expectations are understood in the nonnegative extended sense if necessary. The process $b$ is RCLL, $a$ has left and right limits, and outside one null set,
+		\begin{align}\label{eqn.rightlimit}
+			a_{t+}=b_t\quad(t<\tau),\qquad
+			|a_t-b_t|\le d(X_{t-},X_t),\qquad b_\tau=0.
+		\end{align}
+	\end{lemma}
+	\begin{proof}
 		First fix an $\cff_\tau$-measurable random variable $\zeta$ with $\E d(\zeta,x_*)<\infty$ for some $x_*\in\cee$, and let $Y$ be any adapted RCLL process with $d(Y_t,x_*)\le N$ for some deterministic $N$. Approximate $Y$ by the adapted step process $Y^\delta$ which changes to the current value of $Y$ whenever its displacement from the previous stopped value first exceeds $\delta$. The change times are stopping times, and there are only finitely many changes on $[0,\tau]$: accumulation at a point would force consecutive stopped values to become arbitrarily close, contradicting the threshold $\delta$. Hence $Y^\delta$ is RCLL and
 		\[
 			\sup_{t\le\tau}d(Y^\delta_t,Y_t)\le\delta,\qquad
@@ -1381,6 +1376,20 @@ with $J_0=0$, and
 		We note that $[f]_{k,n}\le[f]_n$ and $f^*_{k,n}\le 2f^*_n$. Hence, applying Doob's martingale inequality, we obtain \eqref{bdg.f11}-\eqref{bdg.fweisup1} from \eqref{bdg.f10}-\eqref{bdg.fweisup0}. For the exponential estimates, all three moduli are at most one. Applying \eqref{est.jnweight2} and summing the exponential series gives the bound $M$ for $\lambda=e^{-3}$.
 	\end{proof}
 	We have used the martingale property in \eqref{id.isometry} and \eqref{id.condiso} to cancel the mixed terms. For this it suffices that $\E_i(df_j\,df_k)=0$ whenever $i\le j<k$.
+	
+	\begin{remark}\label[remark]{rmk.stoppedweights}
+		Let $Z$ be a right-continuous process with $\E\sup_{t\le\tau}|Z_t|<\infty$. If $B$ is an RCLL version of $t\mapsto\E_tZ_t$, then $B_S=\E_SZ_S$ for every stopping time $S\le\tau$. Indeed, let $S_n\downarrow S$ be finite-valued stopping times. We have $B_{S_n}=\E_{S_n}Z_{S_n}$ and
+		\[
+			\|\E_{S_n}(Z_{S_n}-Z_S)\|_1\le\|Z_{S_n}-Z_S\|_1\longrightarrow0.
+		\]
+		The assertion follows from right continuity and the downward martingale convergence theorem.
+
+		If $Z$ is continuous, such a version always exists. Approximate $Z$ by right-continuous step processes $Z^n$ on deterministic grids of vanishing mesh, using the left endpoint on each half-open interval and $Z_\tau$ at $\tau$. Then $D_n=\sup_{t\le\tau}|Z^n_t-Z_t|$ tends to zero in $L^1$. Pasting RCLL martingales gives an RCLL version $B^n_t$ of $\E_t Z^n_t$. By right continuity,
+		\[
+			|B^n_t-B^m_t|\le\E_t(D_n+D_m)
+		\]
+		simultaneously for all $t$. By Doob's weak maximal inequality a subsequence converges uniformly almost surely. Its limit is the desired version, since $B^n_t\to\E_t Z_t$ in $L^1$ for each $t$.
+	\end{remark}
 	The continuous-time counterpart of \cref{thm.dismart} is the following.
 	\begin{theorem}\label{thm.contmart}
 		Let $(X_t)_{t\ge0}$ be a square integrable continuous martingale with quadratic variation $(\wei{X}_t)_{t\ge0}$, and put $\wei{X}_{s,\tau}=\wei{X}_\tau-\wei{X}_s$ for $s\le\tau$. Define $X^*_{s,\tau}=\sup_{s\le r\le \tau}|X_r-X_s|$.
