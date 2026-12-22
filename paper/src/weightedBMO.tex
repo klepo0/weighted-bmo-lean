@@ -133,14 +133,17 @@
 	% Let $\tau$ be a fixed number.
 	For each stopping time $S$, $\E_S$ denotes the conditional expectation with respect to $\cff_S$ and for each $G\in \cgg$, $\PP_S(G):=\E_S(\1_G)$. For an integrable random variable $\Xi$, $\E_\cdot \Xi$ always denotes a RCLL version of $t\mapsto \E_t \Xi$. A process $X$ is given the convention $X_{0-}:=X_0$.
 	For each $m\in(0,\infty)$, we denote $\|\cdot\|_m=(\E|\cdot|^m)^{1/m}$ and $\|\cdot\|_\infty=\esssup_\omega|\cdot|$.
-	We define the constants
+	We define $c_m$ and the function $\cmm$ by
 	\begin{align}\label{def.M}
 	 	(c_m)^m=m\left(1+\frac1m\right)^{(m+1)^2}
-	 	\tand M=1+\sum_{m=1}^\infty \frac{(c_mm)^m }{m!}e^{-3m}.
+		\qquad\text{and}\qquad \cmm(\eta)
+		% =1+\frac{e^\eta-1}{1-e^{\eta-1}}
+		% =\frac{e^\eta-e^{\eta-1}}{1-e^{\eta-1}}
+		=\frac{e-1}{e^{1-\eta}-1},\qquad 0\le\eta<1.
 	\end{align}
-	Note that  $\sup_{m\ge1}c_m<\infty$ and $M$ is finite by the root test.
+	Note that $\sup_{m\ge1}c_m<\infty$. We write $\lambda_+=\max\{\lambda,0\}$.
 
-	Our first result relates the maximal function of $X$ to the conditional mean oscillation processes, which are optional processes $a_t$ and $b_t$ such that for every stopping time $S\le \tau$,
+	Our first result relates the maximal function of $X$ to the conditional mean oscillation processes, which are optional processes $(a_t)$ and $(b_t)$ such that for every stopping time $S\le \tau$,
 	\[
 		a_S=\E_S d(X_{S-},X_\tau),\qquad b_S=\E_S d(X_S,X_\tau).
 	\]
@@ -170,12 +173,12 @@
 			 \frac{d(X_0,X_t)}{\varepsilon+H_t}\right\|_m
 			&\le2c_mm .\label{est.optionalnormalized}
 		\end{align}
-		In addition, for every $\lambda\le(2e^3)^{-1}$,
+		In addition, for every $\lambda<(2e)^{-1}$,
 		\begin{align}\label{est.optionalexp}
 			\sup_{\varepsilon>0}\E\exp\!\left(\lambda\sup_{0\le t\le\tau}
-			 \frac{d(X_0,X_t)}{\varepsilon+H_t}\right)\le M ,
+			 \frac{d(X_0,X_t)}{\varepsilon+H_t}\right)\le \cmm(2e\lambda_+).
 		\end{align}
-		and, for every $m>1$,
+		For every $m>1$,
 		\begin{align}\label{est.optionalreverse}
 			\left\|\sup_{0\le s\le\tau}a_s\right\|_m
 			&\le\frac{2m}{m-1}\left\|\sup_{0\le t\le\tau}d(X_0,X_t)\right\|_m .
@@ -199,12 +202,12 @@
 			\left\|\max_{0\le k\le n}d(X_k,X_0)\right\|_m
 			&\le2c_mm\|\max_{1\le j\le n}a_j\|_m ,\label{est.finitesharp}
 		\end{align}
-		For every $m>0$ and every $\lambda\le(2e^3)^{-1}$,
+		For every $m>0$ and every $\lambda<(2e)^{-1}$,
 		\begin{align}\label{est.finiteexp}
 			\sup_{\varepsilon>0}\left\|\max_{1\le k\le n}
 			 \frac{d(X_k,X_0)}{\varepsilon+H_k}\right\|_m&\le2c_mm ,\\
 			\sup_{\varepsilon>0}\E\exp\!\left(\lambda\max_{1\le k\le n}
-			 \frac{d(X_k,X_0)}{\varepsilon+H_k}\right)&\le M .\label{est.finiteexpbound}
+			 \frac{d(X_k,X_0)}{\varepsilon+H_k}\right)&\le \cmm(2e\lambda_+). \label{est.finiteexpbound}
 		\end{align}
 		% The same normalized estimates hold with $H_n$ in place of $H_k$. 
 		For $m>1$,
@@ -221,9 +224,9 @@
 		\begin{align}\label{eqn.mono2}
 			\Big\|\sup_{t\in[0,T]}\frac{X_t-X_0}{J^X_t+K}\Big\|_m\le2c_mm,
 			\qquad
-			\E\exp\Big(\lambda\sup_{t\in[0,T]}\frac{X_t-X_0}{J^X_t+K}\Big)\le M
+			\E\exp\Big(\lambda\sup_{t\in[0,T]}\frac{X_t-X_0}{J^X_t+K}\Big)\le \cmm(e\lambda_+)
 		\end{align}
-		for every $\lambda\le(2e^3)^{-1}$.
+		for every $\lambda<e^{-1}$.
 	\end{corollary}
 	\begin{proof}
 		An RCLL version of $\beta^T$ is given by $\E_tX_T-X_t$. Hence $\beta^T_t\le K$ simultaneously for all $t$, by right continuity. For every stopping time $S\le T$,
@@ -235,7 +238,14 @@
 		\begin{align}\label{eqn.mono1}
 			H_t=\sup_{0\le s\le t}(\beta^T_s+\Delta X_s)\le K+J^X_t .
 		\end{align}
-		Apply \eqref{est.optionalnormalized} and \eqref{est.optionalexp} with $\tau=T$, replacing $H_t$ in the denominators by $K+J^X_t$. Letting $\varepsilon\downarrow0$ and using monotone convergence gives \eqref{eqn.mono2}.
+		Apply \eqref{est.optionalnormalized} with $\tau=T$, replacing $H_t$ in the denominator by $K+J^X_t$, and let $\varepsilon\downarrow0$ by monotone convergence.
+
+		For the exponential bound, use \cref{thm.bmophi} with $V=X-X_0$ and $\phi=K+J^X$. For stopping times $S\le U\le T$, monotonicity gives
+		\[
+			\E_S\frac{X_U-X_{S-}}{\phi^*_{S,U}}
+			\le \frac{\beta^T_S+\Delta X_S}{K+J^X_S}\le1 .
+		\]
+		The one-interval estimate in the proof of \cref{thm.bmophi} gives the exponential bound in \eqref{eqn.mono2}.
 	\end{proof}
 
 	\begin{remark}\label[remark]{rmk.mononormalizer}
@@ -254,7 +264,7 @@ and $N_T$ has finite moments of all orders, whatever the law of the claims.
 
 	We shall see below that a stronger assumption on the conditional means of the increments yields exponential moments of all orders.
 
-	The above results are consequences of the John--Nirenberg inequality for stochastic processes of bounded weighted mean oscillation (weighted BMO).
+	The above results are consequences of the John--Nirenberg inequality for stochastic processes of weighted bounded  mean oscillation (weighted BMO).
 	\begin{definition}\label[definition]{def.bmophi}
 		Let $\tau>0$, let $(\phi_t)_{t\in[0,\tau]}$ be a positive RCLL adapted process, and let $(V_t)_{t\in[0,\tau]}$ be a real valued RCLL adapted process, with $V_{0-}=V_0$. For $0\le s\le t\le\tau$ define its weighted modulus of oscillation by
 		\begin{align*}
@@ -288,12 +298,13 @@ and $N_T$ has finite moments of all orders, whatever the law of the claims.
 			\label{est.jnweight2}
 			\E_r\left(\sup_{r\le t\le \tau}\frac{|V_t-V_{r}|}{\phi^*_{r,t}}\right)^m\le(c_mm\rho^\phi_{r,\tau}(V))^m \quad \text{a.s.}
 		\end{gather}
-		Consequently, 
+		Moreover,
 		\begin{align}\label{est.jnexpwei}
-			\sup_{r\in[0,\tau]}\left\|\E_r \exp\left(\lambda\sup_{r\le t\le \tau}\frac{|V_t-V_r|}{\phi^*_{r,t}}\right)\right\|_\infty<\infty \text{ for every } \lambda\kappa^\phi_{0,\tau}(V)<e^{-2}.
+			\sup_{r\in[0,\tau]}\left\|\E_r \exp\left(\lambda\sup_{r\le t\le \tau}\frac{|V_t-V_r|}{\phi^*_{r,t}}\right)\right\|_\infty<\infty \text{ for every } \lambda\kappa^\phi_{0,\tau}(V)<e^{-1}.
 		\end{align}
 		Additionally, \eqref{ineq.JNweighted}-\eqref{est.jnexpwei} hold with $V_{r-}$ in place of $V_r$.
 		When $\rho^\phi_{r,\tau}(V)=0$, the right-hand side of \eqref{ineq.JNweighted} is understood as zero even if $\E_r|\phi^*_{r,\tau}|^m=\infty$. In particular, \eqref{est.jnexpwei} holds for every $\lambda>0$ if $\kappa^\phi_{0,\tau}(V)=0$.
+		The constant $e^{-1}$ is optimal, and the exponential estimate may fail at equality.
 	\end{theorem}
 	\begin{remark}\label[remark]{rmk.maximalbmo}
 		For $V^*_t:=\sup_{u\le t}|V_u-V_0|$ and deterministic $0\le s\le t\le\tau$, the inequality $V^*_t-V^*_{s-}\le\sup_{s\le u\le t}|V_u-V_{s-}|$ and \eqref{est.jnweight2} with $V_{s-}$ in place of $V_s$ give
@@ -308,6 +319,7 @@ and $N_T$ has finite moments of all orders, whatever the law of the claims.
 	% The estimates \eqref{ineq.JNweighted} and \eqref{est.jnweight2} are proved separately. 
 	The advantage of \eqref{est.jnweight2} is that it remains meaningful even when $\phi^*_{r,\tau}$ is not $L^m$-integrable. While \eqref{ineq.JNweighted} may be comparable to \cite[Theorem 1]{MR2136865}, \cite[Theorem III.5.2]{MR0448538} and \cite[Lemma A.1.2]{MR2190038}, the estimates \eqref{est.jnweight2} and \eqref{est.jnexpwei} are motivated by analogous phenomena in the theory of singular integrals \cite{MR1913610,MR3124931}. Normalised estimates such as \eqref{est.jnexpwei} play important roles in the theory of self-normalised processes \cite{MR2488094} and self-normalised large deviations \cite{MR1428510,MR2016616}.
 	The proofs of the above results are presented in \cref{sec:weighted_bmo_processes}.
+	For continuous unweighted processes, improved exponential radii are given in \cref{prop.jn.unweighted}.
 
 	We return to nondecreasing processes. We consider the discrete setting, which contains the main difficulty; continuous time is treated in \cref{sec:continuous}. Let $(\xi_k)_{k\ge1}$ be nonnegative random variables adapted to a filtration $(\cff_k)_{k\ge0}$ and write $\E_k=\E(\cdot\,|\,\cff_k)$. Let $n\ge1$ and let $K$ be an $\cff_0$-measurable random variable with $0<K<\infty$ such that
 	\begin{align}\label{eqn.budget}
@@ -365,7 +377,7 @@ with $J_0=0$, and
 	The number $I_u(a)$ is the Poisson exponent of the model whose increments $\xi_k$ are independent and take only the values $0$ and $aK$. The upper bound comes from one family of supermartingales indexed by $\lambda$, optimised against the unknown largest increment $J_n$; the lower bound comes from these two-point models, optimised over the size $a$ of the nonzero increments. The new observation is that the two optimisations have the same value, which is the identity \eqref{eqn.sharp.var}. The proof of \cref{thm.sharp} is presented in \cref{sec:sharptail}.
 
 	\begin{remark}[On the hypotheses]\label[remark]{rmk.budget}
-		The pathwise budget \eqref{eqn.budget} is strictly stronger than the hypothesis $\beta^T_t\le K$ of \cref{cor.mono}: a random compensator with only finite expectation is not covered by \cref{thm.sharp}. In exchange, \cref{thm.sharp} replaces the constant $M$ and the restriction $\lambda\le(2e^3)^{-1}$ of \eqref{eqn.mono2} by a tail which decays faster than every exponential.
+		The pathwise budget \eqref{eqn.budget} is strictly stronger than the hypothesis $\beta^T_t\le K$ of \cref{cor.mono}: a random compensator with only finite expectation is not covered by \cref{thm.sharp}. In exchange, \cref{thm.sharp} gives a tail which decays faster than every exponential for the normalised process in \eqref{eqn.mono2}.
 	\end{remark}
 	\begin{remark}[Optional and predictable dominators]\label[remark]{rmk.GS}
 		Let $X$ and $G$ be nonnegative adapted right-continuous processes, $G$ being nondecreasing. We say that $G$ dominates $X$ if $\E[X_\tau\,|\,\cff_0]\le\E[G_\tau\,|\,\cff_0]$ for every bounded stopping time $\tau$. If moreover $G$ is \emph{predictable}, then Lenglart's inequality \cite{MR0471069} compares the moments of the two processes. With the sharp constant of \cite[Theorems 1.1 and 2.1]{GS21}, it states that for every $p\in(0,1)$,
@@ -414,7 +426,8 @@ with $J_0=0$, and
 	Turning from the weighted BMO and martingale inequalities above to the nondecreasing-process results of \cref{cor.mono} and \cref{thm.sharp}, the natural discrete counterparts are the classical exponential inequalities for sums. For independent variables, these normalise a deviation of $S_n$ by the number of terms together with either the range of a summand, as in Hoeffding's inequality \cite{Hoe63}, or a bound on the variances, as in the Bennett \cite{Ben62} and Bernstein \cite{Ber24} inequalities, with maximal versions following from Doob's inequality \cite{MR0058896}. For martingales, Freedman's inequality \cite{Fre75} bounds the maximal function by the predictable quadratic variation together with an almost sure bound on the increments. Each of these normalisers is computed from a conditional variance or from an a priori range, and \eqref{eqn.budget} supplies neither. The increments $\xi_k$ need not be martingale differences and no conditional second moment is assumed finite (\cref{ex.pareto}); the normaliser $K+J_k$ carries the largest cost actually realised, which is where the information sits when the second moment is infinite. If one assumes in addition $\xi_k\le cK$ with $c\ge1$, then $\sum_{k\le n}\E_{k-1}\xi_k^2\le cK^2$ and Freedman's inequality applies to $M_k=S_k-\sum_{j\le k}b_j$; since $\{Z_n>u\}\subset\{\max_{k\le n}M_k>(u-1)K\}$, it gives a tail which is exponentially small in $u$. This is weaker than \eqref{eqn.sharp.upper} for large $u$ but needs no jump in the normaliser. What \cref{thm.sharp} adds is accordingly the case in which no a priori bound on a single cost is available, the largest cost replacing it, and the matching lower bounds. In the subexponential literature the tail of a sum is described by its largest term \cite{AK96}, whereas the normaliser $K+J_k$ removes exactly that channel, since a single cost $a$ gives $a/(K+a)<1$. Exponential inequalities for self-normalised processes, whose normaliser is computed from the increments, are surveyed in \cite{dlPnKL07,MR2488094}. The normaliser $K+J_k$ is optional rather than predictable; the weighted BMO framework allows adapted weights, while predictable-domination results have different hypotheses.
 	
 	\section*{AI declaration}
-	OpenMathOS was used in the development of \cref{sec:applications}. It is being used to formalise the results of this paper in Lean~4. Progress for the formalisation can be tracked at \url{https://github.com/klepo0/weighted-bmo-lean}.
+	OpenMathOS was used in the development of \cref{sec:applications}. The sharp condition on $\lambda$ in \eqref{est.jnexpwei} and its proof were communicated by ChatGPT Dot. The proof of \cref{lem.optionalsharp} was provided by ChatGPT and subsequently refined by the author. 
+	Progress for the formalisation in Lean~4, by OpenMathOS, can be tracked at \url{https://github.com/klepo0/weighted-bmo-lean}.
 % section introduction (end)
 \section{Proofs of the John--Nirenberg and maximal inequalities} % (fold)
 \label{sec:weighted_bmo_processes}
@@ -524,12 +537,16 @@ with $J_0=0$, and
 
 		Inequalities \eqref{ineq.JNweighted} and \eqref{est.jnweight2} with  $V_{r-}$ in place of $V_r$ are obtained analogously.
 
-		For the exponential assertion we return to the unnormalised process $V$. For $\eta>0$ put $\cmm(\eta)=1+\sum_{m=1}^\infty(c_mm\eta)^m/m!$. Since $c_m\to e$ by \eqref{def.M}, the root test gives $\cmm(\eta)<\infty$ for $0<\eta<e^{-2}$; in particular $\cmm(e^{-3})=M$, with $M$ as in \eqref{def.M}. It suffices to consider $\lambda>0$. Choose $\eta$ with $\lambda\kappa^\phi_{0,\tau}(V)<\eta<e^{-2}$. By definition of $\kappa^\phi_{0,\tau}$, there is one $h_0>0$, independent of $r$, such that $\lambda\rho^\phi_{s,t}(V)\le\eta$ whenever $t-s\le h_0$ and $s,t\in[0,\tau]$. For such $s,t$, Taylor's expansion and \eqref{est.jnweight2} give
-		\begin{align*}
-			\left\|\E_s \exp\left({\lambda\sup_{u\in[s,t]}\frac{|V_u-V_s|}{\phi^*_{s,u}}}\right)\right\|_\infty
-			&\le1+\sum_{m=1}^\infty\frac{\lambda^m}{m!}(c_mm)^m(\rho^\phi_{s,t}(V))^m
-			\le\cmm(\eta).
-		\end{align*}
+		For the exponential assertion, apply the preceding crossing argument on $[s,t]$ and put $\rho=\rho^\phi_{s,t}(V)$ and $W=\sup_{s\le u\le t}|V_u-V_s|/\phi^*_{s,u}$. Conditioning at the first crossing of $\alpha$ and then at $s$ gives
+		\[
+			\PP_s(W>\alpha+\beta)\le \frac{\rho}{\beta}\PP_s(W>\alpha).
+		\]
+		The same bound holds at $\alpha=0$ by taking $\alpha\downarrow0$. If $\rho>0$, take $b=e\rho$ and iterate to get $\PP_s(W>jb)\le e^{-j}$ for integers $j\ge0$. Integrating this bound over the intervals $[jb,(j+1)b)$ gives, for $\lambda>0$ with $\lambda b\le\eta<1$,
+		\[
+			\E_s e^{\lambda W}\le 1+\frac{e^{\lambda b}-1}{1-e^{\lambda b-1}}
+			\le \cmm(\eta).
+		\]
+		When $\rho=0$, $W=0$ almost surely. For the rest of the argument take $\lambda>0$, since the exponential is at most one for $\lambda\le0$. Choose $\eta$ with $\lambda e\kappa^\phi_{0,\tau}(V)<\eta<1$. By definition of $\kappa^\phi_{0,\tau}$, there is $h_0>0$, independent of $r$, such that $\lambda e\rho^\phi_{s,t}(V)\le\eta$ whenever $t-s\le h_0$.
 		Put $Z_t=\sup_{u\in[r,t]}|V_u-V_r|/\phi^*_{r,u}$. Since
 		\[
 			Z_t-Z_s\le\sup_{u\in[s,t]}\frac{|V_u-V_s|}{\phi^*_{s,u}},
@@ -538,8 +555,27 @@ with $J_0=0$, and
 		\[
 			\left\|\E_r e^{\lambda Z_\tau}\right\|_\infty\le\cmm(\eta)^n,
 		\]
-		which proves \eqref{est.jnexpwei}, since we may take $n\le 1+\tau/h_0$. In particular, if $\lambda\rho^\phi_{r,\tau}(V)\le e^{-3}$, the series estimate on $[r,\tau]$ gives the bound $M$ directly.
+		which proves \eqref{est.jnexpwei}, since we may take $n\le 1+\tau/h_0$. On a single interval $[r,\tau]$, the bound is $\cmm(e\lambda_+\rho^\phi_{r,\tau}(V))$ when $\lambda\rho^\phi_{r,\tau}(V)<e^{-1}$.
 		To show \eqref{est.jnexpwei} with $V_{r-}$, use $\bar Z_t=\sup_{u\in[r,t]}\frac{|V_u-V_{r-}|}{\phi^*_{r,u}}$ instead of $Z_t$ and follow the same arguments. The initial value is no longer zero, but $\bar Z_r=|V_r-V_{r-}|/\phi_r\le\rho^\phi_{r,r}(V)\le\kappa^\phi_{0,\tau}(V)$ almost surely, so it only contributes a uniform factor $e^{\lambda\kappa^\phi_{0,\tau}(V)}$. The moment estimates at $r=\tau$, including the version with $V_{\tau-}$, follow directly from the definition of $\rho^\phi_{\tau,\tau}(V)$.
+	\end{proof}
+
+	\begin{proof}[Sharpness of \eqref{est.jnexpwei}]
+		Let $E$ be exponential with rate $k>0$ and use the usual augmentation of the filtration generated by $\1_{\{E\le u\}}$ in time $u\ge0$. For $A>1$, set
+		\[
+			V_u=u\wedge E,\qquad \phi_u=\1_{\{u<E\}}+A\1_{\{u\ge E\}}.
+		\]
+		Place the processes on $[0,1]$ using the clock $u=t/(1-t)$ for $t<1$ and their eventual constant values at $1$. The normalised maximum from zero is $E$, by taking the supremum before the alarm.
+
+		On the branch where the alarm has yet to ring, each stopping rule has a deterministic planned cutoff. Indeed, for every rational $q$, the event of stopping by $q$ either fills the atom $\{E>q\}$ or is null on it. Taking the infimum of the rational times at which it fills the atom gives the cutoff. Up to null sets, the rule stops at the cutoff if the alarm rings later, and at or after the alarm otherwise.
+
+		A restart after the alarm gives zero increment. On survival to the starting cutoff, the residual waiting time is again exponential with rate $k$. For a planned additional delay $d$, the conditional mean in the definition of $\rho^\phi$ is therefore
+		\[
+			d e^{-kd}+A^{-1}\int_0^d x k e^{-kx}\,dx
+			=k^{-1}\bigl[q e^{-q}+A^{-1}(1-(q+1)e^{-q})\bigr],\qquad q=kd.
+		\]
+		If the alarm occurs before the terminal cutoff, the denominator is $A$ and $V$ is constant from then on. The bracket has maximum $g_A=A^{-1}+(1-A^{-1})e^{-A/(A-1)}$ at $q=A/(A-1)$. Thus $\rho^\phi_{0,1}(V)\le g_A/k$. Starting at any deterministic $s<1$ and taking the optimal deterministic delay attains $g_A/k$ on survival to $s$. Hence $\rho^\phi_{s,1}(V)=g_A/k$ for every $s<1$ and $\kappa^\phi_{0,1}(V)=g_A/k$. Since $g_A\to e^{-1}$ as $A\to\infty$ and the moment at $\lambda=k$ is infinite, the radius cannot be increased.
+
+		To see failure at the endpoint, reveal $N$ at time zero, with $\PP(N=n)=2^{-n}$ for $n\ge1$, and use the preceding model with $A=2^n$ and $k=g_A$ conditionally on $N=n$. The stopped calculation on each branch gives $\rho^\phi_{0,1}(V)=\kappa^\phi_{0,1}(V)=1$. Evaluating the bracket at $q=1$ gives $g_A>e^{-1}$, and $q e^{-q}\le e^{-1}$ gives $g_A\le e^{-1}+A^{-1}$. At $\lambda=e^{-1}$ the conditional exponential moment at zero is $g_A/(g_A-e^{-1})\ge A/e$, which is essentially unbounded.
 	\end{proof}
 	% We will need the following result, stated for readers' convenience.
 	% \begin{lemma}[{\cite[Proposition (4.7)]{MR1725357}}]\label{lem.domination}
@@ -649,7 +685,7 @@ with $J_0=0$, and
 		\[
 			\PP(Z>\alpha+\beta)\le\frac2\beta\PP(Z>\alpha).
 		\]
-		With $X\equiv2$ in \cref{lem.xy} and the parameter split at $\theta\beta=2$, this gives \eqref{est.optionalnormalized}, and expansion of the exponential gives \eqref{est.optionalexp}.
+		With $X\equiv2$ in \cref{lem.xy} and the parameter split at $\theta\beta=2$, this gives \eqref{est.optionalnormalized}. Iteration with $\beta=2e$, as in the proof of \cref{thm.bmophi}, gives \eqref{est.optionalexp}.
 
 		The unnormalised crossings give an increment at least $\beta$. On $\{2(\varepsilon+\sup_{s\le\tau}a_s)\le\theta\beta\}$ this produces a ratio at least $2/\theta$. Conditional Markov and \cref{lem.xy} therefore give \eqref{est.optionalupper}; use monotone convergence in the finite-moment case and the extended convention otherwise. Since $H_t\le H_\tau=\sup_{s\le\tau}a_s$, the same normalized moment and exponential estimates hold with $H_\tau$ in place of $H_t$.
 
@@ -673,13 +709,13 @@ with $J_0=0$, and
 		\[
 			\PP(Z>\alpha+\beta)\le\frac2\beta\PP(Z>\alpha).
 		\]
-		As above, \cref{lem.xy} gives the normalized bound, and the exponential estimate follows by Tonelli and the definition of $M$. Replacing $H_k$ by $H_n$ makes the denominator larger.
+		As above, \cref{lem.xy} gives the normalised moment bound, and iteration with $\beta=2e$ gives \eqref{est.finiteexpbound}.
 
-		For the unnormalised estimate, split the terminal increment on the additional event $\{2(\varepsilon+H_n)\le\theta\beta\}$ into the corresponding tail probabilities before invoking \cref{lem.xy}, then let $\varepsilon\downarrow0$. For the sharper global estimate, write $C=X^\sharp_1$ and $\delta=\theta\beta/2$. The event $\{C\le\delta\}$ implies $a_S\le\delta$ and, on $\{T<n\}$, $a_{T+1}\le\delta$. Conditioning the nonadapted indicator is unnecessary: enlarge each term using these measurable upper bounds and condition separately at $S$ and at $T+1$. This yields
+		For the unnormalised estimate, use the crossings of $\alpha$ and $\alpha+\beta$ by $V_k$, and write $C=\max_{1\le j\le n}a_j$ and $\delta=\theta\beta/2$. On $\{C\le\delta\}$ we have $a_S\le\delta$ and, if $T<n$, $a_{T+1}\le\delta$. By the triangle inequality through $X_n$, bound the two terms using these measurable upper bounds and condition at $S$ and $T+1$, respectively. The term involving $X_T$ is zero when $T=n$. This yields
 		\[
 			\E_S\bigl[|V_T-V_{S-1}|\1_{\{C\le\delta\}}\bigr]\le2\delta .
 		\]
-		Conditional Markov and \cref{lem.xy} therefore prove \eqref{est.finitesharp}.
+		On the event that the maximum exceeds $\alpha+\beta$, the crossing increment is at least $\beta$. Splitting off $\{2C>\theta\beta\}$, conditional Markov and \cref{lem.xy} with $X=2C$ prove \eqref{est.finitesharp}.
 
 		Put $D=\max_{k\le n}d(X_k,X_0)$. By the triangle inequality, $a_j,b_j\le2\E_j D$. Hence $H_n\le2\max_{j\le n}\E_j D$, and Doob's inequality gives \eqref{est.finitereverse}.
 	\end{proof}
@@ -703,6 +739,33 @@ with $J_0=0$, and
 	% Next, we discuss weighted VMO spaces. 
 	
 	
+\subsection{Unweighted exponential estimates}
+
+	\begin{proposition}\label[proposition]{prop.jn.unweighted}
+		Let $V$ be continuous and belong to $\bmo_1$, and write $\kappa=\kappa^1_{0,\tau}(V)$. If every bounded martingale in the filtration has a continuous version, then \eqref{est.jnexpwei} with $\phi=1$ holds whenever $\lambda\kappa<\log 2$. If $V$ is a continuous martingale on an arbitrary usual filtration, the estimate holds whenever $\lambda\kappa<2/e$. Both constants are optimal in the respective classes, and equality may fail.
+	\end{proposition}
+	\begin{proof}
+		Fix $[s,t]$ and write $\rho=\rho^1_{s,t}(V)>0$. The case $\rho=0$ is immediate. Under the filtration hypothesis put $Y=V_t-V_s$, $p(x)=\PP_s(Y>x)$ and $F(x)=\E_s(Y-x)_+$. For $x\ge2\rho$ we have $p(x)\le1/2$. Let $\sigma$ be the first hit of $1/2$ by the continuous martingale $\PP_u(Y>x)$, capped at $t$, and let $H$ be the hit event. Then $\{Y>x\}\subset H$ and optional sampling gives $\PP_s(H)=2p(x)$. On $H$, $x$ is a conditional median of $Y$ at $\sigma$ and so minimises the conditional absolute deviation. Comparing with $V_\sigma-V_s$ and using the modulus on $[s,t]$ gives
+		\[
+			F(x)+\E_s[\1_H(x-Y)_+]\le 2\rho p(x).
+		\]
+		For $y<x$, $\PP_s(H,Y\le y)\ge2p(x)-p(y)$. Integrate over $[x-\rho,x]$ to obtain $F(x)\le F(x-\rho)-F(x)$. Thus $F(x)\le F(x-\rho)/2$ for $x\ge2\rho$. Since $F(x)\le\rho$ for $x\ge0$ and $p(x+\rho)\le F(x)/\rho$, iteration gives a conditional exponential tail of rate $(\log 2)/\rho$, with a universal prefactor. Applying the same argument to $-V$ gives a bound on $\E_s e^{b|Y|}$ uniform over all windows with $b\rho\le\eta<\log 2$.
+
+		At each deterministic $u\in[s,t]$ we have $|\E_uY-(V_u-V_s)|\le\rho$. By conditional Jensen, $e^{\pm b(V_u-V_s)}\le e^{b\rho}\E_u e^{\pm bY}$. Apply the conditional Doob inequality to the two nonnegative martingales on a countable dense set containing $t$ and use continuity of $V$. The resulting tail bound for $\sup_{s\le u\le t}|V_u-V_s|$ has rate $b$ and gives the desired local exponential moment at any $\lambda<b$. If $\lambda\kappa<\log 2$, choose $b>\lambda$ with $b\kappa<\log 2$ and then a mesh size for which $b\rho\le\eta<\log 2$ uniformly on the partition intervals. Conditioning backwards along the partition as in the proof of \eqref{est.jnexpwei} proves the estimate.
+
+		For a continuous martingale on an arbitrary usual filtration, apply the crossing argument to $V-V_s$ in one direction. The increment between the two capped crossing times is centred conditionally at the first, so the conditional mean of its positive part is at most $\rho/2$. The crossing factor for a level step $\beta$ is therefore $\rho/(2\beta)$. Take $\beta=e\rho/2$, then apply the estimate to both signs and condition along short intervals to obtain the radius $2/e$.
+
+		For sharpness, let $B$ be Brownian motion in its usual filtration, $L$ its running maximum, $D=L-B$, and $\sigma_*=\inf\{u:D_u=1\}$. The stopping time $\sigma_*$ is finite since it is bounded by the first hit of $-1$ by $B$. The variable $L_{\sigma_*}$ is exponential with rate one. Indeed, $(1-D)e^L$ is a local martingale by the product rule, since $dL$ is carried by $\{D=0\}$. Stop it at $\sigma_*$ or when $L$ reaches $x>0$, whichever comes first. The stopped process is bounded, and the terminal value is $e^x$ on $\{L_{\sigma_*}\ge x\}$ and zero otherwise. Its initial value is one.
+
+		For $v\ge1$ set $X_u=vL_{u\wedge\sigma_*}-D_{u\wedge\sigma_*}$. At a restart $\sigma<\sigma_*$ let $q=1-D_\sigma$. The probability of regaining the old maximum before $\sigma_*$ is $q$ by gambler's ruin. On failure the terminal increment is $-q$, and on success it has law $vE-q$ for a rate-one exponential $E$, by the strong Markov property. The conditional absolute mean of the terminal increment is
+		\[
+			g_v(q)=q(1-v)+2vq e^{-q/v}.
+		\]
+		This also bounds the conditional absolute mean at every earlier stopping endpoint. Indeed, $X=B^{\sigma_*}+(v-1)L^{\sigma_*}$, and the increasing term moves after $\sigma$ only where $X\ge X_\sigma$. Tanaka's formula makes $|X-X_\sigma|$ a submartingale after $\sigma$, and domination by an integrable multiple of $1+L_{\sigma_*}$ allows optional sampling up to the terminal value.
+
+		Use the clock $u=t/(1-t)$ to put $X$ on $[0,1]$ with its eventual constant value at $1$. For $v=1/\log 2$ and $v=1$, $g_v$ is maximised at $q=1$, with values $1$ and $2/e$, respectively. After each deterministic $s<1$ there is positive probability of surviving and regaining the running maximum before $\sigma_*$, where $q=1$. Starting at that return and ending at $1$ gives $\rho^1_{s,1}(X)=g_v(1)$, hence $\kappa^1_{0,1}(X)=g_v(1)$. The running maximum from zero is $vL_{\sigma_*}$, whose exponential moment at $\lambda=1/v$ diverges. The time-changed Brownian filtration has continuous bounded martingales, and $X$ is a martingale for $v=1$. This gives equality failure in both cases.
+	\end{proof}
+
 \section{Nondecreasing processes and the largest-jump normaliser} % (fold)
 \label{sec:applications}
 	We now prove \cref{thm.sharp}. In view of \cref{cor.mono}, the quantity of interest is the maximum of $S_k/(K+J_k)$ over $k\le n$. Under \eqref{eqn.budget} we can estimate its tail directly.
@@ -1237,7 +1300,7 @@ with $J_0=0$, and
 		\begin{align}\label{eqn.fartail}
 			\PP\Big(\sup_{t\le T}X_t>v\Big)\le\exp\Big(-\psi\Big(\frac vK\Big)\Big)=\exp\Big(-\frac vK\log\frac vK+\frac vK-1\Big).
 		\end{align}
-		Consequently $\E\exp\big(\lambda\sup_{t\le T}X_t\big)<\infty$ for every $\lambda>0$, and $\|\sup_{t\le T}X_t\|_p=O\big(pK/\log p\big)$ as $p\to\infty$. By contrast, $V=X-X_0$ satisfies $\E_S|V_U-V_{S-}|=\E_S(X_U-X_S)+\Delta X_S\le2K$ for stopping times $S\le U\le T$, so $[V]_{\bmo}\le2K$, for which John--Nirenberg gives only an $e^{-cv/[V]_{\bmo}}$ tail; the stronger decay \eqref{eqn.fartail} uses the pathwise compensator and jump bounds rather than conditional-mean oscillation alone.
+		Consequently $\E\exp\big(\lambda\sup_{t\le T}X_t\big)<\infty$ for every $\lambda>0$, and $\|\sup_{t\le T}X_t\|_p=O\big(pK/\log p\big)$ as $p\to\infty$. For stopping times $S\le U\le T$, the compensator bound and the jump bound give $\E_S(X_U-X_{S-})\le K+\Delta X_S\le2K$. Applying \cref{thm.bmophi} with $\phi=1$ gives an exponential tail with any rate $\lambda<(2eK)^{-1}$ by Markov's inequality. The faster decay in \eqref{eqn.fartail} uses the pathwise compensator and jump bounds.
 	\end{corollary}
 	\begin{proof}
 		Let $K=1$. Since every jump is at most $1$, the concavity argument in the proof of \cref{prop.cont} gives $W^\lambda_t\ge(1+\lambda)^{X_t}e^{-\lambda}$ for $t\le T$. We choose $\lambda=v-1$. Then $W^\lambda_t\ge e^{\psi(v)}$ whenever $X_t>v$, and Doob's maximal inequality gives \eqref{eqn.fartail}. The integrability statements and the growth of the $L^p$ norms follow by layer cake integration.
@@ -1278,7 +1341,7 @@ with $J_0=0$, and
 
 		For a subordinator with drift $d$ and L\'evy measure $\mu$, the budget condition reads $T(d+\int_{(0,\infty)}x\,\mu(dx))\le K$. An infinite first moment precludes this bound. The largest jump on a compact interval is nevertheless finite, as it is for every RCLL path.
 		
-		\emph{(iii) Horizon and comparison.} If $B_\infty\le K$, applying the result to finite horizons and using monotone convergence gives the non-strict bounds of \cref{prop.cont} for $\sup_{t<\infty}$. The random-budget estimate has the same form as \eqref{est.optionalnormalized} and \eqref{est.optionalexp}, with the model-computed weight $K+J_t$. It also improves on \eqref{eqn.mono2}: the tail bound $\exp(e^\lambda-1-\lambda u)$ holds for every $\lambda>0$, replacing the constant $M$ and the restriction $\lambda\le(2e^3)^{-1}$.
+		\emph{(iii) Horizon and comparison.} If $B_\infty\le K$, applying the result to finite horizons and using monotone convergence gives the non-strict bounds of \cref{prop.cont} for $\sup_{t<\infty}$. The random-budget estimate has the same form as \eqref{est.optionalnormalized} and \eqref{est.optionalexp}, with the model-computed weight $K+J_t$. It also improves on \eqref{eqn.mono2}: the tail bound $\exp(e^\lambda-1-\lambda u)$ holds for every $\lambda>0$.
 	\end{remark}
 
 	\begin{remark}[Random initial budgets]\label[remark]{rmk.randomphi}
@@ -1314,11 +1377,11 @@ with $J_0=0$, and
 		\end{align}
 	\end{proposition}
 	\begin{proof}
-		For merely positive $z_i$, read the conditional expectations in the extended nonnegative sense. Applying the argument below to $z_i\wedge N$ and then letting $N\to\infty$ by monotone convergence gives the displayed estimates, so we may assume that every $z_i$ is integrable. Define $V_k=\sum_{i=1}^k\E_{i}z_i$. Put $V_{-1}=V_0=0$ and $z_0=0$. From $\E_{k}(V_n-V_{k-1})=\E_{k}\sum_{i=k}^nz_i$,
+		For merely positive $z_i$, read the conditional expectations in the extended nonnegative sense. Applying the argument below to $z_i\wedge N$ and then letting $N\to\infty$ by monotone convergence gives the displayed estimates, so we may assume that every $z_i$ is integrable. Define $V_k=\sum_{i=1}^k\E_{i}z_i$. Put $V_0=0$ and use $\cff_1$ at time zero in the step extension. From $\E_{k}(V_n-V_{k-1})=\E_{k}\sum_{i=k}^nz_i$,
 		% \begin{align*}
 		% 	\E_{k}(V_n-V_{k-1})=\E_{k}\sum_{i=k}^nz_i
 		% \end{align*}
-		we see by monotonicity and conditioning on each value of the starting time that $(V_k)_{k\le n}$ is BMO with the weight $(\phi_k=\E_k\sum_{i=k}^n z_i)_{k\le n}$. Since this weight can vanish, apply \cref{thm.bmophi} to $\phi_k+\delta$ for $\delta>0$ and then let $\delta\downarrow0$. We obtain, for every $m\in(0,\infty)$,
+		we see that $V$ has weighted modulus at most one with the regularised weights $\phi_k+\delta$, where $\phi_k=\E_k\sum_{i=k}^n z_i$ for $k\ge1$ and $\phi_0=\phi_1$. At a start before time $1$ the same bound follows from $\E_1V_n=\phi_1$. Apply \eqref{ineq.JNweighted} and let $\delta\downarrow0$. We obtain, for every $m\in(0,\infty)$,
 		\begin{align*}
 			\|\sum_{i=1}^n\E_{i}z_i\|_m\le 2c_mm\|\sup_{k\le n}\E_k\sum_{i=k}^n z_i\|_m.
 		\end{align*}
@@ -1371,7 +1434,7 @@ with $J_0=0$, and
 		\[
 			\Phi^{[f]}_{k,n}:=\sup_{0\le i\le k}\E_i|f^*_{(i-1)\vee0,n}|^2.
 		\]
-		There is a universal constant $\lambda>0$ such that for every $n\ge k\ge0$ and each pair $(V_k,\Phi_{k,n})$ in
+		For every $n\ge k\ge0$ and each pair $(V_k,\Phi_{k,n})$ in
 		\[
 			\left\{
 			\begin{aligned}
@@ -1381,7 +1444,7 @@ with $J_0=0$, and
 			\end{aligned}
 			\right.
 		\]
-		we have $\sup_{\varepsilon>0}\E e^{\lambda\sup_{k\le n}\frac{|V_{k}|}{\varepsilon+\Phi_{k,n}}}\le M$.
+		we have $\sup_{\varepsilon>0}\E e^{\lambda\sup_{k\le n}\frac{|V_{k}|}{\varepsilon+\Phi_{k,n}}}\le \cmm(e\lambda_+)$ for every $\lambda<e^{-1}$.
 	\end{theorem}
 	\begin{proof}
 		For integer-valued stopping times $0\le S\le T\le n$, optional sampling applied to $f$ and $f^2-[f]$ gives
@@ -1405,8 +1468,8 @@ with $J_0=0$, and
 		\]
 		Hence we may use either weight or their pointwise minimum.
 		To include $\wei{f}_0$, start the step process at zero at time $-1$, with $\cff_{-1}=\cff_0$, and translate the time interval by one unit. Give the weight at $-1$ its value at $0$. The preceding estimate for $S=0$ covers a start at $-1$ as well. For the step extensions it suffices to check integer stopping times, since $\cff_S=\cff_{\lfloor S\rfloor}$ and rounding down both endpoints preserves the running maximum of the weight. At a noninteger starting time the left limit is the current value. For the increasing processes this only decreases the increment, and for $f$ the conditional second moment then omits $|df_S|^2$ at the rounded starting time.
-		Each of these applications is first made with $\delta>0$ added to the proposed weight, which need not be strictly positive, followed by $\delta\downarrow0$; the fixed $\varepsilon>0$ in the normalized ratios is retained. Applying \cref{thm.bmophi}, we obtain \eqref{bdg.f10}-\eqref{bdg.fweisup0}. The second estimate in \eqref{bdg.f10} is due to $\E_k[f]_{k,n}=\E_k\wei{f}_{k,n-1}+|df_k|^2$.
-		We note that $[f]_{k,n}\le[f]_n$ and $f^*_{k,n}\le 2f^*_n$. Hence, applying Doob's martingale inequality, we obtain \eqref{bdg.f11}-\eqref{bdg.fweisup1} from \eqref{bdg.f10}-\eqref{bdg.fweisup0}. For the exponential estimates, all three moduli are at most one. Applying \eqref{est.jnweight2} and summing the exponential series gives the bound $M$ for $\lambda=e^{-3}$.
+		Each of these applications is first made with $\delta>0$ added to the proposed weight, which need not be strictly positive, followed by $\delta\downarrow0$; by monotone convergence after applying \eqref{ineq.JNweighted}. This gives \eqref{bdg.f10}-\eqref{bdg.fweisup0}. The second estimate in \eqref{bdg.f10} is due to $\E_k[f]_{k,n}=\E_k\wei{f}_{k,n-1}+|df_k|^2$.
+		We note that $[f]_{k,n}\le[f]_n$ and $f^*_{k,n}\le 2f^*_n$. Hence, applying Doob's martingale inequality, we obtain \eqref{bdg.f11}-\eqref{bdg.fweisup1} from \eqref{bdg.f10}-\eqref{bdg.fweisup0}. For the exponential estimates, add $\varepsilon$ to each proposed weight. Their moduli are at most one, so the one-interval estimate in the proof of \cref{thm.bmophi} gives $\cmm(e\lambda_+)$.
 	\end{proof}
 	We have used the martingale property in \eqref{id.isometry} and \eqref{id.condiso} to cancel the mixed terms. For this it suffices that $\E_i(df_j\,df_k)=0$ whenever $i\le j<k$.
 	
@@ -1440,11 +1503,11 @@ with $J_0=0$, and
 		% 	\|\wei{X}_\tau\|_m\le 8c_mm\|X^*_{\tau}\|_{2m}^2.
 		% \end{gather}
 		% In addition, 
-		There is a universal constant $\lambda>0$  such that for every $\tau>0$,
+		For every $\tau>0$ and $\lambda<e^{-1}$,
 		\begin{align}
-			\sup_{\varepsilon>0}\E \exp\left\{\lambda\sup_{t\le \tau}\frac{|X_t-X_0|}{\varepsilon+\sup_{s\in[0,t]}(\E_s\wei{X}_{s,\tau})^{1/2}}\right\}\le M
+			\sup_{\varepsilon>0}\E \exp\left\{\lambda\sup_{t\le \tau}\frac{|X_t-X_0|}{\varepsilon+\sup_{s\in[0,t]}(\E_s\wei{X}_{s,\tau})^{1/2}}\right\}\le\cmm(e\lambda_+)
 			\\\shortintertext{and}
-			\sup_{\varepsilon>0}\E \exp\left\{\lambda\sup_{t\le \tau}\frac{\wei{X}_t}{\varepsilon+\sup_{s\in[0,t]}\E_s|X^*_{s,\tau}|^2}\right\}\le M.
+			\sup_{\varepsilon>0}\E \exp\left\{\lambda\sup_{t\le \tau}\frac{\wei{X}_t}{\varepsilon+\sup_{s\in[0,t]}\E_s|X^*_{s,\tau}|^2}\right\}\le\cmm(e\lambda_+).
 		\end{align}		
 	\end{theorem}
 	\begin{proof}
@@ -1452,7 +1515,7 @@ with $J_0=0$, and
 		\[
 			\E_S|X_T-X_S|\le\big(\E_S|X_T-X_S|^2\big)^{1/2}=\big(\E_S(\wei{X}_T-\wei{X}_S)\big)^{1/2}\le\big(\E_S\wei{X}_{S,\tau}\big)^{1/2},
 		\]
-		which gives the first weight $\phi_S=(\E_S\wei{X}_{S,\tau})^{1/2}$. Likewise $\E_S(\wei{X}_T-\wei{X}_S)=\E_S|X_T-X_S|^2\le\E_S|X^*_{S,\tau}|^2$, giving the second weight $\psi_S=\E_S|X^*_{S,\tau}|^2$. Both future quantities below are continuous in $r$ and have integrable suprema, by square integrability and Doob's inequality. Their conditional expectations therefore have RCLL versions with the asserted values at stopping times by \cref{rmk.stoppedweights}, using $Z_r=\wei{X}_{r,\tau}$ and $Z_r=|X^*_{r,\tau}|^2$. As the weights may vanish, apply \cref{thm.bmophi} to each weight plus $\delta>0$, for which the corresponding modulus is at most one, and let $\delta\downarrow0$, keeping the displayed $\varepsilon>0$ fixed. For a weight whose modulus of oscillation is at most one, no subdivision of $[0,\tau]$ is needed in the argument of \cref{thm.bmophi}: the inequality $\lambda\rho^\phi_{s,t}(V)\le e^{-3}$ holds on the whole interval as soon as $\lambda\le e^{-3}$, and \eqref{est.jnexpwei} with $r=0$ therefore gives the two displays, since inserting $\varepsilon>0$ in the denominators only decreases the ratios.
+		which gives the first weight $\phi_S=(\E_S\wei{X}_{S,\tau})^{1/2}$. Likewise $\E_S(\wei{X}_T-\wei{X}_S)=\E_S|X_T-X_S|^2\le\E_S|X^*_{S,\tau}|^2$, giving the second weight $\psi_S=\E_S|X^*_{S,\tau}|^2$. Both future quantities are continuous in $r$ and have integrable suprema, by square integrability and Doob's inequality. Their conditional expectations therefore have RCLL versions with the asserted values at stopping times by \cref{rmk.stoppedweights}, using $Z_r=\wei{X}_{r,\tau}$ and $Z_r=|X^*_{r,\tau}|^2$. Apply the one-interval bounds in the proof of \cref{thm.bmophi} with the positive weights $\phi+\varepsilon$ and $\psi+\varepsilon$. Their moduli are at most one, uniformly in $\varepsilon$, so the bound is $\cmm(e\lambda_+)$.
 	\end{proof}
 	The range $m\in(0,1)$ and the exponential integrability of \eqref{bdg.f10}-\eqref{bdg.fweisup0} are what the weighted BMO formulation supplies beyond the classical statements. Estimates with the conditional square functions can be found in \cite{MR0448538,MR365692,MR1127721}. 
 	Inequality \eqref{bdg.rosenthal} is also known as Burkholder--Rosenthal inequality which is valid for $m\in[1,\infty)$ (\cite{MR365692}). Although we did not recover the case $m=1$ from John--Nirenberg inequality, we have obtained its weak form, namely \eqref{bdg.f10}, which is valid for all $m\in(0,\infty)$.
@@ -1476,7 +1539,7 @@ with $J_0=0$, and
 	\begin{remark}[A sharp companion of \eqref{doob0}]\label[remark]{rmk.dualdoob}
 		The same argument applies to the dual of Doob's inequality \eqref{doob0}. For integrable nonnegative $z_i$ the process $V_k=\sum_{i\le k}\E_i z_i$ is nondecreasing, and conversely every nonnegative adapted sequence $(\xi_k)$ occurs as the increments of such a $V$, with $z_k=\xi_k$, because $\E_k z_k=\xi_k$ by adaptedness. Hence \cref{thm.sharp}(ii) and \cref{prop.obja} apply to $(V_k)$ whenever $\sum_{k\le n}\E_{k-1}z_k\le K$, with $J_k=\max_{j\le k}\E_j z_j$, and the two-point models again show that \eqref{eqn.sharp.lower} holds there and that no sub-Gaussian bound can hold.
 
-		As in \cref{cor.square}, what changes relative to \eqref{doob0} is the normaliser: it is $K+J_k$, formed from the budget and from the costs observed so far, where \eqref{doob0} carries $\sup_k\E_k\sum_{i\ge k}z_i$, a conditional mean of the future costs. A ratio form of \eqref{doob0} with the latter weight is already available from \cref{thm.bmophi}, through \eqref{est.jnweight2} and \eqref{est.jnexpwei}, together with the restriction on $\lambda$ in \eqref{est.jnexpwei}. Neither estimate implies the other.
+		As in \cref{cor.square}, what changes relative to \eqref{doob0} is the normaliser: it is $K+J_k$, formed from the budget and from the costs observed so far, where \eqref{doob0} carries $\sup_k\E_k\sum_{i\ge k}z_i$, a conditional mean of the future costs. A ratio form of \eqref{doob0} with the latter weight is already available from \cref{thm.bmophi}, through \eqref{est.jnweight2} and the one-interval exponential bound for $\lambda<e^{-1}$, since the regularised future-cost weight has modulus at most one. Neither estimate implies the other.
 	\end{remark}
 	
 	
@@ -1537,7 +1600,7 @@ with $J_0=0$, and
 		If $V$ is in $\vmo^{p-\var}_\phi$ for some $p\in(1,\infty)$ then there are constants $c_p,C_p$ such that
 		\begin{gather}
 			\label{est.phi1}
-			\sup_{r\in[0,\tau]}\left\|\E_r\exp\left(\lambda \sup_{t\in[r,\tau]}\frac{|V_t-V_r|}{\phi^*_{r,t}} \right)\right\|_\infty\le M^{1+(e^3\lambda)^pw^\phi_{0,\tau}(V)} \text{ for every }  \lambda>0,
+			\sup_{r\in[0,\tau]}\left\|\E_r\exp\left(\lambda \sup_{t\in[r,\tau]}\frac{|V_t-V_r|}{\phi^*_{r,t}} \right)\right\|_\infty\le \cmm(e^{-2})^{1+(e^3\lambda)^pw^\phi_{0,\tau}(V)} \text{ for every }  \lambda>0,
 			\\
 			\E\exp\left(\lambda \sup_{t\in[0,\tau]}\frac{|V_t-V_0|^{p'}}{|\phi^*_{0,t}|^{p'}} \right)<\infty \text{ whenever }  \lambda(w^\phi_{0,\tau}(V))^{\frac1{p-1}}<c_p,
 			\label{est.phi2super}
@@ -1552,18 +1615,18 @@ with $J_0=0$, and
 	\end{theorem}
 	\begin{proof}
 		Estimate \eqref{est.jnvmophi} follows directly from \eqref{est.jnexpwei}. We first prove \eqref{est.phi1} and then deduce the remaining estimates.
-		For $\delta>0$, define $t_0=0$ and for each integer $k\ge1$,
+		Fix $r<\tau$, set $t_0=r$, and for each integer $k\ge1$ define
 		\[
-			t_k=\sup\{t\in[t_{k-1},\tau]:\lambda |w^\phi_{t_{k-1},t}(V)|^{1/p}\le e^{-3(1+\delta)}\}.
+			t_k=\sup\{t\in[t_{k-1},\tau]:e\lambda(w^\phi_{t_{k-1},t}(V))^{1/p}\le e^{-2}\}.
 		\]
-		Let $n$ be the first index with $t_n=\tau$. It exists, since otherwise the equal increments below would make the finite control grow without bound. We have $\lambda \kappa^\phi_{t_{k-1},t_k}(V)\le \lambda \rho^\phi_{t_{k-1},t_k}(V)\le \lambda |w^\phi_{t_{k-1},t_k}(V)|^{1/p}\le e^{-3(1+\delta)}<e^{-3}$. The argument in the proof of \cref{thm.bmophi} therefore gives the factor $M^n$ for \eqref{est.phi1}, with $M$ defined in \eqref{def.M}.
-		By continuity of $w^\phi$, we have $\lambda^p w^\phi_{t_{k-1},t_k}=e^{-3p(1+\delta)}$ for $k=1,\ldots,n-1$ and $\lambda^p w^\phi_{t_{n-1},t_n}\le e^{-3p(1+\delta)}$. By \cref{prop.vmocontrol},
+		Let $n$ be the first index with $t_n=\tau$. It exists, since otherwise the equal increments below would make the finite control grow without bound. On each piece, $e\lambda\rho^\phi_{t_{k-1},t_k}(V)\le e\lambda(w^\phi_{t_{k-1},t_k}(V))^{1/p}\le e^{-2}$. The one-interval estimate in the proof of \cref{thm.bmophi}, followed by successive conditioning along the partition from $r$, gives the factor $\cmm(e^{-2})^n$ for \eqref{est.phi1}.
+		By continuity of $w^\phi$, we have $(e^3\lambda)^p w^\phi_{t_{k-1},t_k}(V)=1$ for $k=1,\ldots,n-1$ and $(e^3\lambda)^p w^\phi_{t_{n-1},t_n}(V)\le1$. By \cref{prop.vmocontrol},
 		\begin{align*}
-			\frac{n-1}{(e^{3(1+\delta)}\lambda)^p}\le\sum_{k=1}^n w^\phi_{t_{k-1},t_k}(V)\le w^\phi_{0,\tau}(V),
+			\frac{n-1}{(e^3\lambda)^p}\le\sum_{k=1}^n w^\phi_{t_{k-1},t_k}(V)\le w^\phi_{r,\tau}(V)\le w^\phi_{0,\tau}(V),
 		\end{align*}
-		which implies that $n\le 1+(e^{3(1+\delta)}\lambda)^p w^\phi_{0,\tau}(V)$. Letting $\delta\downarrow0$ proves \eqref{est.phi1}.
+		which implies $n\le 1+(e^3\lambda)^p w^\phi_{0,\tau}(V)$ and proves \eqref{est.phi1}.
 
-		For $p>1$, put $Y_s=\sup_{t\in[s,\tau]}|V_t-V_s|/\phi^*_{s,t}$, $A=\log M$ and $w=w^\phi_{s,\tau}(V)$. Applying \eqref{est.phi1} on $[s,\tau]$ and Markov's inequality gives, for every $\lambda>0$,
+		For $p>1$, put $Y_s=\sup_{t\in[s,\tau]}|V_t-V_s|/\phi^*_{s,t}$, $A=\log\cmm(e^{-2})$ and $w=w^\phi_{s,\tau}(V)$. Applying \eqref{est.phi1} on $[s,\tau]$ and Markov's inequality gives, for every $\lambda>0$,
 		\[
 			\PP_s(Y_s>y)\le\exp\bigl(A+Ae^{3p}\lambda^pw-\lambda y\bigr).
 		\]
@@ -1592,6 +1655,27 @@ with $J_0=0$, and
 	% \end{align*}
 	
 	
+	\begin{proposition}\label[proposition]{prop.vmo.bounded}
+		For a continuous process $V$ in $\bmo_1$,
+		\[
+			\inf_B [V-B]_{\bmo_1}\le \kappa^1_{0,\tau}(V),
+		\]
+		where the infimum is over bounded continuous adapted processes. In particular, bounded $\vmo_1$ processes are dense in $\vmo_1$ in the $\bmo_1$ seminorm.
+	\end{proposition}
+	\begin{proof}
+		Let $r>\kappa^1_{0,\tau}(V)$ and choose a deterministic partition $0=t_0<\cdots<t_n=\tau$ with $\rho^1_{t_i,t_{i+1}}(V)\le r$. For $R>0$ define $\operatorname{clip}_R(x)=(-R)\vee(x\wedge R)$ and set
+		\[
+			B^R_t=\sum_{i=0}^{n-1}\operatorname{clip}_R(V_{t\wedge t_{i+1}}-V_{t\wedge t_i}).
+		\]
+		Then $|B^R_t|\le nR$. The map $x\mapsto x-\operatorname{clip}_R(x)$ is $1$-Lipschitz and vanishes on $[-R,R]$. For an increment from $S$ to $U$ with $S\le U$, the pieces completed by $S$ cancel. On $\{t_i\le S<t_{i+1}\}$, the contribution of the piece containing $S$ is bounded in conditional mean by $r$, using the modulus for the increment up to $U\wedge t_{i+1}$. Each later piece is bounded by $(Z_i-R)_+$, where $Z_i=\sup_{t_i\le u\le t_{i+1}}|V_u-V_{t_i}|$. By \eqref{est.jnweight2}, $\E_{t_i}Z_i^2\le 4c_2^2r^2$, so conditioning first at $t_i$ bounds the contribution of each later piece by $4c_2^2r^2/R$. Thus
+		\[
+			[V-B^R]_{\bmo_1}\le r+4c_2^2nr^2/R.
+		\]
+		Let $R\to\infty$ and then $r\downarrow\kappa^1_{0,\tau}(V)$. If $V\in\vmo_1$, the processes $B^R$ are in $\vmo_1$ as well. On windows of length less than the minimum grid spacing, an increment of $B^R$ involves at most two pieces. Splitting at the grid point, conditioning there for the second piece and using the Lipschitz bound for each gives at most twice the small-window modulus of $V$.
+	\end{proof}
+
+	Boundedness alone does not imply vanishing mean oscillation. For example, the bounded Brownian martingale $M_t=\E_t[\operatorname{sgn}(B_1)]$ on $[0,1]$ satisfies $\E_s|M_1-M_s|=1-M_s^2$, with essential supremum one for every $0<s<1$. Also, the deterministic $\vmo_1$ process $V_t=t$ on $[0,1]$ has $\bmo_1$ distance at least one from bounded martingales, by considering the expected terminal increment.
+
 % section weighted_bmo_processes (end)
 % \section*{Acknowledgment} % (fold)
 % % \label{sec:acknowledgment}
@@ -1625,7 +1709,7 @@ with $J_0=0$, and
 			\\
 			\sup_{\varepsilon>0}\left\|\sup_{t\in[0,\tau]}\frac{d(X_0,X_t)}{\varepsilon+\sup_{s\in[0,t]}\Psi^X_s}\right\|_m\le 2c_mm,
 			\label{est.X2}
-			\\ \sup_{\varepsilon>0}\E\exp\left(\lambda\sup_{t\in[0,\tau]}\frac{d(X_0,X_t)}{\varepsilon+\sup_{s\in[0,t]}\Psi^X_s}\right)\le M \quad\text{for every } \lambda\le (2e^3)^{-1}.
+			\\ \sup_{\varepsilon>0}\E\exp\left(\lambda\sup_{t\in[0,\tau]}\frac{d(X_0,X_t)}{\varepsilon+\sup_{s\in[0,t]}\Psi^X_s}\right)\le \cmm(2e\lambda_+) \quad\text{for every } \lambda<(2e)^{-1}.
 			\label{est.X3}
 		\end{gather}
 		In addition,
@@ -1678,8 +1762,8 @@ with $J_0=0$, and
 		&\le \E_Sd(X_T,X_\tau)+\E_Sd(X_{S-},X_\tau)\\
 		&\le 2B_S+J^X_S\le 2\Psi^X_S.
 	\end{align*}
-	Thus, for every $\varepsilon>0$, $V$ belongs to $\bmo_{2\Psi^X+\varepsilon}$ with modulus at most one. The separate jump term is necessary because the open lower endpoint in $X^\sharp((S,\tau])$ omits the term at $S$.
-		Put $V_t=d(X_0,X_t)$ and, for $\varepsilon>0$, $\phi_t=2\Psi^X_t+\varepsilon$.  Applying \eqref{ineq.JNweighted} and sending $\varepsilon\downarrow0$ gives \eqref{est.upperbound}; \eqref{est.X2} follows from \eqref{est.jnweight2}, and \eqref{est.X3} follows from \eqref{est.X2}.
+		Thus $V$ belongs to $\bmo_\phi$ with modulus at most one for $\phi=2(\Psi^X+\varepsilon)$. The separate jump term accounts for $\Delta X_S$ at the open lower endpoint of $X^\sharp((S,\tau])$.
+		Applying \eqref{ineq.JNweighted} and sending $\varepsilon\downarrow0$ gives \eqref{est.upperbound}, and \eqref{est.jnweight2} gives \eqref{est.X2} after multiplying the ratio by two. The one-interval estimate in the proof of \cref{thm.bmophi} applied with $2\lambda$ gives \eqref{est.X3}.
 
 		The second inequality in \eqref{est.Smaximal} is \eqref{est.upperbound}. For the first inequality in \eqref{est.Smaximal}, put $V^*_\tau=\sup_{t\in[0,\tau]}d(X_0,X_t)$ and $Z_s=\E_sd(X_0,X_\tau)$, with $Z^*_\tau=\sup_{s\in[0,\tau]}Z_s$. By the triangle inequality, for every $q\in(t,\tau]\cap\mathbb Q$,
 		\[
