@@ -140,11 +140,11 @@
 	\end{align}
 	Note that  $\sup_{m\ge1}c_m<\infty$ and $M$ is finite by the root test.
 
-	Our first result relates the maximal function of $X$ to the conditional mean oscillations
+	Our first result relates the maximal function of $X$ to the conditional mean oscillation processes, which are optional processes $a_t$ and $b_t$ such that for every stopping time $S\le \tau$,
 	\[
-		a_t=\E_t d(X_{t-},X_\tau),\qquad b_t=\E_t d(X_t,X_\tau),
+		a_S=\E_S d(X_{S-},X_\tau),\qquad b_S=\E_S d(X_S,X_\tau).
 	\]
-	which are optional processes, \cref{lem.optionalsharp}.
+	Existence of such processes is nontrivial but nevertheless, is guaranteed by measurabability of the metric and the optional section theorem, see \cref{lem.optionalsharp} for details. 
 
 	\begin{theorem}[Optional sharp maximal inequalities]\label{thm.optionalsharp}
 		Let $\tau>0$ and let $(X_t)_{0\le t\le\tau}$ be an adapted integrable RCLL process in a metric space $(\cee,d)$. Assume that
@@ -188,15 +188,16 @@
 	\begin{theorem}[Finite-time sharp weights]\label{thm.discreteweight}
 		Let $n\ge1$ and let $(X_k)_{0\le k\le n}$ be an adapted integrable process in a metric space $(\cee,d)$ satisfying \eqref{eqn.productmeasurable}. Define, for $1\le k\le n$,
 		\begin{align}
-			a_k=\E_kd(X_n,X_{k-1}),\qquad b_k=\E_kd(X_n,X_k),\qquad
-			X^\sharp_k=\max_{k\le j\le n}a_j,
+			a_k=\E_kd(X_n,X_{k-1}),\qquad b_k=\E_kd(X_n,X_k),
+			% \qquad
+			% X^\sharp_k=\max_{k\le j\le n}a_j,
 		\end{align}
 		and put $H_0=0$ and $H_k=\max_{1\le j\le k}\max\{a_j,b_j\}$. For every $m>0$,
 		\begin{align}
+			% \left\|\max_{0\le k\le n}d(X_k,X_0)\right\|_m
+			% &\le2c_mm\|H_n\|_m ,\label{est.finiteupper}\\
 			\left\|\max_{0\le k\le n}d(X_k,X_0)\right\|_m
-			&\le2c_mm\|H_n\|_m ,\label{est.finiteupper}\\
-			\left\|\max_{0\le k\le n}d(X_k,X_0)\right\|_m
-			&\le2c_mm\|X^\sharp_1\|_m ,\label{est.finitesharp}
+			&\le2c_mm\|\max_{1\le j\le n}a_j\|_m ,\label{est.finitesharp}
 		\end{align}
 		For every $m>0$ and every $\lambda\le(2e^3)^{-1}$,
 		\begin{align}\label{est.finiteexp}
@@ -205,7 +206,8 @@
 			\sup_{\varepsilon>0}\E\exp\!\left(\lambda\max_{1\le k\le n}
 			 \frac{d(X_k,X_0)}{\varepsilon+H_k}\right)&\le M .\label{est.finiteexpbound}
 		\end{align}
-		The same normalized estimates hold with $H_n$ in place of $H_k$. For $m>1$,
+		% The same normalized estimates hold with $H_n$ in place of $H_k$. 
+		For $m>1$,
 		\begin{align}\label{est.finitereverse}
 			\|H_n\|_m\le\frac{2m}{m-1}\left\|\max_{0\le k\le n}d(X_k,X_0)\right\|_m .
 		\end{align}
@@ -229,7 +231,7 @@
 			b_S=\E_S(X_T-X_S)=\beta^T_S,\qquad
 			a_S=\beta^T_S+\Delta X_S .
 		\]
-		By the optional section theorem these identities hold up to indistinguishability. Thus
+		By the optional section theorem these identities hold up to indistinguishability (\cite{Bas11}, Chapter 16). Thus
 		\begin{align}\label{eqn.mono1}
 			H_t=\sup_{0\le s\le t}(\beta^T_s+\Delta X_s)\le K+J^X_t .
 		\end{align}
@@ -567,17 +569,48 @@ with $J_0=0$, and
 		\end{align}
 	\end{lemma}
 	\begin{proof}
-		First fix an $\cff_\tau$-measurable random variable $\zeta$ with $\E d(\zeta,x_*)<\infty$ for some $x_*\in\cee$, and let $Y$ be any adapted RCLL process with $d(Y_t,x_*)\le N$ for some deterministic $N$. Approximate $Y$ by the adapted step process $Y^\delta$ which changes to the current value of $Y$ whenever its displacement from the previous stopped value first exceeds $\delta$. The change times are stopping times, and there are only finitely many changes on $[0,\tau]$: accumulation at a point would force consecutive stopped values to become arbitrarily close, contradicting the threshold $\delta$. Hence $Y^\delta$ is RCLL and
+		First fix an $\cff_\tau$-measurable random variable $\zeta$ with $\E d(\zeta,x_*)<\infty$ for some $x_*\in\cee$, and let $Y$ be any adapted RCLL process with $d(Y_t,x_*)\le N$ for some deterministic $N$. Approximate $Y$ by the adapted step process $Y^\delta$ which changes to the current value of $Y$ whenever its displacement from the previous stopped value first exceeds $\delta$.
+		More precisely, set \(S_0=0\) and recursively define stopping times
+		\[
+		S_{n+1}=\inf\{t\in(S_n,\tau]:d(Y_t,Y_{S_n})>\delta\},
+		\qquad \inf\varnothing=\infty.
+		\]
+		Then, for \(t\in[0,\tau]\), set
+		\[
+		Y_t^\delta=Y_{S_n}\qquad\text{when }S_n\le t<S_{n+1}.
+		\]
+		There are only finitely many change times $S_n$ on $[0,\tau]$. 
+		If there were infinitely many change times, they would increase to some \(s\le\tau\). Since \(Y\) has a left limit at \(s\), both \(Y_{S_n}\) and \(Y_{S_{n+1}}\) converge to \(Y_{s-}\). By the triangle inequality,
+		\[
+		d(Y_{S_{n+1}},Y_{S_n})
+		\le d(Y_{S_{n+1}},Y_{s-})+d(Y_{S_n},Y_{s-})
+		\longrightarrow 0.
+		\]
+		But for each $n$, \(d(Y_{S_{n+1}},Y_{S_n})=\lim_{s\downarrow S_{n+1}} d(Y_{s},Y_{S_n})\ge\delta>0\), a contradiction. 
+
+		Hence $Y^\delta$ is RCLL and
 		\[
 			\sup_{t\le\tau}d(Y^\delta_t,Y_t)\le\delta,\qquad
 			\sup_{t\le\tau}d(Y^\delta_{t-},Y_{t-})\le\delta.
 		\]
 
-		For each stopped value $Z$, we have $d(\zeta,Z)\le d(\zeta,x_*)+N$, so $d(\zeta,Z)$ is integrable by \eqref{eqn.productmeasurable} and has a c\^adl\`ag conditional-expectation martingale. Pasting these martingales on the stopping-time intervals gives optional processes $a^\delta,b^\delta$ with values
+		For each stopped value $Z$, we have $d(\zeta,Z)\le d(\zeta,x_*)+N$, so $d(\zeta,Z)$ is integrable by \eqref{eqn.productmeasurable} and has a RCLL conditional-expectation martingale. Pasting these martingales on the stopping-time intervals gives optional processes $a^\delta,b^\delta$ with values
 		\[
 			\E_Sd(\zeta,Y^\delta_{S-}),\qquad \E_Sd(\zeta,Y^\delta_S)
 		\]
-		at every stopping time $S$. At a change time, the old stopped value appears in the left limit; immediately afterwards, both processes use the new value. Thus $b^\delta$ is RCLL, $a^\delta$ has left and right limits, and $a^\delta_{t+}=b^\delta_t$ for $t<\tau$.
+		at every stopping time $S$. 
+
+		Write \(M^j_t=\mathbb E[d(\zeta,Y_{S_j})\mid\mathcal F_t]\), using its RCLL version. Then at \(S_n\), \(Y^\delta\) has already switched to \(Y_{S_n}\), while its left limit is still \(Y_{S_{n-1}}\), so that
+		\[
+		a^\delta_{S_n}=M^{n-1}_{S_n},
+		\qquad
+		b^\delta_{S_n}=M^n_{S_n}.
+		\]
+		Immediately after \(S_n\), both \(Y^\delta_t\) and \(Y^\delta_{t-}\) equal \(Y_{S_n}\), so both \(a^\delta_t\) and \(b^\delta_t\) follow \(M^n_t\). Right continuity of \(M^n\) gives
+		\[
+		a^\delta_{S_n+}=b^\delta_{S_n+}=M^n_{S_n}=b^\delta_{S_n}.
+		\]
+		Just before \(S_n\), both processes follow \(M^{n-1}\), which has a left limit. Between stopping-time intervals, they follow the same RCLL martingale. This gives the stated regularity and explains why \(a^\delta_{t+}=b^\delta_t\).
 
 		For two tolerances $\delta,\eta$, the conditional triangle inequality gives $|a^\delta_S-a^\eta_S|\le\delta+\eta$ and $|b^\delta_S-b^\eta_S|\le\delta+\eta$ at every stopping time $S$. The optional section theorem makes these bounds simultaneous outside an evanescent set. Taking $\delta\downarrow0$ through a sequence gives a uniform almost-sure optional limit $a,b$ with the required left and right limits and with $a_{t+}=b_t$. Passing the conditional triangle inequality to the limit identifies
 		\[
