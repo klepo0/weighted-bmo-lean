@@ -85,6 +85,12 @@ Xiequan Fan, Ion Grama, and Quansheng Liu.
 \newblock Exponential inequalities for martingales with applications.
 \newblock {\em Electron. J. Probab.}, 20:Paper No. 1, 22 p., 2015.
 
+\bibitem[FKZ07]{FKZ07}
+Serguei Foss, Takis Konstantopoulos, and Stan Zachary.
+\newblock Discrete and continuous time modulated random walks with heavy-tailed
+  increments.
+\newblock {\em J. Theoret. Probab.}, 20(3):581--612, 2007.
+
 \bibitem[Fre75]{Fre75}
 David~A. Freedman.
 \newblock On tail probabilities for martingales.
