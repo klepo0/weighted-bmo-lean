@@ -282,6 +282,11 @@ and $N_\tau$ has finite moments of all orders, whatever the law of the claims.
 			\label{est.jnweight2}
 			\E_r\left(\sup_{r\le t\le \tau}\frac{|V_t-V_{r}|}{\phi^*_{r,t}}\right)^m\le(c_mm\rho^\phi_{r,\tau}(V))^m \quad \text{a.s.}
 		\end{gather}
+		For every $r\in[0,\tau]$ and $\lambda\in\mathbb{R}$ with $\lambda\rho^\phi_{r,\tau}(V)<e^{-1}$,
+		\[
+			\E_r\exp\left(\lambda\sup_{r\le t\le\tau}\frac{|V_t-V_r|}{\phi^*_{r,t}}\right)
+			\le \cmm\bigl(e\lambda_+\rho^\phi_{r,\tau}(V)\bigr)\quad\text{a.s.}
+		\]
 		Moreover,
 		\begin{align}\label{est.jnexpwei}
 			\sup_{r\in[0,\tau]}\left\|\E_r \exp\left(\lambda\sup_{r\le t\le \tau}\frac{|V_t-V_r|}{\phi^*_{r,t}}\right)\right\|_\infty<\infty \text{ for every } \lambda\kappa^\phi_{0,\tau}(V)<e^{-1}.
@@ -432,28 +437,28 @@ subexponential law, one has \cite[Section~1]{FKZ07}
   \sim \mathbb{P}\!\left(\max_{1\le i\le m}X_i>x\right)
   \qquad\text{as }x\to\infty.
 \]
-Thus, conditional on the sum exceeding $x$, the probability that some summand
-already exceeds $x$ tends to one.
-The same principle appears in the analysis of high-level crossings for random
+% Thus, conditional on the sum exceeding $x$, the probability that some summand
+% already exceeds $x$ tends to one.
+A similar principle appears in the analysis of high-level crossings for random
 walks and L\'evy processes with subexponential tails \cite{AK96}.
-In the ratio $S_k/(K+J_k)$ of \cref{thm.sharp}, the largest increment enters
-both the numerator and the denominator. If the only nonzero increment is
-$a$, the ratio is $a/(K+a)$, which approaches $1$ from below as $a$ increases
-with $K$ fixed. More generally, $S_k-J_k$ is the sum left after removing one
-largest increment, and for $u\ge1$,
-\[
-  \frac{S_k}{K+J_k}>u
-  \quad\Longleftrightarrow\quad
-  S_k-J_k>uK+(u-1)J_k.
-\]
-At $u=1$, the remaining increments must sum to more than $K$. For $u>1$,
-the required sum increases with the size of the largest increment.
+Heuristically, the sum and the largest increment are of the same order when either one is large. The tail bound for $S_k/(K+J_k)$ of \cref{thm.sharp} provides a quantitative measure of this phenomenon.
+%  In the ratio $S_k/(K+J_k)$, the largest increment enters
+% both the numerator and the denominator. If the only nonzero increment is
+% $a$, the ratio is $a/(K+a)$, which approaches $1$ from below as $a$ increases
+% with $K$ fixed. More generally, $S_k-J_k$ is the sum left after removing one
+% largest increment, and for $u\ge1$,
+% \[
+%   \frac{S_k}{K+J_k}>u
+%   \quad\Longleftrightarrow\quad
+%   S_k-J_k>uK+(u-1)J_k.
+% \]
+% At $u=1$, the remaining increments must sum to more than $K$. For $u>1$,
+% the required sum increases with the size of the largest increment.
 
 
 Finally, Lenglart's inequality uses domination in expectation at bounded stopping
 times by a predictable increasing process to compare moments of the two
-processes separately \cite{MR0471069,GS21}. In \eqref{eqn.sharp.upper}, the
-tail bound applies to the maximum of the pathwise ratios $S_k/(K+J_k)$.
+processes separately \cite{MR0471069,GS21}.
 The weighted BMO bound \eqref{est.jnexpwei} likewise puts the normalisation
 inside the expectation and allows the weight to be adapted. See \cref{rmk.GS}
 for the corresponding distinction between moment comparison and
@@ -562,7 +567,7 @@ normalisation by an optional process.
 		\begin{align*}
 			\frac{|V_T-V_{r}|}{\phi^*_{r,T}}\le \frac{|V_T-V_{S-}|}{\phi^*_{S,T}}+\frac{|V_{S-}-V_{r}|}{\phi^*_{r,S-}}.
 		\end{align*}
-		In the version starting from $V_{r-}$, if $S=r$ the second term is zero and the same bound holds without it.
+		% In the version starting from $V_{r-}$, if $S=r$ the second term is zero and the same bound holds without it.
 		Thus, putting $(V/\phi)^*=\sup_{r\le t\le \tau}|V_t-V_r|/\phi^*_{r,t}$, we have
 		\begin{align*}
 			\left\{\left(\frac V \phi\right)^* > \alpha+\beta\right\}\subset\left\{\frac{|V_T-V_{S-}|}{\phi^*_{S,T}}\ge \beta,\ \left(\frac V \phi\right)^*> \alpha\right\}.
@@ -577,7 +582,7 @@ normalisation by an optional process.
 		\]
 		The same bound holds at $\alpha=0$ by taking $\alpha\downarrow0$. If $\rho>0$, take $b=e\rho$ and iterate to get $\PP_s(W>jb)\le e^{-j}$ for integers $j\ge0$. Integrating this bound over the intervals $[jb,(j+1)b)$ gives, for $\lambda>0$ with $\lambda b\le\eta<1$,
 		\[
-			\E_s e^{\lambda W}\le 1+\frac{e^{\lambda b}-1}{1-e^{\lambda b-1}}
+			\E_s e^{\lambda W}= 1+\int_0^\infty\lambda e^{\lambda x} \PP_s(W>x) dx \le 1+\frac{e^{\lambda b}-1}{1-e^{\lambda b-1}}
 			\le \cmm(\eta).
 		\]
 		When $\rho=0$, $W=0$ almost surely. For the rest of the argument take $\lambda>0$, since the exponential is at most one for $\lambda\le0$. Choose $\eta$ with $\lambda e\kappa^\phi_{0,\tau}(V)<\eta<1$. By definition of $\kappa^\phi_{0,\tau}$, there is $h_0>0$, independent of $r$, such that $\lambda e\rho^\phi_{s,t}(V)\le\eta$ whenever $t-s\le h_0$.
@@ -585,7 +590,7 @@ normalisation by an optional process.
 		\[
 			Z_t-Z_s\le\sup_{u\in[s,t]}\frac{|V_u-V_s|}{\phi^*_{s,u}},
 		\]
-		the same bound gives $\|\E_s e^{\lambda(Z_t-Z_s)}\|_\infty\le\cmm(\eta)$ whenever $t-s\le h_0$. Partition $[r,\tau]$ by $r=t_0<t_1<\cdots<t_n=\tau$ with $\max_k(t_k-t_{k-1})\le h_0$. Conditioning successively at $t_{n-1},\ldots,t_1$ and using $Z_r=0$ yields
+		the bound for $W$ above gives $\|\E_s e^{\lambda(Z_t-Z_s)}\|_\infty\le\cmm(\eta)$ whenever $t-s\le h_0$. Partition $[r,\tau]$ by $r=t_0<t_1<\cdots<t_n=\tau$ with $\max_k(t_k-t_{k-1})\le h_0$. Conditioning successively at $t_{n-1},\ldots,t_1$ and using $Z_r=0$ yields
 		\[
 			\left\|\E_r e^{\lambda Z_\tau}\right\|_\infty\le\cmm(\eta)^n,
 		\]
@@ -594,22 +599,65 @@ normalisation by an optional process.
 	\end{proof}
 
 	\begin{proof}[Sharpness of \eqref{est.jnexpwei}]
-		Let $E$ be exponential with rate $k>0$ and use the usual augmentation of the filtration generated by $\1_{\{E\le u\}}$ in time $u\ge0$. For $A>1$, set
+		Let $E\sim\mathrm{Exp}(k)$ with $k>0$ and let $(\cff_u)_{u\ge0}$ be the
+		usual augmentation of the filtration generated by $(\1_{\{E\le u\}})_{u\ge0}$.
+		For $A>1$, set $V_u=u\wedge E$ and $\phi_u=\1_{\{u<E\}}+A\1_{\{E\le u\}}$.
+		Then
 		\[
-			V_u=u\wedge E,\qquad \phi_u=\1_{\{u<E\}}+A\1_{\{u\ge E\}}.
+			W:=\sup_{u\ge0}\frac{V_u}{\phi^*_{0,u}}
+			=\max\left\{\sup_{0\le u<E}u,\frac{E}{A}\right\}=E
+			\qquad\text{a.s.}
 		\]
-		Place the processes on $[0,1]$ using the clock $u=t/(1-t)$ for $t<1$ and their eventual constant values at $1$. The normalised maximum from zero is $E$, by taking the supremum before the alarm.
 
-		On the branch where the alarm has yet to ring, each stopping rule has a deterministic planned cutoff. Indeed, for every rational $q$, the event of stopping by $q$ either fills the atom $\{E>q\}$ or is null on it. Taking the infimum of the rational times at which it fills the atom gives the cutoff. Up to null sets, the rule stops at the cutoff if the alarm rings later, and at or after the alarm otherwise.
-
-		A restart after the alarm gives zero increment. On survival to the starting cutoff, the residual waiting time is again exponential with rate $k$. For a planned additional delay $d$, the conditional mean in the definition of $\rho^\phi$ is therefore
+		For a stopping time $R$, define
 		\[
-			d e^{-kd}+A^{-1}\int_0^d x k e^{-kx}\,dx
-			=k^{-1}\bigl[q e^{-q}+A^{-1}(1-(q+1)e^{-q})\bigr],\qquad q=kd.
+			a_R=\inf\{q\in\mathbb{Q}_{\ge0}:\PP(R\le q,\ E>q)=\PP(E>q)\},
+			\qquad \inf\varnothing=\infty.
 		\]
-		If the alarm occurs before the terminal cutoff, the denominator is $A$ and $V$ is constant from then on. The bracket has maximum $g_A=A^{-1}+(1-A^{-1})e^{-A/(A-1)}$ at $q=A/(A-1)$. Thus $\rho^\phi_{0,1}(V)\le g_A/k$. Starting at any deterministic $s<1$ and taking the optimal deterministic delay attains $g_A/k$ on survival to $s$. Hence $\rho^\phi_{s,1}(V)=g_A/k$ for every $s<1$ and $\kappa^\phi_{0,1}(V)=g_A/k$. Since $g_A\to e^{-1}$ as $A\to\infty$ and the moment at $\lambda=k$ is infinite, the radius cannot be increased.
+		Since $\{E>q\}$ is an atom of $\cff_q$, rational approximation from below
+		and above $a_R$ gives $R\wedge E=a_R\wedge E$ almost surely.
 
-		To see failure at the endpoint, reveal $N$ at time zero, with $\PP(N=n)=2^{-n}$ for $n\ge1$, and use the preceding model with $A=2^n$ and $k=g_A$ conditionally on $N=n$. The stopped calculation on each branch gives $\rho^\phi_{0,1}(V)=\kappa^\phi_{0,1}(V)=1$. Evaluating the bracket at $q=1$ gives $g_A>e^{-1}$, and $q e^{-q}\le e^{-1}$ gives $g_A\le e^{-1}+A^{-1}$. At $\lambda=e^{-1}$ the conditional exponential moment at zero is $g_A/(g_A-e^{-1})\ge A/e$, which is essentially unbounded.
+		Let $S\le T$ be stopping times. On $\{S\ge E\}$ the increment is zero.
+		On $\{S<E\}=\{E>a_S\}$, the trace of $\cff_S$ is trivial since $S=a_S$
+		there and $\{E>a_S\}$ is an atom of $\cff_{a_S}$. Put $d=a_T-a_S$ and
+		$X=E-a_S$ on this event. By memorylessness, the conditional law of $X$
+		is $\mathrm{Exp}(k)$. The ratio in the modulus is
+		$d\1_{\{X>d\}}+A^{-1}X\1_{\{X\le d\}}$ on $\{S<E\}$. Hence there
+		\[
+			\E_S\frac{V_T-V_{S-}}{\phi^*_{S,T}}
+			=d e^{-kd}+A^{-1}\int_0^d xk e^{-kx}\,dx
+			=k^{-1}H_A(kd),
+		\]
+		with the limit used for $d=\infty$, where
+		\[
+			H_A(q)=q e^{-q}+A^{-1}\bigl(1-(q+1)e^{-q}\bigr),\qquad
+			g_A=\sup_{q\ge0}H_A(q).
+		\]
+		Evaluating at $q=1$ and using $q e^{-q}\le e^{-1}$ gives
+		$e^{-1}<g_A\le e^{-1}+A^{-1}$.
+
+		Transfer the model to $[0,1]$ by $u=t/(1-t)$ for $t<1$ and use the
+		limiting values at $t=1$. The stopping-time bound gives
+		$\rho^\phi_{0,1}(V)\le g_A/k$. From each deterministic $s<1$, every finite
+		delay $d$ in the $u$-clock is realised by a deterministic terminal time
+		below $1$, with conditional mean $k^{-1}H_A(kd)$ on survival to $s$.
+		Thus $\rho^\phi_{s,1}(V)=g_A/k$ for every $s<1$. Letting $s\uparrow1$
+		gives $\kappa^\phi_{0,1}(V)=g_A/k$. At $\lambda=k$,
+		\[
+			\E e^{\lambda W}=\infty,\qquad
+			\lambda\kappa^\phi_{0,1}(V)=g_A\longrightarrow e^{-1}
+			\quad\text{as }A\to\infty.
+		\]
+		This proves optimality.
+
+		For failure at equality, let $N$ be known at time zero with
+		$\PP(N=n)=2^{-n}$ for $n\ge1$. Conditional on $N=n$, use $A=2^n$ and
+		$k=g_A$ in the same model. The modulus calculation gives
+		$\rho^\phi_{0,1}(V)=\kappa^\phi_{0,1}(V)=1$. At $\lambda=e^{-1}$,
+		\[
+			\E_0 e^{W/e}=\frac{g_A}{g_A-e^{-1}}\ge\frac{A}{e}.
+		\]
+		Since $A=2^N$ is essentially unbounded, \eqref{est.jnexpwei} fails at equality.
 	\end{proof}
 	% We will need the following result, stated for readers' convenience.
 	% \begin{lemma}[{\cite[Proposition (4.7)]{MR1725357}}]\label{lem.domination}
