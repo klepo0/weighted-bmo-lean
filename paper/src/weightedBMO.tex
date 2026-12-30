@@ -92,6 +92,9 @@
 
 \hypersetup{pdftitle={Maximal inequalities and weighted BMO processes}, pdfauthor={Khoa L\^e}}
 
+\newif\ifincludeprojectedappendix
+% Change \includeprojectedappendixtrue to \includeprojectedappendixfalse to omit this appendix.
+\includeprojectedappendixtrue
 \newif\ifincludeunweightedappendix
 % Change \includeunweightedappendixtrue to \includeunweightedappendixfalse to omit this appendix.
 \includeunweightedappendixtrue
@@ -312,8 +315,11 @@ and $N_\tau$ has finite moments of all orders, whatever the law of the claims.
 	% The estimates \eqref{ineq.JNweighted} and \eqref{est.jnweight2} are proved separately. 
 	The advantage of \eqref{est.jnweight2} is that it remains meaningful even when $\phi^*_{r,\tau}$ is not $L^m$-integrable. While \eqref{ineq.JNweighted} may be comparable to \cite[Theorem 1]{MR2136865}, \cite[Theorem III.5.2]{MR0448538} and \cite[Lemma A.1.2]{MR2190038}, the estimates \eqref{est.jnweight2} and \eqref{est.jnexpwei} are motivated by analogous phenomena in the theory of singular integrals \cite{MR1913610,MR3124931}. Normalised estimates such as \eqref{est.jnexpwei} play important roles in the theory of self-normalised processes \cite{MR2488094} and self-normalised large deviations \cite{MR1428510,MR2016616}.
 	The proofs of the above results are presented in \cref{sec:weighted_bmo_processes}.
+\ifincludeprojectedappendix
+	Appendix~\ref{app:projected} gives a maximal inequality using a projected right-open normaliser.
+\fi
 \ifincludeunweightedappendix
-	For continuous unweighted processes, improved exponential radii are given in \cref{prop.jn.unweighted}.
+	Appendix~\ref{app:unweighted} gives sharp exponential integrability thresholds for continuous processes in unweighted BMO under additional filtration or martingale assumptions.
 \fi
 
 	We return to nondecreasing processes. We consider the discrete setting, which contains the main difficulty; continuous time is treated in \cref{sec:continuous}. Let $(\xi_k)_{k\ge1}$ be nonnegative random variables adapted to a filtration $(\cff_k)_{k\ge0}$ and write $\E_k=\E(\cdot\,|\,\cff_k)$. Let $n\ge1$ and let $K$ be an $\cff_0$-measurable random variable with $0<K<\infty$ such that
@@ -1843,8 +1849,7 @@ continuous-time transfer of the sharp-tail lower bounds following
 % 	%special thanks to ...
 % % section acknowledgment (end)
 \appendix
-% Change \iftrue to \iffalse to omit the projected right-open normaliser appendix.
-\iftrue
+\ifincludeprojectedappendix
 \section{A projected right-open normaliser}
 \label{app:projected}
 	We give another maximal inequality in which the weight is obtained by taking conditional expectations of a supremum over rational times. This has an advantage that measurability of the metric is no longer required.
@@ -1952,6 +1957,7 @@ continuous-time transfer of the sharp-tail lower bounds following
 
 \ifincludeunweightedappendix
 \section{Unweighted exponential estimates}
+\label{app:unweighted}
 
 	\begin{proposition}\label[proposition]{prop.jn.unweighted}
 		Let $V$ be continuous and belong to $\bmo_1$, and write $\kappa=\kappa^1_{0,\tau}(V)$. If every bounded martingale in the filtration has a continuous version, then \eqref{est.jnexpwei} with $\phi=1$ holds whenever $\lambda\kappa<\log 2$. If $V$ is a continuous martingale on an arbitrary usual filtration, the estimate holds whenever $\lambda\kappa<2/e$. Both constants are optimal in the respective classes, and equality may fail.
