@@ -1,5 +1,10 @@
 \begin{thebibliography}{HvNVW16}
 
+\bibitem[APT25]{APT25}
+Andrew~L. Allan, Jost Pieper, and Josef Teichmann.
+\newblock Rough {SDEs} and robust filtering for jump-diffusions.
+\newblock {\em arXiv preprint} \href{https://arxiv.org/abs/2507.05930}{arXiv:2507.05930}, 2025.
+
 \bibitem[AK96]{AK96}
 S{\o}ren Asmussen and Claudia Kl{\"u}ppelberg.
 \newblock Large deviations results for subexponential tails, with applications
@@ -95,6 +100,11 @@ Serguei Foss, Takis Konstantopoulos, and Stan Zachary.
 David~A. Freedman.
 \newblock On tail probabilities for martingales.
 \newblock {\em Ann. Probab.}, 3:100--118, 1975.
+
+\bibitem[FHL21]{FHL21}
+Peter~K. Friz, Antoine Hocquet, and Khoa L{\^e}.
+\newblock Rough stochastic differential equations.
+\newblock {\em arXiv preprint} \href{https://arxiv.org/abs/2106.10340}{arXiv:2106.10340}, 2021.
 
 \bibitem[FS72]{MR447953}
 C.~Fefferman and E.~M. Stein.
