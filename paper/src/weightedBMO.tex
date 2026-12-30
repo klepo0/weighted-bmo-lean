@@ -474,7 +474,14 @@ normalisation by an optional process.
 	
 	\section*{AI declaration}
 	OpenMathOS was used in the development of \cref{sec:applications}. The sharp condition on $\lambda$ in \eqref{est.jnexpwei} and its proof were communicated by ChatGPT Dot. The proof of \cref{lem.optionalsharp} was provided by ChatGPT and subsequently refined by the author. 
-	Progress for the formalisation in Lean~4, by OpenMathOS, can be tracked at \url{https://github.com/klepo0/weighted-bmo-lean}.
+	% Progress for the formalisation in Lean~4, by OpenMathOS, can be tracked at \url{https://github.com/klepo0/weighted-bmo-lean}.
+	
+	The accompanying Lean~4 development, available at \url{https://github.com/klepo0/weighted-bmo-lean}, is based on \texttt{mathlib}, verifies \cref{thm.discreteweight,thm.bmophi,thm.sharp}. The optional maximal estimates
+\eqref{est.optionalupper}--\eqref{est.optionalreverse} are formalized
+under explicit hypotheses on the optional versions and their domination.
+The general construction in \cref{lem.optionalsharp} and the
+continuous-time transfer of the sharp-tail lower bounds following
+\cref{prop.cont} remain to be formalized.
 % section introduction (end)
 \section{Proofs of the John--Nirenberg and maximal inequalities} % (fold)
 \label{sec:weighted_bmo_processes}
