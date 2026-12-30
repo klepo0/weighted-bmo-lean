@@ -76,35 +76,19 @@ theorem ennreal_le_mul_exp_neg {ρ : ℝ} {A B : ℝ≥0∞}
 def Crosses (ζ : ℕ → Ω → ℝ) (u : ℝ) (n : ℕ) : Set Ω :=
   {ω | ∃ k ≤ n, u * (1 + Jmax ζ k ω) < Scost ζ k ω}
 
-/-- **Theorem 1.7(ii)**, event-tested form: on every `ℱ 0`-measurable event `G`, the
-probability that the normalised largest-jump ratio exceeds `u` is at most
-`exp (-I_u (min c a_u))` times the mass of `G`. -/
-theorem thm_sharp_upper {ζ : ℕ → Ω → ℝ} {u c : ℝ} {n : ℕ} (hu : 1 < u) (hc : 0 < c)
-    (hζ0 : ∀ k ω, 0 ≤ ζ k ω)
+private theorem sharp_upper_of_saddle {ζ : ℕ → Ω → ℝ} {u lam ρ : ℝ} {n : ℕ}
+    (hu : 1 < u) (hlamp : 0 < lam) (hζ0 : ∀ k ω, 0 ≤ ζ k ω)
     (hζm : ∀ k, StronglyMeasurable[ℱ (k + 1)] (ζ k))
     (hζi : ∀ k, Integrable (ζ k) μ)
-    (hcost : ∀ k, ζ k ≤ᵐ[μ] fun _ => c)
     (hbudget : ∀ᵐ ω ∂μ, ∑ j ∈ Finset.range (n + 1), bcond μ ℱ ζ j ω ≤ 1)
-    (hWint : ∀ k, Integrable (Wlam ζ (bcond μ ℱ ζ) (lambdaU u (min c (au u))) k) μ)
+    (hWint : ∀ k, Integrable (Wlam ζ (bcond μ ℱ ζ) lam k) μ)
+    (hrate : ∀ᵐ ω ∂μ, ∀ k ≤ n, 0 < Jmax ζ k ω → ρ ≤ Fu u lam (Jmax ζ k ω))
     {G : Set Ω} (hG : MeasurableSet[ℱ 0] G) :
-    μ (G ∩ Crosses ζ u n) ≤
-      ENNReal.ofReal (Real.exp (-(Iu u (min c (au u))))) * μ G := by
-  have hu0 : 0 < u := by linarith
-  have hc'pos : 0 < min c (au u) := lt_min hc (au_pos hu)
-  have hlampos : 0 < lambdaU u (min c (au u)) := by
-    have h1 : 0 < u * (1 + min c (au u)) - 1 := by
-      have h5 : (1 : ℝ) < 1 + min c (au u) := by linarith
-      have h6 : u * 1 < u * (1 + min c (au u)) := mul_lt_mul_of_pos_left h5 hu0
-      linarith
-    simp only [lambdaU]
-    exact div_pos h1 hc'pos
-  set lam := lambdaU u (min c (au u)) with hlamdef
-  have hlamp : 0 < lam := by rw [hlamdef]; exact hlampos
-  set ρ := Iu u (min c (au u)) with hrhodef
+    μ (G ∩ Crosses ζ u n) ≤ ENNReal.ofReal (Real.exp (-ρ)) * μ G := by
   set W := Wlam ζ (bcond μ ℱ ζ) lam with hWdef
   have hsm : Supermartingale W ℱ μ := by
-    rw [hWdef, hlamdef]
-    exact Wlam_supermartingale hlampos.le hζ0 hζm hζi hWint
+    rw [hWdef]
+    exact Wlam_supermartingale hlamp.le hζ0 hζm hζi hWint
   have hW0 : ∀ k ω, 0 ≤ W k ω := fun k ω => by
     rw [hWdef]
     exact (Wlam_pos hζ0 hlamp.le k ω).le
@@ -115,9 +99,8 @@ theorem thm_sharp_upper {ζ : ℕ → Ω → ℝ} {u c : ℝ} {n : ℕ} (hu : 1 
     exact hω j
   have hbud' : ∀ᵐ ω ∂μ, ∀ k ≤ n, ∑ j ∈ Finset.range k, bcond μ ℱ ζ j ω ≤ 1 :=
     ae_sum_range_le hbudget hbnn
-  have hcost' : ∀ᵐ ω ∂μ, ∀ k ≤ n, ζ k ω ≤ c := ae_forall_le (n := n) hcost
   have hkey : ∀ᵐ ω ∂μ, ω ∈ G ∩ Crosses ζ u n → Real.exp ρ ≤ subMax W n ω := by
-    filter_upwards [hbud', hcost'] with ω hbudω hcostω hmem
+    filter_upwards [hbud', hrate] with ω hbudω hrateω hmem
     obtain ⟨k, hkn, hcross⟩ := hmem.2
     have hJpos : 0 < Jmax ζ k ω := by
       rcases eq_or_lt_of_le (Jmax_nonneg k ω) with h | h
@@ -126,14 +109,7 @@ theorem thm_sharp_upper {ζ : ℕ → Ω → ℝ} {u c : ℝ} {n : ℕ} (hu : 1 
         rw [← h, hS0] at hcross
         nlinarith
       · exact h
-    have hF : ρ ≤ Fu u lam (Jmax ζ k ω) := by
-      rw [hrhodef, hlamdef]
-      rcases le_or_lt c (au u) with hcau | hcau
-      · rw [min_eq_left hcau]
-        exact Fu_lambdaU_ge hu hJpos
-          (Jmax_le_of_le (fun j hj => hcostω j (by omega)) hc.le) hcau
-      · rw [min_eq_right hcau.le]
-        exact Fu_lambdaU_au_ge hu hJpos
+    have hF := hrateω k hkn hJpos
     have hlog : Fu u lam (Jmax ζ k ω) < Real.log (W k ω) := by
       rw [hWdef]
       exact log_Wlam_gt_Fu hu hlamp hζ0 (hbudω k hkn) hcross
@@ -161,6 +137,42 @@ theorem thm_sharp_upper {ζ : ℕ → Ω → ℝ} {u c : ℝ} {n : ℕ} (hu : 1 
     rw [hint, MeasureTheory.ofReal_measureReal]
   rw [hofreal] at hmax
   exact le_trans hmono (ennreal_le_mul_exp_neg hmax)
+
+/-- Finite-cap sharp tail, event-tested form: on every `ℱ 0`-measurable event `G`, the
+probability that the normalised largest-jump ratio exceeds `u` is at most
+`exp (-I_u (min c a_u))` times the mass of `G`. -/
+theorem thm_sharp_upper {ζ : ℕ → Ω → ℝ} {u c : ℝ} {n : ℕ} (hu : 1 < u) (hc : 0 < c)
+    (hζ0 : ∀ k ω, 0 ≤ ζ k ω)
+    (hζm : ∀ k, StronglyMeasurable[ℱ (k + 1)] (ζ k))
+    (hζi : ∀ k, Integrable (ζ k) μ)
+    (hcost : ∀ k, ζ k ≤ᵐ[μ] fun _ => c)
+    (hbudget : ∀ᵐ ω ∂μ, ∑ j ∈ Finset.range (n + 1), bcond μ ℱ ζ j ω ≤ 1)
+    (hWint : ∀ k, Integrable (Wlam ζ (bcond μ ℱ ζ) (lambdaU u (min c (au u))) k) μ)
+    {G : Set Ω} (hG : MeasurableSet[ℱ 0] G) :
+    μ (G ∩ Crosses ζ u n) ≤
+      ENNReal.ofReal (Real.exp (-(Iu u (min c (au u))))) * μ G := by
+  apply sharp_upper_of_saddle hu (lambdaU_pos hu (lt_min hc (au_pos hu)))
+    hζ0 hζm hζi hbudget hWint _ hG
+  filter_upwards [ae_forall_le (n := n) hcost] with ω hcostω k hkn hJpos
+  rcases le_or_lt c (au u) with hcau | hcau
+  · rw [min_eq_left hcau]
+    exact Fu_lambdaU_ge hu hJpos
+      (Jmax_le_of_le (fun j hj => hcostω j (by omega)) hc.le) hcau
+  · rw [min_eq_right hcau.le]
+    exact Fu_lambdaU_au_ge hu hJpos
+
+/-- The unrestricted event-tested sharp tail in the unit-budget formulation. -/
+theorem thm_sharp_upper_unbounded {ζ : ℕ → Ω → ℝ} {u : ℝ} {n : ℕ} (hu : 1 < u)
+    (hζ0 : ∀ k ω, 0 ≤ ζ k ω)
+    (hζm : ∀ k, StronglyMeasurable[ℱ (k + 1)] (ζ k))
+    (hζi : ∀ k, Integrable (ζ k) μ)
+    (hbudget : ∀ᵐ ω ∂μ, ∑ j ∈ Finset.range (n + 1), bcond μ ℱ ζ j ω ≤ 1)
+    (hWint : ∀ k, Integrable (Wlam ζ (bcond μ ℱ ζ) (lambdaU u (au u)) k) μ)
+    {G : Set Ω} (hG : MeasurableSet[ℱ 0] G) :
+    μ (G ∩ Crosses ζ u n) ≤ ENNReal.ofReal (Real.exp (-(u * xu u))) * μ G := by
+  rw [← Iu_au hu]
+  exact sharp_upper_of_saddle hu (lambdaU_pos hu (au_pos hu)) hζ0 hζm hζi hbudget hWint
+    (ae_of_all μ fun ω k _ hJpos => Fu_lambdaU_au_ge hu hJpos) hG
 
 end Plumbing
 

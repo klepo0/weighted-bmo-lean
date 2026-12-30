@@ -311,3 +311,117 @@ info: 'WeightedBMO.PstarC_le_exp' depends on axioms: [propext, Classical.choice,
 -/
 #guard_msgs in
 #print axioms WeightedBMO.PstarC_le_exp
+
+/--
+info: 'WeightedBMO.real_interval_normalized_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms WeightedBMO.real_interval_normalized_tail
+
+/--
+info: 'WeightedBMO.real_interval_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms WeightedBMO.real_interval_exponential
+
+/--
+info: 'WeightedBMO.weightedBMO_exponential_of_stopped_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms WeightedBMO.weightedBMO_exponential_of_stopped_bound
+
+/--
+info: 'WeightedBMO.optionalSharpWeight_eq_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms WeightedBMO.optionalSharpWeight_eq_max
+
+/--
+info: 'WeightedBMO.optionalSharpWeight_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms WeightedBMO.optionalSharpWeight_terminal
+
+/--
+info: 'WeightedBMO.optionalSharp_stopped_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms WeightedBMO.optionalSharp_stopped_bound
+
+/--
+info: 'WeightedBMO.optionalSharp_normalized_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms WeightedBMO.optionalSharp_normalized_estimates
+
+/--
+info: 'WeightedBMO.optionalSharp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms WeightedBMO.optionalSharp_upper
+
+/--
+info: 'WeightedBMO.optionalSharp_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms WeightedBMO.optionalSharp_reverse
+
+/--
+info: 'WeightedBMO.thm_sharp_upper_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms WeightedBMO.thm_sharp_upper_unbounded
+
+/--
+info: 'WeightedBMO.discreteSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms WeightedBMO.discreteSharp
+
+/--
+info: 'WeightedBMO.twoPointModel_boundedBy' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms WeightedBMO.twoPointModel_boundedBy
+
+/--
+info: 'WeightedBMO.twoPoint_poisson_le_PstarAllC' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms WeightedBMO.twoPoint_poisson_le_PstarAllC
+
+/--
+info: 'WeightedBMO.sharpTail_unbounded_lower_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms WeightedBMO.sharpTail_unbounded_lower_asymptotic
+
+/--
+info: 'WeightedBMO.sharpTail_bounded_log_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms WeightedBMO.sharpTail_bounded_log_asymptotic
+
+/--
+info: 'WeightedBMO.joint_optional_pair_of_approximations' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms WeightedBMO.joint_optional_pair_of_approximations
+
+/--
+info: 'WeightedBMO.compactWaitingFiltration_rightContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms WeightedBMO.compactWaitingFiltration_rightContinuous
+
+/--
+info: 'WeightedBMO.compactWaiting_global_stopped_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms WeightedBMO.compactWaiting_global_stopped_bound
+
+/--
+info: 'WeightedBMO.compactWaiting_endpoint_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms WeightedBMO.compactWaiting_endpoint_failure

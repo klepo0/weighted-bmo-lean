@@ -465,4 +465,28 @@ theorem martingale_eLpNorm_maximal_le (hmart : Martingale f 𝒢 μ) (hnonneg : 
       ENNReal.ofReal (p / (p - 1)) * eLpNorm (f n) (ENNReal.ofReal p) μ :=
   submartingale_eLpNorm_maximal_le hmart.submartingale hnonneg hp n
 
+omit [IsFiniteMeasure μ] in
+/-- If a nonnegative path maximum and a term bounded by Doob's inequality
+dominate a quantity, the two terms contribute (1 + p/(p-1)) to its bound. -/
+theorem eLpNorm_le_of_add_doob {D M Y : Ω → ℝ} {p : ℝ} (hp : 1 < p)
+    (hD : AEStronglyMeasurable D μ) (hM : AEStronglyMeasurable M μ)
+    (hdom : ∀ᵐ ω ∂μ, ‖Y ω‖ ≤ D ω + M ω)
+    (hdoob : eLpNorm M (ENNReal.ofReal p) μ ≤
+      ENNReal.ofReal (p / (p - 1)) * eLpNorm D (ENNReal.ofReal p) μ) :
+    eLpNorm Y (ENNReal.ofReal p) μ ≤
+      ENNReal.ofReal ((2 * p - 1) / (p - 1)) * eLpNorm D (ENNReal.ofReal p) μ := by
+  have hp' : 0 < p - 1 := sub_pos.mpr hp
+  have hratio : 0 ≤ p / (p - 1) := div_nonneg (zero_le_one.trans hp.le) hp'.le
+  have hcoef : 1 + p / (p - 1) = (2 * p - 1) / (p - 1) := by
+    field_simp [hp'.ne']
+    ring
+  calc
+    _ ≤ eLpNorm (D + M) (ENNReal.ofReal p) μ := eLpNorm_mono_ae_real hdom
+    _ ≤ eLpNorm D (ENNReal.ofReal p) μ + eLpNorm M (ENNReal.ofReal p) μ :=
+      eLpNorm_add_le hD hM (by rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hp.le)
+    _ ≤ eLpNorm D (ENNReal.ofReal p) μ +
+        ENNReal.ofReal (p / (p - 1)) * eLpNorm D (ENNReal.ofReal p) μ := add_le_add_left hdoob _
+    _ = _ := by
+      rw [← hcoef, ENNReal.ofReal_add zero_le_one hratio, ENNReal.ofReal_one, add_mul, one_mul]
+
 end WeightedBMO

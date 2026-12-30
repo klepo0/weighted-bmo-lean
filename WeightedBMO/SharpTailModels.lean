@@ -28,6 +28,8 @@ open scoped ENNReal
 
 namespace WeightedBMO
 
+universe v
+
 variable {Ω : Type*} [m : MeasurableSpace Ω]
 
 /-- A model of the class of `thm.sharp`. -/
@@ -96,5 +98,27 @@ theorem PstarC_le_exp {c u : ℝ} (hu : 1 < u) (hc : 0 < c) :
     M.budget (fun k => M.W_int (lambdaU u (min c (au u))) hlam k) (G := Set.univ)
     MeasurableSet.univ
   simpa [CostModel.tail, CostModel.tailEvent] using h
+
+/-- The extremal tail over probability models on arbitrary sample spaces in
+the given universe. -/
+noncomputable def PstarAllC (c u : ℝ) : ℝ≥0∞ :=
+  ⨆ (Ω : Type v) (m : MeasurableSpace Ω), @PstarC Ω m c u
+
+/-- The unrestricted extremal tail over arbitrary sample spaces. -/
+noncomputable def PstarAll (u : ℝ) : ℝ≥0∞ :=
+  ⨆ (Ω : Type v) (m : MeasurableSpace Ω), @Pstar Ω m u
+
+theorem PstarAllC_le_PstarAll (c u : ℝ) : PstarAllC.{v} c u ≤ PstarAll.{v} u := by
+  apply iSup_le
+  intro Ω
+  apply iSup_le
+  intro m
+  exact (@PstarC_le_Pstar Ω m c u).trans
+    ((le_iSup (fun m : MeasurableSpace Ω => @Pstar Ω m u) m).trans
+      (le_iSup (fun Ω : Type v => ⨆ m : MeasurableSpace Ω, @Pstar Ω m u) Ω))
+
+theorem PstarAllC_le_exp {c u : ℝ} (hu : 1 < u) (hc : 0 < c) :
+    PstarAllC.{v} c u ≤ ENNReal.ofReal (Real.exp (-(Iu u (min c (au u))))) :=
+  iSup_le fun Ω => iSup_le fun m => @PstarC_le_exp Ω m c u hu hc
 
 end WeightedBMO

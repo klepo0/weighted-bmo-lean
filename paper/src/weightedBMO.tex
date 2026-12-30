@@ -187,7 +187,7 @@ The conditional expectations are understood in the nonnegative extended sense if
 		For every $m>1$,
 		\begin{align}\label{est.optionalreverse}
 			\left\|\sup_{0\le s\le\tau}a_s\right\|_m
-			&\le\frac{2m}{m-1}\left\|\sup_{0\le t\le\tau}d(X_0,X_t)\right\|_m .
+			&\le\frac{2m-1}{m-1}\left\|\sup_{0\le t\le\tau}d(X_0,X_t)\right\|_m .
 		\end{align}
 	\end{theorem}
 
@@ -218,7 +218,7 @@ The conditional expectations are understood in the nonnegative extended sense if
 		% The same normalized estimates hold with $H_n$ in place of $H_k$. 
 		For $m>1$,
 		\begin{align}\label{est.finitereverse}
-			\|H_n\|_m\le\frac{2m}{m-1}\left\|\max_{0\le k\le n}d(X_k,X_0)\right\|_m .
+			\|H_n\|_m\le\frac{2m-1}{m-1}\left\|\max_{0\le k\le n}d(X_k,X_0)\right\|_m .
 		\end{align}
 	\end{theorem}
 	
@@ -447,7 +447,7 @@ subexponential law, one has \cite[Section~1]{FKZ07}
 % already exceeds $x$ tends to one.
 A similar principle appears in the analysis of high-level crossings for random
 walks and L\'evy processes with subexponential tails \cite{AK96}.
-Heuristically, the sum and the largest increment are of the same order when either one is large. The tail bound for $S_k/(K+J_k)$ of \cref{thm.sharp} provides a quantitative measure of this phenomenon.
+The self-normalised ratio in \cref{thm.sharp} has a different crossing mechanism. If there has been only one nonzero cost of size $a$, then the ratio is $a/(K+a)<1$. In the two-point models that give the matching logarithmic lower bound, crossing a large level requires many nonzero costs of the same size.
 
 	In continuous time, the running maximum jump $J_t$ is familiar as a path dominator for L\'evy processes \cite{BFM16}. If $\Delta X_t\le j$ for a deterministic $j$, then $K\le K+J_t\le K+j$, and the normaliser is bounded by a scale known at time zero. For unbounded jumps, \cref{prop.cont} retains $J_t$ in the normaliser and gives the same tail exponent as the discrete estimate in \cref{thm.sharp}.
 %  In the ratio $S_k/(K+J_k)$, the largest increment enters
@@ -899,7 +899,7 @@ normalisation by an optional process.
 		\]
 		Letting $\varepsilon\downarrow0$ and using $H_\tau=\sup_{s\le\tau}a_s$ gives \eqref{est.optionalupper}. Since $H_t\le H_\tau$, the same normalised moment and exponential estimates hold with $H_\tau$ in place of $H_t$.
 
-		For the reverse assertion, put $D=\sup_{t\le\tau}d(X_0,X_t)$ and assume $D\in L^m$. The triangle inequality gives $a_S,b_S\le2\E_S D$ at every stopping time $S\le\tau$. The RCLL martingale $N_t=\E_t\sup_{r\le\tau}d(X_0,X_r)$ and optional section therefore give $a_t,b_t\le2N_t$ simultaneously. Doob's maximal inequality proves \eqref{est.optionalreverse} when the maximal displacement belongs to $L^m$; otherwise its right-hand side is infinite and the estimate is understood in the extended sense.
+		For the reverse assertion, put $D=\sup_{t\le\tau}d(X_0,X_t)$ and assume $D\in L^m$. Write $N_t=\E_tD$ for the RCLL martingale. Since $X_{S-}$ and $X_S$ are $\cff_S$-measurable, the triangle inequality gives $a_S\le d(X_0,X_{S-})+N_S$ and $b_S\le d(X_0,X_S)+N_S$ at every stopping time $S\le\tau$. The optional section theorem makes both bounds simultaneous. Consequently $H_\tau\le D+\sup_{t\le\tau}N_t$, and Doob's maximal inequality gives $\|H_\tau\|_m\le(1+m/(m-1))\|D\|_m$. As $H_\tau=\sup_{t\le\tau} a_t$, this proves \eqref{est.optionalreverse}. If $D\notin L^m$, the estimate holds in the extended sense.
 	\end{proof}
 
 	\begin{proof}[Proof of \cref{thm.discreteweight}]
@@ -1449,6 +1449,8 @@ normalisation by an optional process.
 		Taking expectations gives \eqref{eqn.mgf}. The remaining estimates follow as in \cref{prop.obja}, using $\E X_\tau\le1$. For $0<t\le2$ the first inequality in the last display is strict on $\{J_\tau>0\}$, and $Z<X_\tau$ there by the preceding bound. This gives strictness for purely discontinuous $X$ unless $X_\tau=0$ almost surely, in which case it is immediate. Equality is possible for continuous processes, as is seen by taking $X_t=t/\tau$.
 	\end{proof}
 
+	The lower bounds in \cref{thm.sharp}(iii) also hold for the continuous-time class in \cref{prop.cont}. Place the discrete costs at deterministic times $0<t_1<\cdots<t_n\le\tau$ and keep the filtration constant between those times, revealing $\cff_k$ at $t_k$. The resulting step process $X_t=\sum_{t_k\le t}\xi_k$ has predictable compensator $B_t=\sum_{t_k\le t}\E_{k-1}\xi_k$. It satisfies $B_\tau\le K$ and has $Z=Z_n$, with the same bound on the largest jump in the capped class. The two-point models therefore give the matching logarithmic lower bounds in continuous time.
+
 	\begin{corollary}[The far tail and comparison with John--Nirenberg]\label[corollary]{cor.fartail}
 		Let $X$ be as in \cref{prop.cont}, with deterministic $K$, and assume in addition that $J_\tau\le K$. Then for every $v\ge K$,
 		\begin{align}\label{eqn.fartail}
@@ -1838,7 +1840,7 @@ normalisation by an optional process.
 \iftrue
 \section{A projected right-open normaliser}
 \label{app:projected}
-	We give another maximal inequality in which the weight is obtained by taking conditional expectations of a supremum over rational times.
+	We give another maximal inequality in which the weight is obtained by taking conditional expectations of a supremum over rational times. This has an advantage that measurability of the metric is no longer required.
 
 	\begin{theorem}\label{cor.maximaldagger}
 		Let $(\cee,d)$ be a metric space satisfying \eqref{eqn.productmeasurable}, and let $X:[0,\infty)\times \Omega\to(\cee,d)$ be a RCLL adapted integrable process. For $\tau>0$, define the sharp functional on the rational part of any input set:

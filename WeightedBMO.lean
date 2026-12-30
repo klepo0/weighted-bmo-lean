@@ -14,3 +14,7 @@ import WeightedBMO.SharpTail
 import WeightedBMO.SharpTailUpper
 import WeightedBMO.SharpTailModels
 import WeightedBMO.SharpTailTwoPoint
+import WeightedBMO.DiscreteSharp
+import WeightedBMO.SharpTailLower
+import WeightedBMO.OptionalPasting
+import WeightedBMO.WaitingEndpoint

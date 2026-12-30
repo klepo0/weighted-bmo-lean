@@ -4,7 +4,7 @@ import WeightedBMO.EstX2X3
 import WeightedBMO.SharpMaximalProcess
 
 /-!
-# Theorem 1.1 with the repaired sharp-process construction
+# Earlier maximal estimates with the projected sharp process
 
 The first three estimates use the normalizer `sharpNormalizer B D = B + D`.
 In the paper, `B = E_t Y_{t,τ}`, where `Y` is the right-open rational sharp grid,
@@ -26,13 +26,10 @@ from `X` alone.  No extra axioms or proof holes are introduced.
 
 ## Constants
 
-The first three conjuncts have the same constants as the manuscript, with
-`sharpNormalizer B D` in their normalizers.  The `Smaximal` and `Smax01`
-conjuncts retain the terminal-martingale argument and its original constants.
-`goodLambdaConstant p = p c_p`, `2 * goodLambdaConstant p = 2 c_p p`, and
-`exponentialBound` is the manuscript's `M`.  The norm is
-`eLpNorm · (ENNReal.ofReal p) μ`; unlike the manuscript's range of parameters,
-`0 ≤ T` is allowed here.
+The projected estimates use `sharpNormalizer B D`. The exponential bound
+here uses the earlier moment-series constant at rate `(2 * exp 3)⁻¹`. The
+last three conjuncts use the earlier terminal-sharp and supermartingale weights.
+The optional sharp estimates of the revised manuscript have their own statements.
 -/
 
 open MeasureTheory Set Filter Topology
@@ -66,8 +63,8 @@ private theorem eLpNorm_one {q : ℝ} (hq : 0 < q) :
   simp
 
 set_option maxHeartbeats 1200000 in
-/-- **Theorem 1.1** (`cor.maximaldagger`) end to end: the five displayed
-estimates, from one set of hypotheses. -/
+/-- The earlier projected and terminal-sharp maximal estimates under a common
+set of hypotheses. -/
 theorem cor_maximaldagger {E : Type*} [PseudoMetricSpace E]
     (X Xl : Ω → ℝ → E) (B D ψ : Ω → ℝ → ℝ) (Ψ : Ω → ℝ) (M N : ℝ → Ω → ℝ)
     {T : ℝ} (hT : 0 ≤ T)

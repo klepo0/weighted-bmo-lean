@@ -320,4 +320,44 @@ theorem estSmaximal_lower {E : Type*} [PseudoMetricSpace E]
   rwa [← mul_assoc, hprod, one_mul] at hfinal
 
 
+/-- The reverse optional sharp maximal estimate, equation (1.9). The
+hypothesis is the simultaneous domination obtained from the stopped triangle
+inequality and the optional section theorem. -/
+theorem optionalSharp_reverse {E : Type*} [PseudoMetricSpace E]
+    (X : Ω → ℝ → E) (a : Ω → ℝ → ℝ) (N : ℝ → Ω → ℝ) {T p : ℝ}
+    (hT : 0 ≤ T) (hp : 1 < p) (hN : Martingale N ℱ μ)
+    (hm : ∀ t, Measurable (N t)) (hn : ∀ t ω, 0 ≤ N t ω)
+    (hc : ∀ ω t, t ∈ Ico 0 T → ContinuousWithinAt (fun s => N s ω) (Ici t) t)
+    (hNb : ∀ ω, BddAbove ((fun t => N t ω) '' Icc 0 T))
+    (hDm : Measurable (fun ω => intervalSup (fun t => dist (X ω 0) (X ω t)) 0 T))
+    (hNT : N T =ᵐ[μ] fun ω => intervalSup (fun t => dist (X ω 0) (X ω t)) 0 T)
+    (ha : ∀ ω t, t ∈ Icc 0 T → 0 ≤ a ω t)
+    (hdom : ∀ᵐ ω ∂μ, ∀ t ∈ Icc 0 T, a ω t ≤
+      intervalSup (fun u => dist (X ω 0) (X ω u)) 0 T + N t ω) :
+    eLpNorm (fun ω => intervalSup (a ω) 0 T) (ENNReal.ofReal p) μ ≤
+      ENNReal.ofReal ((2 * p - 1) / (p - 1)) *
+        eLpNorm (fun ω => intervalSup (fun t => dist (X ω 0) (X ω t)) 0 T)
+          (ENNReal.ofReal p) μ := by
+  let D ω := intervalSup (fun t => dist (X ω 0) (X ω t)) 0 T
+  let M ω := intervalSup (fun t => N t ω) 0 T
+  have hMm : Measurable M :=
+    measurable_intervalSup hT hNb (fun t _ => hm t) hc
+  have hcomp : ∀ᵐ ω ∂μ, ‖intervalSup (a ω) 0 T‖ ≤ D ω + M ω := by
+    filter_upwards [hdom] with ω hω
+    have hle t (ht : t ∈ Icc 0 T) : a ω t ≤ D ω + M ω :=
+      (hω t ht).trans (add_le_add_left (le_intervalSup (hNb ω) ht) _)
+    have hb : BddAbove (a ω '' Icc 0 T) := ⟨D ω + M ω, by
+      rintro _ ⟨t, ht, rfl⟩
+      exact hle t ht⟩
+    have h0 := (ha ω 0 (left_mem_Icc.mpr hT)).trans
+      (le_intervalSup hb (left_mem_Icc.mpr hT))
+    rw [Real.norm_eq_abs, abs_of_nonneg h0]
+    exact intervalSup_le hT hle
+  have hdoob : eLpNorm M (ENNReal.ofReal p) μ ≤
+      ENNReal.ofReal (p / (p - 1)) * eLpNorm D (ENNReal.ofReal p) μ :=
+    (eLpNorm_intervalSup_le_supOn (M := N) hT hNb (fun ω t _ => hn t ω)
+      (ofReal_intervalSup_le_supOn hT hc (fun ω t _ => hn t ω) (fun _ _ _ => le_rfl))
+      (zero_lt_one.trans hp)).trans (eLpNorm_supOn_le_of_terminal hm hN hn hT hNT hp)
+  exact eLpNorm_le_of_add_doob hp hDm.aestronglyMeasurable hMm.aestronglyMeasurable hcomp hdoob
+
 end WeightedBMO

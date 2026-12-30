@@ -5,8 +5,8 @@ open scoped ENNReal
 
 namespace WeightedBMO
 
-/-- Event form of weighted BMO with bound B (Definition 1.2).
-The stopped weight is positive and known at S. -/
+/-- Initial-weight BMO with bound B. The denominator is the weight at
+the first stopping time. -/
 def WeightedBMOOn {Ω : Type*} [m : MeasurableSpace Ω] (μ : Measure Ω)
     (ℱ : Filtration ℝ m) (v vLeft φ : Ω → ℝ → ℝ) (a T B : ℝ) :=
   0 ≤ B ∧ ∀ (S U : Ω → ℝ) (hS : IsStoppingTime ℱ S), IsStoppingTime ℱ U →
@@ -139,8 +139,8 @@ theorem tendsto_meshOscillation {ρ : ℝ → ℝ → ℝ} {a T B : ℝ} (ha : a
     rintro _ ⟨s,t,hs,hst,ht,hlen,rfl⟩
     exact hmesh s t hs hst ht (hlen.trans (le_of_lt (show h < δ from hlt)))
 
-/-- `est.jnexpwei` on [a,T] for a weighted BMO process, including the endpoint rate.
-The stopping-time BMO hypothesis is in initial-event integral form. -/
+/-- The earlier moment-series estimate at rates up to `exp (-3) / κ`,
+under initial-weight BMO. -/
 theorem weightedBMO_exponential {Ω : Type*} [m : MeasurableSpace Ω] (μ : Measure Ω)
     [IsFiniteMeasure μ] (ℱ : Filtration ℝ m) (hℱ : RightContinuousFiltration ℱ)
     (v vLeft φ : Ω → ℝ → ℝ) {a T rate B : ℝ}
@@ -178,7 +178,7 @@ theorem weightedBMO_exponential {Ω : Type*} [m : MeasurableSpace Ω] (μ : Meas
     exact csInf_le ⟨0, fun d hd => hd.1⟩ ⟨hB.1,bound s t ha ht⟩
 
 
-/-- Definition 1.2 in conditional-expectation form, with the measurability
+/-- The initial-weight bound in conditional-expectation form, with the measurability
 and integrability of the stopped quantities stated explicitly. -/
 theorem weightedBMOOn_iff_condExp {Ω : Type*} [m : MeasurableSpace Ω]
     (μ : @Measure Ω m) [IsFiniteMeasure μ] (ℱ : Filtration ℝ m)
@@ -289,5 +289,77 @@ theorem weightedBMO_conditional_maximal_moments {Ω : Type*} [m : MeasurableSpac
       (le_intervalSup (hw ω) (left_mem_Icc.mpr hr))) p C hp cn hi
     (fun _ hE => weightedBMO_maximal_moments μ ℱ hℱ v vLeft φ hr hp hB hφ mv mw cv cw lv lw hE)
   exact hcomparison.trans_eq (condExp_smul (μ := μ) (C ^ p) (fun ω => W ω ^ p) (ℱ r))
+
+/-- Uniform weighted John–Nirenberg exponential estimate at the revised
+strict radius. The stopped bound uses the interval supremum in the denominator. -/
+theorem weightedBMO_exponential_of_stopped_bound {Ω : Type*} [m : MeasurableSpace Ω]
+    (μ : Measure Ω) [IsFiniteMeasure μ] (ℱ : Filtration ℝ m) (hℱ : RightContinuousFiltration ℱ)
+    (v vLeft φ : Ω → ℝ → ℝ) {a T rate B : ℝ}
+    (hB : 0 ≤ B) (hmean : StoppedOscillationBound μ ℱ v vLeft φ a T B)
+    (hp : ∀ ω u, u ∈ Icc a T → 0 < φ ω u)
+    (mv : ∀ u ∈ Icc a T, Measurable[ℱ u] (fun ω => v ω u))
+    (mw : ∀ u ∈ Icc a T, Measurable[ℱ u] (fun ω => φ ω u))
+    (cv : ∀ ω u, u ∈ Ico a T → ContinuousWithinAt (v ω) (Ici u) u)
+    (cw : ∀ ω u, u ∈ Ico a T → ContinuousWithinAt (φ ω) (Ici u) u)
+    (lv : ∀ ω u, u ∈ Ioc a T → Tendsto (v ω) (𝓝[<] u) (𝓝 (vLeft ω u)))
+    (lw : ∀ ω u, u ∈ Ioc a T → ∃ l, Tendsto (φ ω) (𝓝[<] u) (𝓝 l))
+    (hend : rate * smallScaleModulus (oscillationModulus μ ℱ v vLeft φ) a T < Real.exp (-1)) :
+    (⨆ r : Icc a T, eLpNorm
+      (μ[fun ω => Real.exp (rate * normalizedMaximum (v ω) (φ ω) r T)|ℱ r]) ⊤ μ) < ⊤ := by
+  let ρ := oscillationModulus μ ℱ v vLeft φ
+  let Z s t ω := normalizedMaximum (v ω) (φ ω) s t
+  have hv ω := cadlag_bounded (cv ω) (fun u hu => ⟨_, lv ω u hu⟩)
+  have hw ω : BddAbove (φ ω '' Icc a T) := by
+    obtain ⟨d, hd⟩ := cadlag_bounded (cw ω) (lw ω)
+    refine ⟨d, ?_⟩
+    rintro _ ⟨u, hu, rfl⟩
+    exact (le_abs_self _).trans (hd (mem_image_of_mem _ hu))
+  have bound s t (ha : a ≤ s) (ht : t ≤ T) :
+      StoppedOscillationBound μ ℱ v vLeft φ s t B := by
+    intro S U hS hU hs hsu hu E hE
+    exact hmean S U hS hU (fun ω => ha.trans (hs ω)) hsu (fun ω => (hu ω).trans ht) E hE
+  have hm s t (ha : a ≤ s) (hst : s ≤ t) (ht : t ≤ T) : Measurable[ℱ t] (Z s t) := by
+    have sub : Icc s t ⊆ Icc a T := Icc_subset_Icc ha ht
+    exact @measurable_normalizedMaximum Ω (ℱ t) v φ s t hst (fun ω => (hv ω).mono (image_mono sub))
+      (fun ω => (hw ω).mono (image_mono sub)) (fun ω => hp ω s (sub (left_mem_Icc.mpr hst)))
+      (fun u hu => (mv u (sub hu)).mono (ℱ.mono hu.2) le_rfl)
+      (fun u hu => (mw u (sub hu)).mono (ℱ.mono hu.2) le_rfl)
+      (fun ω u hu => cv ω u ⟨ha.trans hu.1, hu.2.trans_le ht⟩)
+      (fun ω u hu => cw ω u ⟨ha.trans hu.1, hu.2.trans_le ht⟩)
+  apply conditional_exponential_of_event_tests μ ℱ Z hm
+  by_cases hrate : 0 ≤ rate
+  · have hb : (smallScaleBounds ρ a T).Nonempty := by
+      refine ⟨B, hB, 1, zero_lt_one, fun s t ha _ ht _ => ?_⟩
+      exact csInf_le ⟨0, fun d hd => hd.1⟩ ⟨hB, bound s t ha ht⟩
+    obtain ⟨c, hc, hrc, K, part⟩ := partition_of_smallScale_lt hb hrate hend
+    let M := ENNReal.ofReal (jnExponentialBound (Real.exp 1 * (rate * c)))
+    apply exponential_of_interval_partition μ ℱ Z (K := K) (M := M)
+      (localBounded := fun s t => ρ s t ≤ c) hrate ENNReal.ofReal_lt_top hm
+      (fun r _ ω => normalizedMaximum_self (v ω) (φ ω) r) _ _ part
+    · intro r s t ω ha hrs hst ht
+      have sub : Icc r t ⊆ Icc a T := Icc_subset_Icc ha ht
+      exact normalizedMaximum_split hrs hst (hp ω r ⟨ha, hrs.trans (hst.trans ht)⟩)
+        (hp ω s ⟨ha.trans hrs, hst.trans ht⟩) ((hv ω).mono (image_mono sub))
+        ((hw ω).mono (image_mono sub))
+    · intro s t ha hst ht hρ E hE
+      have sub : Icc s t ⊆ Icc a T := Icc_subset_Icc ha ht
+      have h := real_interval_exponential μ ℱ hℱ v vLeft φ hst hc.le hrc
+        (fun ω => (hv ω).mono (image_mono sub)) (fun ω => (hw ω).mono (image_mono sub))
+        (fun ω u hu => hp ω u (sub hu)) (fun u hu => mv u (sub hu)) (fun u hu => mw u (sub hu))
+        (fun ω u hu => cv ω u ⟨ha.trans hu.1, hu.2.trans_le ht⟩)
+        (fun ω u hu => cw ω u ⟨ha.trans hu.1, hu.2.trans_le ht⟩)
+        (fun ω u hu => lv ω u ⟨ha.trans_lt hu.1, hu.2.trans ht⟩)
+        (stoppedBound_of_modulus hB (bound s t ha ht) hρ) hE
+      simpa only [M, max_eq_left hrate] using h
+  · refine ⟨1, by simp, fun r hr E _ => ?_⟩
+    calc
+      _ ≤ ∫⁻ _ in E, (1 : ℝ≥0∞) ∂μ := lintegral_mono fun ω => by
+        rw [← ENNReal.ofReal_one]
+        apply ENNReal.ofReal_le_ofReal (Real.exp_le_one_iff.mpr ?_)
+        exact mul_nonpos_of_nonpos_of_nonneg (le_of_not_ge hrate)
+          (normalizedMaximum_nonneg hr.2 (hp ω r hr)
+            ((hv ω).mono (image_mono (Icc_subset_Icc hr.1 le_rfl)))
+            ((hw ω).mono (image_mono (Icc_subset_Icc hr.1 le_rfl))))
+      _ = _ := by simp
 
 end WeightedBMO

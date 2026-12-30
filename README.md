@@ -1,35 +1,54 @@
-# Maximal inequalities, weighted BMO processes and the largest-jump normaliser: Lean formalisation
+# Maximal inequalities and weighted BMO processes in Lean
 
-This project formalizes estimates from Khoa Lê's
-[*Maximal inequalities, weighted BMO processes and the largest-jump normaliser*](https://arxiv.org/abs/2211.15550).
+The references below use the numbering printed in the PDF compiled from [the revised manuscript](paper/src/weightedBMO.tex). References marked “arXiv v3” use the [earlier PDF](paper/2211.15550v3.pdf).
 
-| Paper | Lean declaration |
+## Revised manuscript coverage
+
+| Manuscript | Lean |
 |---|---|
-| `def.M`, the coefficient `p * c_p` | `WeightedBMO.goodLambdaConstant` |
+| Equation (1.1) and Lemma 2.1 (good-λ inequality) | `goodLambdaConstant` gives `p * c_p`, `jnExponentialBound` gives the revised exponential bound, and `goodLambda_eLpNorm_le` proves the good-λ estimate. |
+| Definition 1.5 (weighted BMO) | `StoppedOscillationBound` tests the normalized increment on every initial event, with the interval weight supremum in the denominator. `oscillationModulus` and `tendsto_meshOscillation` give the local modulus and small-scale limit. |
+| Theorem 1.6, equations (1.16) and (1.17) | `real_weighted_maximal_moments` and `real_interval_moments` prove the event-tested moments for increments from the current value at the initial time. The conditional unnormalized form `weightedBMO_conditional_maximal_moments` assumes an integrable weight moment and the initial-weight hypothesis. |
+| Theorem 1.6, single-interval exponential bound | `real_interval_exponential` uses the normalized first-crossing tail and proves the stated `jnExponentialBound` for `rate * c < exp (−1)`, where `c` is a stopped oscillation bound. |
+| Theorem 1.6, equation (1.18) | `weightedBMO_exponential_of_stopped_bound` gives the uniform conditional estimate at the strict radius `rate * κ < exp (−1)`. This includes every positive rate when `κ = 0`. |
+| Theorem 1.1, equation (1.5) and its terminal specialization | `optionalSharpWeight_eq_max` and `optionalSharpWeight_terminal` use the supplied right-limit identity and bounded paths. |
+| Lemma 2.2 (joint optional version) | `joint_optional_pair_of_approximations` constructs and identifies the joint optional limits from uniformly Cauchy optional approximations and integrable stopped projection data. Deriving those inputs for general metric-valued RCLL processes remains open. |
+| Theorem 1.2, equations (1.11)–(1.14) | `discreteSharp` proves all four estimates with the manuscript’s running weight, conditional distance oscillations, and exponent ranges. The reverse estimate (1.14) has factor `(2p-1)/(p-1)`. |
+| Theorem 1.6, sharpness and endpoint failure for (1.18) | `compactWaiting_endpoint_failure` gives a compact waiting model with small-scale modulus exp(−1) and an infinite exponential moment at rate one. The model uses a right-continuous waiting filtration. |
+| Theorem 1.1, equations (1.6)–(1.9) | `optionalSharp_stopped_bound` derives the bound of two from supplied integrable stopped conditional means. `optionalSharp_upper`, `optionalSharp_normalized_estimates`, and `optionalSharp_reverse` give the revised constants for a running weight. The reverse estimate (1.9) has factor `(2p-1)/(p-1)` and assumes the simultaneous domination obtained via the optional section theorem. |
+| Theorem 1.7(i)–(iii), equations (1.24)–(1.28), and Lemma 3.3 | `thm_sharp_value` and `thm_sharp_unique` prove the variational claim. `thm_sharp_upper` and `thm_sharp_upper_unbounded` give the finite-cap and unrestricted event-tested upper bounds in the unit-budget formulation with explicit integrability hypotheses. `twoPoint_poisson_le_PstarAllC` gives the Poisson point-mass lower bound. `sharpTail_unbounded_lower_asymptotic` and `sharpTail_bounded_log_asymptotic` prove the unrestricted prefactor and fixed-cap logarithmic asymptotics. |
+
+The general joint optional-version construction, the usual augmentation of the endpoint filtration, the left-limit starting-value variants, and the full martingale and weighted VMO applications remain open in this library. The compensator argument following Proposition 3.13 transfers the discrete lower bounds to continuous time. That transfer and the general continuous-compensator extension remain open. Theorem A.1 has revised exponential and reverse estimates in (A.5) and (A.6) beyond those in the earlier `cor_maximaldagger` declaration.
+
+## Earlier statements and supporting results
+
+| Reference or supporting result | Lean declaration |
+|---|---|
+| Equation (1.1), coefficient `p * c_p` | `WeightedBMO.goodLambdaConstant` |
 | Lemma 2.1 | `WeightedBMO.goodLambda_eLpNorm_le` |
-| Finite-grid `ineq.JNweighted` and `est.jnweight2`, unit oscillation bound | `WeightedBMO.grid_johnNirenberg` |
+| Finite-grid analogues of (1.16) and (1.17), unit oscillation bound | `WeightedBMO.grid_johnNirenberg` |
 | Partitioned exponential bound on a finite grid | `WeightedBMO.grid_partition_exponential` |
-| Definition 1.2, equivalence with conditional expectations | `WeightedBMO.weightedBMOOn_iff_condExp` |
-| Continuous-time `ineq.JNweighted` on every initial event | `WeightedBMO.weightedBMO_maximal_moments` |
-| Continuous-time `ineq.JNweighted` in conditional expectation form | `WeightedBMO.weightedBMO_conditional_maximal_moments` |
-| Continuous-time `est.jnexpwei` from weighted BMO | `WeightedBMO.weightedBMO_exponential` |
-| Continuous-time `est.jnweight2` from the stopped oscillation modulus | `WeightedBMO.real_interval_moments` |
-| Real-time `est.jnweight2` ⇒ conditional `est.jnexpwei` | `WeightedBMO.conditional_exponential_of_interval_moments` |
+| Initial-weight condition, equivalence with conditional expectations | `WeightedBMO.weightedBMOOn_iff_condExp` |
+| Equation (1.16) on every initial event | `WeightedBMO.weightedBMO_maximal_moments` |
+| Equation (1.16) in conditional expectation form | `WeightedBMO.weightedBMO_conditional_maximal_moments` |
+| arXiv v3, equation (1.10), from the initial-weight condition | `WeightedBMO.weightedBMO_exponential` |
+| Equation (1.17) from the stopped oscillation modulus | `WeightedBMO.real_interval_moments` |
+| Moment-series exponential bound from (1.17) at the rate in arXiv v3, equation (1.10) | `WeightedBMO.conditional_exponential_of_interval_moments` |
 | Single-interval exponential bound on a finite grid | `WeightedBMO.grid_exponential` |
 | Doob's weak-type (1,1) maximal inequality | `WeightedBMO.submartingale_weak_type` |
 | Doob's `L^p` maximal inequality, sharp constant `p/(p-1)` | `WeightedBMO.submartingale_eLpNorm_maximal_le` |
-| Theorem 1.1 (b), path of increments in weighted BMO | `WeightedBMO.weightedBMOOfSharpMaximal` |
-| Theorem 1.1, `est.upperbound` with the sharp maximal function as a hypothesis | `WeightedBMO.sharpMaximal_eLpNorm_le` |
-| Theorem 1.1, `est.upperbound` with the paper's constant `2c_p p` | `WeightedBMO.estUpperbound` |
-| **Theorem 1.1 end to end, all five displays at once** | `WeightedBMO.cor_maximaldagger` |
-| `Y_{t,τ}` as a right-open rational-grid supremum, measurable and antitone | `WeightedBMO.sharpMaximal` |
-| Theorem 1.1 (c), Doob's step for a martingale with terminal value `Ψ` | `WeightedBMO.martingale_eLpNorm_maximal_le_of_terminal` |
+| arXiv v3, BMO step for Theorem 1.1 | `WeightedBMO.weightedBMOOfSharpMaximal` |
+| Step toward (A.3) with the sharp maximal function supplied | `WeightedBMO.sharpMaximal_eLpNorm_le` |
+| Equation (A.3) with constant `2c_p p` under the stated hypotheses | `WeightedBMO.estUpperbound` |
+| Earlier projected-normalizer estimates associated with Theorem A.1 | `WeightedBMO.cor_maximaldagger` |
+| Equations (A.1) and (A.2), measurable and antitone right-open rational-grid supremum | `WeightedBMO.sharpMaximal` |
+| arXiv v3, Doob step in the proof of Theorem 1.1 | `WeightedBMO.martingale_eLpNorm_maximal_le_of_terminal` |
 | Continuous-time Doob step over `[0,T]`, sharp constant `p/(p-1)` | `WeightedBMO.eLpNorm_supOn_le` |
-| `est.Smaximal`, right-hand side, end to end | `WeightedBMO.estSmaximal_upper` |
-| `est.Smaximal`, left-hand side | `WeightedBMO.estSmaximal_lower` |
-| `est.X2`, normalized maximal function, uniform in `ε` | `WeightedBMO.estX2` |
-| `est.X3`, exponential form at rate `(2e³)⁻¹` | `WeightedBMO.estX3` |
-| `est.Smax01`, exponents `p < 1` | `WeightedBMO.estSmax01` |
+| arXiv v3, equation (1.6), upper bound | `WeightedBMO.estSmaximal_upper` |
+| arXiv v3, equation (1.6), lower bound | `WeightedBMO.estSmaximal_lower` |
+| Equation (A.4), normalized maximal function, uniform in `ε` | `WeightedBMO.estX2` |
+| arXiv v3, equation (1.5), exponential form at rate `(2e³)⁻¹` | `WeightedBMO.estX3` |
+| arXiv v3, equation (1.7), exponents `p < 1` | `WeightedBMO.estSmax01` |
 | Global weak-type maximal inequality for nonnegative supermartingales | `WeightedBMO.supermartingale_max_le` |
 | Its dyadic lift to `sup_{t∈[0,T]}` | `WeightedBMO.supermartingale_max_le_supOn` |
 | The event-tested (setwise) weak-type inequality | `WeightedBMO.supermartingale_max_le_supOn_of_measurableSet_zero` |
@@ -62,7 +81,7 @@ first on `PATH` reproduces the build without `elan`.
 
 ## Doob's `L^p` maximal inequality
 
-The paper deduces Theorem 1.1 from the John--Nirenberg inequality `ineq.JNweighted` and
+The earlier proof derives the maximal inequalities from the John--Nirenberg inequality (1.16) and
 Doob's `L^p` maximal inequality with constant `m/(m-1)`. Mathlib has the
 weak-type `(1,1)` inequality `MeasureTheory.maximal_ineq` but not its `L^p`
 consequence, so `WeightedBMO/DoobMaximal.lean` supplies it for discrete-time
@@ -82,10 +101,10 @@ concludes with Hölder's inequality. The weak-type inequality is restated as
 `submartingale_weak_type` in the normalization used by the rest of the
 argument.
 
-## Theorem 1.1 with the sharp maximal function as a hypothesis
+## Earlier sharp maximal inequalities
 
-Theorem 1.1 of the paper bounds the maximal function of `t ↦ d(X_0, X_t)` by
-the sharp maximal function `X^♯`. Its proof has two steps beyond `ineq.JNweighted`.
+Theorem 1.1 in arXiv v3 bounds the maximal function of `t ↦ d(X_0, X_t)` by
+the sharp maximal function `X^♯`. Its proof has two steps beyond (1.16).
 
 First, the path `V_t = d(X_a, X_t)` lies in weighted BMO with weight `2X^♯`.
 The paper obtains this from the two estimates
@@ -97,7 +116,7 @@ Dellacherie--Meyer II (2.9), not available in this environment),
 `weightedBMOOfSharpMaximal` takes such a process `ψ` with those two domination
 properties as a hypothesis and concludes `WeightedBMOOn … (2ψ) a T 1`.
 
-Second, `ineq.JNweighted` applied to this weighted BMO process gives the maximal estimate
+Second, (1.16) applied to this weighted BMO process gives the maximal estimate
 with the paper's constant. `sharpMaximal_eLpNorm_le` states it on every
 initial event: the maximal function of `t ↦ d(X_a, X_t)` is bounded by
 `goodLambdaConstant p = p c_p` times the `Lᵖ` seminorm of the supremum of the
@@ -125,11 +144,10 @@ convergence, which reproduces the continuous-time statement with the same
 constant. The terminal-value form is `eLpNorm_supOn_le_of_terminal`.
 
 The bridge between the two formulations is `ofReal_intervalSup_le_supOn`: the
-interval supremum used by `ineq.JNweighted` is at most the dyadic supremum `supOn` used by
+interval supremum used by (1.16) is at most the dyadic supremum `supOn` used by
 the Doob step, provided the dominating process is right-continuous.
 
-Putting the three pieces together, `estSmaximal_upper` states the second
-inequality of `est.Smaximal` end to end. The sharp maximal function `ψ` stays a
+`estSmaximal_upper` gives the upper bound in equation (1.6) of arXiv v3. The sharp maximal function `ψ` stays a
 hypothesis, and the paper's weight `2ψ` must be dominated by a nonnegative
 right-continuous martingale `M`:
 
@@ -137,12 +155,12 @@ right-continuous martingale `M`:
 ‖sup_{t∈[0,T]} d(X_0, X_t)‖_p ≤ c_p p · p/(p-1) · ‖M_T‖_p ,  p > 1,
 ```
 
-proved from the weighted BMO bound, `ineq.JNweighted` with the weight `2ψ`, and Doob's
+proved from the weighted BMO bound, (1.16) with the weight `2ψ`, and Doob's
 step. Here `ψ_t = E_t X^♯_{t,T}` in the paper and `M = 2 E_· X^♯_T`, so
 `M_T = 2 X^♯_T` and the constant is `2 c_p p²/(p-1)`, as printed in
-`est.Smaximal`.
+(1.6) of arXiv v3.
 
-The first inequality of `est.Smaximal` is `estSmaximal_lower`. There the one
+`estSmaximal_lower` gives the lower bound in equation (1.6) of arXiv v3. There the one
 extra hypothesis is the horizon step of the paper: the sharp maximal function
 at `T` is dominated by the maximum of the path plus the maximum of a
 nonnegative right-continuous martingale `N` with terminal value
@@ -159,25 +177,24 @@ single random variable, not the terminal value of the weight `ψ`: in the paper
 `ψ_T = E_T X^♯_{T,T} = E_T d(X_{T-}, X_T)`, which is strictly smaller than
 `X^♯_T` in general.
 
-So both inequalities of `est.Smaximal` are now stated end to end, each with the
+So both inequalities of (1.6) of arXiv v3 are now stated end to end, each with the
 sharp maximal function supplied as a hypothesis.
 
 The general `weightedBMOOfSharpMaximal`/`estUpperbound` interface is deliberately
 abstract.  For the first three estimates of the repaired theorem it is instantiated
 with `sharpNormalizer B D`, not with the conditional expectation of the former
-closed sharp supremum.  The terminal-martingale `Smaximal` arguments remain a
+closed sharp supremum.  The terminal-martingale arguments for (1.6) of arXiv v3 remain a
 separate application of the same generic interface.
 
 ## The normalized and exponential forms
 
-`WeightedBMO/EstX2X3.lean` derives the two normalized forms of Theorem 1.1 from
-`est.jnweight2` and from `est.Smaximal`. For every `ε > 0` and `p > 0`, `estX2` gives
+`WeightedBMO/EstX2X3.lean` derives the earlier normalized forms in (1.4) and (1.5) of arXiv v3 using the normalized John–Nirenberg estimate (1.17). For every `ε > 0` and `p > 0`, `estX2` gives
 
 ```
 ‖sup_t d(X_0,X_t) / (ε + sup_{s≤t} ψ_s)‖_p ≤ 2 c_p p ‖1‖,
 ```
 
-uniformly in `ε`: this is `est.jnweight2` applied with the weight `2ψ`, whose oscillation
+uniformly in `ε`: this is (1.17) applied with the weight `2ψ`, whose oscillation
 modulus is at most `1`, and the pointwise bound `sup_{s≤t}(2ψ_s) = 2 sup_{s≤t} ψ_s`.
 `estX3` is the exponential form
 
@@ -192,15 +209,15 @@ the factor `2` moves into the rate. The measurability needed there is the
 right-continuity of the cumulative supremum `t ↦ sup_{s≤t} ψ_s`, proved as
 `continuousWithinAt_intervalSup_cumul`.
 
-## Theorem 1.1 for exponents below one
+## Earlier sharp maximal estimates below exponent one
 
-`WeightedBMO/EstSmax01.lean` gives `est.Smax01`:
+`WeightedBMO/EstSmax01.lean` gives (1.7) of arXiv v3:
 
 ```
 ‖sup_{t∈[0,T]} d(X_0,X_t)‖_p ≤ 2 c_p p (1-p)^{-1/p} ‖E_0 X^♯_T‖_p ,  0 < p < 1.
 ```
 
-It is the composition the paper describes: `est.upperbound`, which holds for
+It is the composition the paper describes: (1.3) of arXiv v3, which holds for
 every exponent `p > 0` and bounds the path by `sup(2ψ)`, together with
 `sup(2ψ) ≤ 2 sup ψ` and the `L^p` bound for the nonnegative supermartingale
 `ψ` at exponent `p < 1`.
@@ -220,7 +237,7 @@ What the sharp constant needs is the *event-tested* weak-type inequality
 not the global form `α μ{sup ψ > α} ≤ ∫ ψ_0`: the global form only yields an
 `L¹` bound (`‖sup ψ‖_p ≤ 2^{1/p} p (1-p)^{-1} ‖ψ_0‖₁`, from splitting the layer
 cake at a level `τ`), and on a probability space `‖·‖_p ≤ ‖·‖₁`, so that is
-strictly weaker than what `est.Smax01` needs.  The naive repair — a generalised
+strictly weaker than the bound in equation (1.7) of arXiv v3.  The naive repair — a generalised
 Hölder inequality with the negative exponent `p/(p-1)` — is false.
 
 The argument has three steps, all formalized:
@@ -244,7 +261,7 @@ The argument has three steps, all formalized:
   (`lintegral_rpow_le_of_weak`), which is `(1-p)^{-1/p}` after taking `p`-th
   roots (`eLpNorm_le_of_lintegral_rpow_le`).
 
-## The right-open sharp grid and the repaired weight
+## The right-open sharp grid in Theorem A.1
 
 `WeightedBMO/SharpMaximalProcess.lean` defines
 
@@ -264,10 +281,10 @@ running jump `D^*` separately.  It is `2(B+D^*)+ε`, and `B+D^*` is **not** asse
 to be a supermartingale.
 
 `WeightedBMO/Theorem11.lean` applies the first three maximal estimates to
-`sharpNormalizer B D`.  The terminal-sharp `Smaximal` and `Smax01` arguments use
+`sharpNormalizer B D`.  The arguments for (1.6) and (1.7) in arXiv v3 use
 a separate terminal-martingale weight `ψ` and keep their original constants.
 In particular, the initial value of the right-open `B` is not identified with the
-terminal-sharp expectation appearing in `Smax01`.
+terminal-sharp expectation appearing in (1.7) of arXiv v3.
 
 The explicit RCLL and stopping-time domination properties remain hypotheses.
 Mathlib does not provide the Dellacherie--Meyer modification or continuous-time
@@ -286,18 +303,18 @@ measurable at the initial time. The hypothesis `UnitGridOscillation` expresses
 the unit oscillation bound by integration over events in the stopped σ-algebra.
 The single-interval exponential estimate holds on every initial event E for
 rates up to and including exp(−3). Its bound is M times the mass of E, with
-convergence of the series `def.M` proved in `hasSum_exponentialBound`. For a deterministic partition with K blocks, the bound is M^K times the
+convergence of the earlier series proved in `hasSum_exponentialBound`. For a deterministic partition with K blocks, the bound is M^K times the
 mass of E when the rate times each block’s oscillation bound is at most
 exp(−3). The block hypothesis uses the centered process divided by its
 positive local bound.
 
-## Real-time exponential estimate
+## Moment-series exponential estimate
 
 For a fixed interval [a,T], `conditional_exponential_of_interval_moments`
 proves that the supremum over all starting times r of the conditional
 essential supremum of exp(λ Z(r,T)) is finite. Its hypotheses specify a
 measurable nonnegative interval maximum Z with the splitting inequality,
-the event-tested integer moments of `est.jnweight2`, and a locally bounded modulus ρ.
+the event-tested integer moments of (1.17), and a locally bounded modulus ρ.
 The small-scale modulus is the infimum of uniform upper bounds valid at
 some positive mesh size. The rate condition includes λκ = exp(−3).
 The proof uses convergence at exp(−5/2) to select a single mesh for every r.
@@ -308,27 +325,27 @@ paths and positive weights, Lean proves the splitting law and measurability.
 The measurability proof detects strict crossings at rational times or at the
 right endpoint, so it also covers a jump at that endpoint.
 
-## Continuous-time weighted BMO theorem
+## Initial-weight BMO estimates
 
-`WeightedBMO.weightedBMO_exponential` proves `est.jnexpwei` from the weighted BMO
+`WeightedBMO.weightedBMO_exponential` proves the earlier exponential bound from the initial-weight
 stopping-time inequality. It fixes an interval [a,T] and takes the supremum
 over r in that interval. The filtration is right-continuous and the paths of
 the process and its positive weight are càdlàg. The conclusion holds for
 λκ ≤ exp(−3), including equality.
 
-`WeightedBMOOn` uses an event-integral formulation of Definition 1.2:
+`WeightedBMOOn` encodes the stronger initial-weight condition.
 for every pair of bounded stopping times S ≤ U and every event G known at S,
 the integral of |V(U) − V(S−)| / φ(S) over G is at most B times its mass.
 `oscillationModulus` uses the least such bound with the running weight on
 [S,U] in the denominator. `tendsto_meshOscillation` identifies the
 small-scale infimum with the paper's right-hand limit.
 
-`real_interval_moments` proves `est.jnweight2` using first strict crossings in real
+`real_interval_moments` proves (1.17) using first strict crossings in real
 time, including terminal jumps. Their stopped increment controls the tail
 by Lemma 2.1. The exponential estimate then follows by the partition and
 conditional expectation arguments above.
 
-For `ineq.JNweighted`, the first crossings are of the unnormalized increment
+For (1.16), the first crossings are of the unnormalized increment
 |V(u) − V(r)|. The good-λ inequality uses the running weight over [r,T]
 and the exact oscillation modulus, including the case where it is zero.
 The event formulation allows infinite moments. The conditional
@@ -336,6 +353,6 @@ expectation formulation uses mathlib's real-valued conditional
 expectation and assumes that the weight has a finite p-th moment.
 
 `weightedBMOOn_iff_condExp` allows the conditional-expectation
-hypothesis in Definition 1.2 to be used with these theorems. It states
+form of the initial-weight hypothesis to be used with these theorems. It states
 explicitly that the stopped weight is measurable at the first stopping
 time and that the absolute stopped increment is measurable and integrable.

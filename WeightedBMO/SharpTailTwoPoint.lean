@@ -1,4 +1,7 @@
 import WeightedBMO.SharpTailModels
+import Mathlib.Probability.BorelCantelli
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.Data.Nat.Factorial.BigOperators
 
 /-!
 # The two-point model of `lem.twopoint`
@@ -23,7 +26,7 @@ evaluates a cylinder as a product of factor masses.
 -/
 
 noncomputable section
-open MeasureTheory Set Filter ProbabilityTheory
+open MeasureTheory Set Filter ProbabilityTheory Topology
 open scoped ENNReal
 
 namespace WeightedBMO
@@ -282,6 +285,271 @@ theorem tpMu_iIndepFun_coords {N : ℕ} {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) 
   rw [h1']
   simp only [hmap]
   rfl
+
+/-- The mean of a two-point cost, including the zero costs after the horizon. -/
+theorem tpMu_integral_cost {N : ℕ} {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) (a : ℝ) (k : ℕ) :
+    (∫ ω, twoPointCost a N k ω ∂tpMu N p) = if k < N then a * p else 0 := by
+  by_cases hk : k < N
+  · let A : Set (Fin N → Bool) := {ω | ω ⟨k, hk⟩ = true}
+    have hmA : MeasurableSet A := (@measurable_pi_apply (Fin N) (fun _ => Bool) _ ⟨k, hk⟩) (measurableSet_singleton true)
+    have heq : twoPointCost a N k = A.indicator (fun _ => a) := by
+      funext ω
+      simp [twoPointCost, hk, A, Set.indicator]
+    rw [heq, integral_indicator hmA, setIntegral_const, smul_eq_mul, if_pos hk, measureReal_def]
+    rw [show tpMu N p A = ENNReal.ofReal p from tpMu_head h0 h1 ⟨k, hk⟩,
+      ENNReal.toReal_ofReal h0, mul_comm]
+  · simp [twoPointCost, hk]
+
+/-- Before a coin is revealed, its conditional mean equals its ordinary mean. -/
+theorem tpMu_condExp_cost {N : ℕ} {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) (a : ℝ) (k : ℕ) :
+    bcond (tpMu N p) (tpFiltration a N) (twoPointCost a N) k =ᵐ[tpMu N p]
+      fun _ => if k < N then a * p else 0 := by
+  let μ := tpMu N p
+  haveI := tpMu_isProbability (N := N) h0 h1
+  let ζ := twoPointCost a N
+  let ℱ := tpFiltration a N
+  change μ[ζ k|ℱ k] =ᵐ[μ] _
+  by_cases hk : k < N
+  · have hmean : (∫ ω, ζ k ω ∂μ) = a * p := by simp [μ, ζ, tpMu_integral_cost h0 h1, hk]
+    rw [if_pos hk, ← hmean]
+    rcases Nat.eq_zero_or_pos k with hzero | hpos
+    · subst k
+      have hbot : ℱ 0 = ⊥ := by change tpFilt a N 0 = ⊥; simp [tpFilt]
+      rw [hbot]
+      simpa [measureReal_def, measure_univ] using condExp_bot_ae_eq (μ := μ) (ζ 0)
+    · let j : Fin N := ⟨k, hk⟩
+      let i : Fin N := ⟨k - 1, by omega⟩
+      let c (l : Fin N) (ω : Fin N → Bool) : ℝ := if ω l = true then a else 0
+      have hc (l : Fin N) : c l = ζ l := by
+        funext ω
+        simp [c, ζ, twoPointCost, l.isLt]
+      have hcmeas (l : Fin N) : StronglyMeasurable (c l) := hc l ▸ twoPointCost_stronglyMeasurable l
+      have hind : iIndepFun c μ :=
+        (tpMu_iIndepFun_coords h0 h1).comp (fun _ b => if b = true then a else 0)
+          (fun _ => Measurable.ite (measurableSet_singleton true) measurable_const measurable_const)
+      let 𝒢 := Filtration.natural c hcmeas
+      have hle : ℱ k ≤ 𝒢 i := by
+        change tpFilt a N k ≤ 𝒢 i
+        rw [tpFilt, if_neg hpos.ne']
+        change (⨆ l ∈ {l : ℕ | l ≤ k - 1}, MeasurableSpace.comap (ζ l) inferInstance) ≤ _
+        refine iSup₂_le fun l hl => ?_
+        have hl' : l ≤ k - 1 := hl
+        let l' : Fin N := ⟨l, by omega⟩
+        rw [← show c l' = ζ l from hc l']
+        exact le_iSup₂ (f := fun t : Fin N => fun _ : t ≤ i =>
+          MeasurableSpace.comap (c t) inferInstance) l' hl'
+      have hcond := hind.condExp_natural_ae_eq_of_lt hcmeas (show i < j by
+        change k - 1 < k; omega)
+      have heq : c j = ζ k := hc j
+      rw [heq] at hcond
+      exact (condExp_condExp_of_le hle (𝒢.le i)).symm.trans
+        ((condExp_congr_ae hcond).trans (Filter.EventuallyEq.of_eq (condExp_const (ℱ.le k) _)))
+  · have hζ0 : ζ k = 0 := by funext ω; simp [ζ, twoPointCost, hk]
+    simp [hζ0, hk, condExp_zero]
+    rfl
+
+/-- The independent two-point costs form an admissible model when their total
+conditional mean is at most one. -/
+noncomputable def twoPointModel {N : ℕ} {a p : ℝ} (ha : 0 < a) (h0 : 0 ≤ p) (h1 : p ≤ 1)
+    (hbudget : (N : ℝ) * (a * p) ≤ 1) : CostModel (Ω := (Fin N → Bool)) where
+  μ := tpMu N p
+  prob := tpMu_isProbability h0 h1
+  ℱ := tpFiltration a N
+  n := N
+  ζ := twoPointCost a N
+  ζ_nonneg := twoPointCost_nonneg ha.le N
+  ζ_meas := twoPointCost_stronglyMeasurable_filt a N
+  ζ_int k := by
+    haveI := tpMu_isProbability (N := N) h0 h1
+    refine ⟨(twoPointCost_stronglyMeasurable k).aestronglyMeasurable, hasFiniteIntegral_of_bounded (C := a) ?_⟩
+    exact (ae_of_all _ fun ω => by
+        rw [Real.norm_eq_abs, abs_of_nonneg (twoPointCost_nonneg ha.le N k ω)]
+        exact twoPointCost_le ha.le N k ω)
+  budget := by
+    have hall := ae_all_iff.mpr (fun j => tpMu_condExp_cost (N := N) h0 h1 a j)
+    filter_upwards [hall] with ω hω
+    calc
+      _ = ∑ j ∈ Finset.range (N + 1), if j < N then a * p else 0 :=
+        Finset.sum_congr rfl fun j _ => hω j
+      _ = (N : ℝ) * (a * p) := by
+        rw [Finset.sum_range_succ, if_neg (lt_irrefl _), add_zero]
+        rw [Finset.sum_congr rfl (fun j hj => if_pos (Finset.mem_range.mp hj)),
+          Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+      _ ≤ _ := hbudget
+  W_int lam hlam := tpMu_Wlam_integrable ha h0 h1 lam hlam
+
+theorem twoPointModel_boundedBy {N : ℕ} {a p : ℝ} (ha : 0 < a) (h0 : 0 ≤ p) (h1 : p ≤ 1)
+    (hbudget : (N : ℝ) * (a * p) ≤ 1) :
+    (twoPointModel ha h0 h1 hbudget).BoundedBy a :=
+  fun k => ae_of_all _ (twoPointCost_le ha.le N k)
+
+private def coinPattern {N : ℕ} (s : Finset (Fin N)) : Fin N → Bool :=
+  fun i => decide (i ∈ s)
+
+private theorem coinPattern_injective {N : ℕ} : Function.Injective (@coinPattern N) := by
+  intro s t h
+  ext i
+  have hh := congrFun h i
+  simpa [coinPattern] using hh
+
+private theorem tpMu_false {p : ℝ} : twoPointMu p {false} = ENNReal.ofReal (1 - p) := by
+  simp [twoPointMu]
+
+private theorem tpMu_coinPattern {N : ℕ} {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1)
+    (s : Finset (Fin N)) :
+    tpMu N p {coinPattern s} =
+      ENNReal.ofReal p ^ s.card * ENNReal.ofReal (1 - p) ^ (N - s.card) := by
+  haveI : ∀ i : Fin N, IsProbabilityMeasure (twoPointMu p) := fun _ =>
+    twoPointMu_isProbabilityMeasure h0 h1
+  rw [← Set.univ_pi_singleton, tpMu, Measure.pi_pi]
+  have hc : (Finset.univ.filter fun i : Fin N => i ∈ s) = s := by ext; simp
+  have hout : (Finset.univ.filter fun i : Fin N => i ∉ s) = Finset.univ \ s := by
+    ext i
+    simp
+  have hc' : (Finset.univ.filter fun i : Fin N => i ∉ s).card = N - s.card := by
+    rw [hout, Finset.card_sdiff (Finset.subset_univ _), Finset.card_univ, Fintype.card_fin]
+  rw [← Finset.prod_filter_mul_prod_filter_not Finset.univ (fun i : Fin N => i ∈ s)
+    (fun i => twoPointMu p {coinPattern s i})]
+  congr 1
+  · calc
+      _ = ∏ _i ∈ Finset.univ.filter (fun i : Fin N => i ∈ s), ENNReal.ofReal p := by
+        exact Finset.prod_congr rfl fun i hi => by
+          have hm := (Finset.mem_filter.mp hi).2
+          simp [coinPattern, hm, twoPointMu_true]
+      _ = _ := by rw [Finset.prod_const, hc]
+  · calc
+      _ = ∏ _i ∈ Finset.univ.filter (fun i : Fin N => i ∉ s), ENNReal.ofReal (1 - p) := by
+        exact Finset.prod_congr rfl fun i hi => by
+          have hm := (Finset.mem_filter.mp hi).2
+          simp [coinPattern, hm, tpMu_false]
+      _ = _ := by rw [Finset.prod_const, hc']
+
+private theorem twoPointCost_sum_pattern {N : ℕ} (a : ℝ) (s : Finset (Fin N)) :
+    Scost (twoPointCost a N) N (coinPattern s) = (s.card : ℝ) * a := by
+  rw [Scost, ← Fin.sum_univ_eq_sum_range]
+  calc
+    _ = ∑ i : Fin N, if i ∈ s then a else 0 := Finset.sum_congr rfl fun i _ => by
+      simp [twoPointCost, coinPattern, i.isLt]
+    _ = ∑ i ∈ s, a := by
+      rw [← Finset.sum_filter]
+      congr 1
+      ext i
+      simp
+    _ = _ := by rw [Finset.sum_const, nsmul_eq_mul]
+
+/-- A finite admissible two-point model gives the binomial mass as a lower
+bound on the extremal tail whenever r equal costs cross the barrier. -/
+theorem twoPoint_binomial_le_PstarAllC {N r : ℕ} {a p u : ℝ} (ha : 0 < a)
+    (h0 : 0 ≤ p) (h1 : p ≤ 1) (hbudget : (N : ℝ) * (a * p) ≤ 1)
+    (hu : 0 ≤ u) (hcross : u * (1 + a) < r * a) :
+    ENNReal.ofReal ((N.choose r : ℝ) * p ^ r * (1 - p) ^ (N - r)) ≤
+      PstarAllC.{0} a u := by
+  let M := twoPointModel ha h0 h1 hbudget
+  let T := (Finset.univ : Finset (Fin N)).powersetCard r
+  let B (s : T) : Set (Fin N → Bool) := {coinPattern s.val}
+  have hcard (s : T) : s.val.card = r := (Finset.mem_powersetCard.mp s.property).2
+  have hdisj : Pairwise fun s t : T => Disjoint (B s) (B t) := by
+    intro s t hst
+    exact Set.disjoint_singleton.mpr fun h => hst (Subtype.ext (coinPattern_injective h))
+  have hBi (s : T) : MeasurableSet (B s) := measurableSet_singleton _
+  have hmass (s : T) : M.μ (B s) =
+      ENNReal.ofReal p ^ r * ENNReal.ofReal (1 - p) ^ (N - r) := by
+    change tpMu N p {coinPattern s.val} = _
+    rw [tpMu_coinPattern h0 h1, hcard]
+  have hcount : Fintype.card T = N.choose r := by
+    rw [Fintype.card_coe, Finset.card_powersetCard, Finset.card_univ, Fintype.card_fin]
+  have hb : (⋃ s : T, B s) ⊆ M.tailEvent u := by
+    intro ω hω
+    obtain ⟨s, hs⟩ := mem_iUnion.mp hω
+    have heq : ω = coinPattern s.val := hs
+    subst ω
+    refine ⟨N, le_rfl, ?_⟩
+    have hj : Jmax (twoPointCost a N) N (coinPattern s.val) ≤ a :=
+      Jmax_le_of_le (fun j _ => twoPointCost_le ha.le N j _) ha.le
+    change u * (1 + Jmax (twoPointCost a N) N (coinPattern s.val)) <
+      Scost (twoPointCost a N) N (coinPattern s.val)
+    rw [twoPointCost_sum_pattern, hcard]
+    exact (mul_le_mul_of_nonneg_left (add_le_add_left hj 1) hu).trans_lt hcross
+  calc
+    _ = M.μ (⋃ s : T, B s) := by
+      rw [measure_iUnion hdisj hBi]
+      simp_rw [hmass]
+      rw [tsum_fintype, Finset.sum_const, Finset.card_univ, hcount, nsmul_eq_mul,
+        ENNReal.ofReal_mul (by positivity : 0 ≤ (N.choose r : ℝ) * p ^ r),
+        ENNReal.ofReal_mul (Nat.cast_nonneg _), ENNReal.ofReal_pow h0,
+        ENNReal.ofReal_pow (sub_nonneg.mpr h1), ENNReal.ofReal_natCast, mul_assoc]
+    _ ≤ M.tail u := measure_mono hb
+    _ ≤ @PstarC (Fin N → Bool) _ a u :=
+      (le_iSup (fun _ : M.BoundedBy a => M.tail u) (twoPointModel_boundedBy ha h0 h1 hbudget)).trans
+        (le_iSup (fun M : CostModel (Ω := Fin N → Bool) => ⨆ _ : M.BoundedBy a, M.tail u) M)
+    _ ≤ _ := (le_iSup (fun m => @PstarC (Fin N → Bool) m a u) inferInstance).trans
+      (le_iSup (fun Ω : Type => ⨆ m, @PstarC Ω m a u) (Fin N → Bool))
+
+/-- The fixed-count binomial masses with success probability x/N converge
+to the mass of the corresponding Poisson law. -/
+theorem tendsto_binomial_mass_poisson (x : ℝ) (r : ℕ) :
+    Tendsto (fun N : ℕ => (N.choose r : ℝ) * (x / N)^r * (1 - x / N)^(N - r))
+      atTop (𝓝 (Real.exp (-x) * x^r / (r.factorial : ℝ))) := by
+  let L (N : ℕ) := 1 - x / (N : ℝ)
+  have hinv (t : ℝ) : Tendsto (fun N : ℕ => t / (N : ℝ)) atTop (𝓝 0) :=
+    tendsto_natCast_atTop_atTop.const_div_atTop t
+  have hprod : Tendsto (fun N : ℕ => ∏ i ∈ Finset.range r, (1 - (i : ℝ) / N))
+      atTop (𝓝 (1 : ℝ)) := by
+    simpa using tendsto_finset_prod (Finset.range r) (fun i _ =>
+      show Tendsto (fun N : ℕ => 1 - (i : ℝ) / N) atTop (𝓝 (1 : ℝ)) by
+        simpa only [sub_zero] using (hinv (i : ℝ)).const_sub 1)
+  have hr : Tendsto (fun N : ℕ => (N.choose r : ℝ) * (x / N)^r)
+      atTop (𝓝 (x^r / (r.factorial : ℝ))) := by
+    have h := hprod.const_mul (x^r / (r.factorial : ℝ))
+    rw [mul_one] at h
+    refine h.congr' ?_
+    filter_upwards [eventually_ge_atTop (max 1 r)] with N hN
+    have hNr : r ≤ N := (le_max_right _ _).trans hN
+    have hNpos : 0 < (N : ℝ) := by exact_mod_cast (le_max_left 1 r).trans hN
+    have hdesc : (N.descFactorial r : ℝ) = (r.factorial : ℝ) * (N.choose r : ℝ) := by
+      exact_mod_cast Nat.descFactorial_eq_factorial_mul_choose N r
+    have hr' : (∏ i ∈ Finset.range r, (1 - (i : ℝ) / N)) =
+        (N.descFactorial r : ℝ) / (N : ℝ)^r := by
+      have hPow : ((N : ℝ)^r) = ∏ _i ∈ Finset.range r, (N : ℝ) := by simp
+      rw [hPow, Nat.descFactorial_eq_prod_range, Nat.cast_prod, ← Finset.prod_div_distrib]
+      apply Finset.prod_congr rfl
+      intro i hi
+      rw [Nat.cast_sub ((Finset.mem_range.mp hi).le.trans hNr), sub_div, div_self hNpos.ne']
+    rw [hr', hdesc, div_pow]
+    field_simp [hNpos.ne', show (r.factorial : ℝ) ≠ 0 by positivity]
+    ring
+  have hL : Tendsto L atTop (𝓝 1) := by simpa only [sub_zero] using (hinv x).const_sub 1
+  have hpow : Tendsto (fun N : ℕ => L N ^ N) atTop (𝓝 (Real.exp (-x))) := by
+    simpa only [L, neg_div, sub_eq_add_neg] using tendsto_one_plus_div_pow_exp (-x)
+  have ht : Tendsto (fun N : ℕ => L N ^ (N - r)) atTop (𝓝 (Real.exp (-x))) := by
+    have hd := hpow.div (hL.pow r) (by simp : (1 : ℝ)^r ≠ 0)
+    simp only [one_pow, div_one] at hd
+    refine hd.congr' ?_
+    filter_upwards [eventually_ge_atTop r, hL.eventually (Ioi_mem_nhds zero_lt_one)] with N hN hp
+    have heq : L N ^ N = L N ^ (N - r) * L N ^ r := by
+      rw [← pow_add, Nat.sub_add_cancel hN]
+    change L N ^ N / L N ^ r = L N ^ (N - r)
+    rw [heq, mul_div_cancel_right₀ _ (pow_ne_zero _ hp.ne')]
+  convert hr.mul ht using 1
+  ring_nf
+
+/-- The Poisson point mass in the two-point lower-bound lemma. -/
+theorem twoPoint_poisson_le_PstarAllC {a u : ℝ} {r : ℕ} (ha : 0 < a) (hu : 0 ≤ u)
+    (hcross : u * (1 + a) < r * a) :
+    ENNReal.ofReal (Real.exp (-(1 / a)) * (1 / a)^r / (r.factorial : ℝ)) ≤ PstarAllC.{0} a u := by
+  let x := 1 / a
+  have hx : 0 < x := one_div_pos.mpr ha
+  have hp : Tendsto (fun N : ℕ => x / (N : ℝ)) atTop (𝓝 0) :=
+    tendsto_natCast_atTop_atTop.const_div_atTop x
+  apply le_of_tendsto (ENNReal.continuous_ofReal.continuousAt.tendsto.comp
+    (tendsto_binomial_mass_poisson x r))
+  filter_upwards [eventually_ge_atTop (1 : ℕ), hp.eventually (Iio_mem_nhds zero_lt_one)] with N hN hpN
+  have hN' : 0 < (N : ℝ) := by exact_mod_cast hN
+  exact twoPoint_binomial_le_PstarAllC ha (div_nonneg hx.le hN'.le) hpN.le (by
+    apply le_of_eq
+    dsimp [x]
+    field_simp [ha.ne', hN'.ne']
+    ring) hu hcross
 
 end TwoPoint
 

@@ -1,7 +1,7 @@
 import WeightedBMO.RealTimePartition
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 
-open MeasureTheory Set
+open MeasureTheory Set Filter Topology
 open scoped ENNReal
 
 namespace WeightedBMO
@@ -35,6 +35,21 @@ theorem condExp_bound_of_event_tests {Ω : Type*} [m : MeasurableSpace Ω]
   rw [Real.enorm_of_nonneg hl, ← ENNReal.ofReal_toReal hC.ne]
   exact ENNReal.ofReal_le_ofReal hu
 
+/-- Convert a uniform family of initial-event bounds to conditional essential bounds. -/
+theorem conditional_exponential_of_event_tests {Ω : Type*} [m : MeasurableSpace Ω]
+    (μ : Measure Ω) [IsFiniteMeasure μ] (ℱ : Filtration ℝ m)
+    (Z : ℝ → ℝ → Ω → ℝ) {a T rate : ℝ}
+    (hm : ∀ s t, a ≤ s → s ≤ t → t ≤ T → Measurable[ℱ t] (Z s t))
+    (h : ∃ C : ℝ≥0∞, C < ⊤ ∧ ∀ r ∈ Icc a T, ∀ E : Set Ω, MeasurableSet[ℱ r] E →
+      (∫⁻ ω in E, ENNReal.ofReal (Real.exp (rate * Z r T ω)) ∂μ) ≤ C * μ E) :
+    (⨆ r : Icc a T, eLpNorm (μ[fun ω => Real.exp (rate * Z r T ω)|ℱ r]) ⊤ μ) < ⊤ := by
+  obtain ⟨C, hC, he⟩ := h
+  refine lt_of_le_of_lt (iSup_le fun r => ?_) hC
+  apply condExp_bound_of_event_tests (ℱ.le r) μ _ (fun _ => (Real.exp_pos _).le) hC (he r r.property)
+  exact Real.continuous_exp.measurable.comp
+    (measurable_const.mul ((hm r T r.property.1 r.property.2 le_rfl).mono (ℱ.le T) le_rfl))
+
+
 /-- `est.jnexpwei` from the interval moments in `est.jnweight2`, uniformly over start times. -/
 theorem conditional_exponential_of_interval_moments {Ω : Type*} [m : MeasurableSpace Ω]
     (μ : Measure Ω) [IsFiniteMeasure μ] (ℱ : Filtration ℝ m)
@@ -52,12 +67,8 @@ theorem conditional_exponential_of_interval_moments {Ω : Type*} [m : Measurable
     (hb : (smallScaleBounds ρ a T).Nonempty)
     (hend : rate * sInf (smallScaleBounds ρ a T) ≤ Real.exp (-3)) :
     (⨆ r : Icc a T, eLpNorm (μ[fun ω => Real.exp (rate * Z r T ω)|ℱ r]) ⊤ μ) < ⊤ := by
-  obtain ⟨C, hC, he⟩ := uniform_exponential_of_interval_moments μ ℱ Z ρ
-    hm hz hzero hsplit hmom hb hend
-  refine lt_of_le_of_lt (iSup_le fun r => ?_) hC
-  apply condExp_bound_of_event_tests (ℱ.le r) μ _ (fun _ => (Real.exp_pos _).le) hC (he r r.property)
-  exact Real.continuous_exp.measurable.comp
-    (measurable_const.mul ((hm r T r.property.1 r.property.2 le_rfl).mono (ℱ.le T) le_rfl))
+  exact conditional_exponential_of_event_tests μ ℱ Z hm
+    (uniform_exponential_of_interval_moments μ ℱ Z ρ hm hz hzero hsplit hmom hb hend)
 
 
 /-- Express a weighted conditional expectation bound by tests on initial events. -/
@@ -184,5 +195,55 @@ theorem condExp_rpow_le_of_event_norms {Ω : Type*} [m : MeasurableSpace Ω]
     exact (ENNReal.ofReal_le_ofReal_iff (integral_nonneg fun ω =>
       mul_nonneg (Real.rpow_nonneg hC p) (Gn ω))).1 ht
   exact ae_le_of_ae_le_trim huv
+
+/-- Remove a positive constant added to a nonnegative weight in an Lᵖ estimate. -/
+theorem eLpNorm_le_of_le_add_const {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsFiniteMeasure μ] {Y W : Ω → ℝ} {p : ℝ} {C : ℝ≥0∞}
+    (hp : 0 < p) (hC : 0 < C) (hCtop : C ≠ ⊤)
+    (hWm : Measurable W) (hW0 : ∀ ω, 0 ≤ W ω)
+    (hε : ∀ ε > (0 : ℝ), eLpNorm Y (ENNReal.ofReal p) μ ≤
+      C * eLpNorm (fun ω => ε + W ω) (ENNReal.ofReal p) μ) :
+    eLpNorm Y (ENNReal.ofReal p) μ ≤ C * eLpNorm W (ENNReal.ofReal p) μ := by
+  by_cases hW : eLpNorm W (ENNReal.ofReal p) μ = ⊤
+  · change _ ≤ C * eLpNorm W (ENNReal.ofReal p) μ
+    rw [hW, ENNReal.mul_top hC.ne']
+    exact le_top
+  let δ (n : ℕ) := 1 / ((n : ℝ) + 1)
+  have hδ0 n : 0 < δ n := by dsimp [δ]; positivity
+  have hδ1 n : δ n ≤ 1 := (div_le_one (by positivity)).mpr (by linarith [Nat.cast_nonneg (α := ℝ) n])
+  have hδ : Tendsto δ atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
+  have hnorm (Y : Ω → ℝ) (hy : ∀ ω, 0 ≤ Y ω) :
+      eLpNorm Y (ENNReal.ofReal p) μ = (∫⁻ ω, ENNReal.ofReal ((Y ω)^p) ∂μ) ^ (1 / p) := by
+    rw [eLpNorm_eq_lintegral_rpow_enorm (ENNReal.ofReal_ne_zero_iff.mpr hp)
+      ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal hp.le]
+    simp_rw [Real.enorm_of_nonneg (hy _), ENNReal.ofReal_rpow_of_nonneg (hy _) hp.le]
+  have hfin : (∫⁻ ω, ENNReal.ofReal ((1 + W ω)^p) ∂μ) ≠ ⊤ := by
+    have hwlp : MemLp W (ENNReal.ofReal p) μ := ⟨hWm.aestronglyMeasurable, lt_top_iff_ne_top.mpr hW⟩
+    have hsumlp := (memLp_const (1 : ℝ)).add hwlp
+    have hfinite := lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top
+      (ENNReal.ofReal_ne_zero_iff.mpr hp) ENNReal.ofReal_ne_top hsumlp.eLpNorm_lt_top
+    simp only [ENNReal.toReal_ofReal hp.le, Pi.add_apply] at hfinite
+    simp_rw [Real.enorm_of_nonneg (add_nonneg zero_le_one (hW0 _)),
+      ENNReal.ofReal_rpow_of_nonneg (add_nonneg zero_le_one (hW0 _)) hp.le] at hfinite
+    exact hfinite.ne
+  have hlim : Tendsto (fun n => ∫⁻ ω, ENNReal.ofReal ((δ n + W ω)^p) ∂μ) atTop
+      (𝓝 (∫⁻ ω, ENNReal.ofReal ((W ω)^p) ∂μ)) := by
+    refine tendsto_lintegral_of_dominated_convergence (fun ω => ENNReal.ofReal ((1 + W ω)^p))
+      (fun n => ((measurable_const.add hWm).pow_const p).ennreal_ofReal) (fun n => ?_) hfin ?_
+    · exact ae_of_all μ fun ω => ENNReal.ofReal_le_ofReal (Real.rpow_le_rpow
+        (add_nonneg (hδ0 n).le (hW0 ω)) (add_le_add_right (hδ1 n) _) hp.le)
+    · apply ae_of_all μ
+      intro ω
+      have hh : Tendsto (fun n => δ n + W ω) atTop (𝓝 (W ω)) := by
+        simpa only [zero_add] using hδ.add_const (W ω)
+      exact ENNReal.continuous_ofReal.continuousAt.tendsto.comp
+        ((Real.continuousAt_rpow_const _ p (Or.inr hp.le)).tendsto.comp hh)
+  have hnlim : Tendsto (fun n => C * eLpNorm (fun ω => δ n + W ω) (ENNReal.ofReal p) μ)
+      atTop (𝓝 (C * eLpNorm W (ENNReal.ofReal p) μ)) := by
+    simp_rw [hnorm W hW0, hnorm (fun ω => δ _ + W ω) (fun ω => add_nonneg (hδ0 _).le (hW0 ω))]
+    exact ENNReal.Tendsto.const_mul ((ENNReal.continuous_rpow_const.tendsto _).comp hlim)
+      (Or.inr hCtop)
+  have hregular n := hε (δ n) (hδ0 n)
+  exact ge_of_tendsto' hnlim hregular
 
 end WeightedBMO
